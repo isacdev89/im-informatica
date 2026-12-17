@@ -131,7 +131,8 @@ async function deriveKey(password,salt){const km=await crypto.subtle.importKey('
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
  try{const code=me().unlocked[current.id];
- const txt=await (await fetch('cursos-data/'+current.id+'.txt')).text();
+ let txt='';const r0=await fetch('cursos-data/'+current.id+'.txt');
+ if(r0.ok){txt=await r0.text()}else{for(let i=0;i<10;i++){const r=await fetch('cursos-data/'+current.id+'-0'+i+'.txt');if(!r.ok)break;txt+=await r.text()}}
  const raw=Uint8Array.from(atob(txt.trim()),ch=>ch.charCodeAt(0));
  const key=await deriveKey(code,raw.slice(0,16));
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28));
