@@ -18,10 +18,23 @@ label{font-weight:700}.bar{background:#123a6e;border-radius:99px;height:16px;ove
 .lesson{display:flex;gap:12px;align-items:flex-start;background:#0d2c52;border:1px solid #2b5a94;border-radius:12px;padding:14px;margin:10px 0}
 .lesson input{width:26px;height:26px;flex:none}.q{background:#0d2c52;border:1px solid #2b5a94;border-radius:12px;padding:16px;margin:14px 0}
 .q label{display:block;font-weight:400;padding:8px;border-radius:8px}.q label:hover{background:#123a6e}.q input{width:20px;height:20px}
-.cert{background:#fff;color:#071426;border:8px solid #f5b301;border-radius:8px;padding:34px;text-align:center}
-.cert h2{font-size:34px;margin:8px}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
-footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}}
-</style></head><body>
+.cert{background:#fffdf6;color:#071426;border:3px solid #0b2a52;outline:6px solid #f5b301;outline-offset:-16px;border-radius:8px;padding:44px 48px;text-align:center;max-width:980px;margin:auto;box-shadow:0 10px 40px #0008}
+.cert .brand{font-size:30px;font-weight:900;color:#0b2a52}.cert .brand span{color:#d99a00}
+.cert .brand small{display:block;font-size:13px;font-weight:700;letter-spacing:3px;color:#52657d}
+.cert h2{font-size:38px;margin:14px 0 4px;color:#0b2a52;letter-spacing:1px}
+.cert .rule{width:180px;height:4px;background:#f5b301;margin:12px auto;border-radius:99px}
+.cert .student{font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);font-weight:700;color:#0b2a52;margin:8px 0}
+.cert .course{font-size:clamp(20px,3.5vw,28px);font-weight:900;color:#b97d00}
+.cert .content{text-align:left;max-width:760px;margin:16px auto;background:#f2f6fc;border:1px solid #cfddf0;border-radius:12px;padding:14px 20px}
+.cert .content b{color:#0b2a52}.cert .content ul{columns:2;margin:8px 0;padding-left:20px}
+.cert .foot{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-top:22px;text-align:left}
+.cert .sign{font-family:'Segoe Script','Brush Script MT',cursive;font-size:30px;color:#0b2a52}
+.cert .sigline{border-top:2px solid #0b2a52;padding-top:6px;min-width:260px}
+.cert .qr{text-align:center;font-size:12px;color:#444}.cert .qr img,.cert .qr canvas{margin:auto}
+.cert .code{font-family:monospace;font-size:12px;word-break:break-all;max-width:300px}
+@media(max-width:640px){.cert{padding:30px 22px}.cert .content ul{columns:1}.cert .foot{justify-content:center;text-align:center}}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
+footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}main{max-width:none;padding:0}.cert{box-shadow:none}}@page{size:A4 landscape;margin:10mm}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
 <nav><a class="btn sec" href="https://tinyurl.com/2965dox2">← Site I&M</a><button class="sec" onclick="show('catalog')">Cursos</button><button class="sec" onclick="show('mine')">Meus cursos</button>
 <button class="sec" onclick="show('verify')">Validar certificado</button><button class="sec" onclick="show('admin')">Administrador</button>
@@ -29,7 +42,7 @@ footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media 
 <main>
 <section id="view-catalog">
 <div class="hero"><h1>Cursos livres com certificado</h1>
-<p>Estude pelo celular, conclua as aulas, faça a prova final e, aprovando com <b>70% ou mais</b>, receba seu certificado I&M com código de validação.</p>
+<p>Estude pelo celular e conclua <b>pelo menos 70% das aulas</b> para liberar a prova final. Aprovando na prova com <b>70% ou mais</b>, receba seu certificado I&M com código e QR Code de validação.</p>
 <p class="muted">Curso livre com certificado próprio da I&M Informática. Não é diploma técnico, de graduação ou pós-graduação, e não promete reconhecimento do MEC. Em vagas e processos seletivos, vale conforme o edital aceitar curso livre na área e carga horária.</p></div>
 <h2>Cursos</h2><div class="grid" id="courseGrid"></div>
 <h2>Trilhas (combos)</h2><div class="grid" id="trackGrid"></div>
@@ -107,12 +120,12 @@ let current=null;
 function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(),unlocked=u&&u.unlocked[c.id];
  const p=progressOf(c);
  $('courseDetail').innerHTML=`<button class="sec" onclick="show('catalog')">← Voltar</button><h1>${c.name}</h1>
- <p class="muted">${c.hours}h • ${money(c.price)} • certificado após concluir aulas e aprovar na prova (70%)</p>
- ${unlocked?`<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas</p>
+ <p class="muted">${c.hours}h • ${money(c.price)} • certificado após concluir pelo menos 70% das aulas e aprovar na prova (nota mínima 70%)</p>
+ ${unlocked?`<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-(u.progress[c.id]||[]).length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
  <button onclick="downloadPdf()">Baixar apostila PDF do curso</button> <span id="pdfMsg"></span>
  <h2>Aulas</h2>${c.modules.map((m,i)=>`<label class="lesson"><input type="checkbox" ${(u.progress[c.id]||[]).includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">Estude este capítulo na apostila PDF e marque como concluído.</span></span></label>`).join('')}
  <h2>Prova final</h2><p>${u.quiz[c.id]?('Sua melhor nota: <b>'+u.quiz[c.id]+'%</b>'):'10 questões. Nota mínima: 70%.'}</p>
- <button onclick="openQuiz()" ${p<100?'disabled':''}>${p<100?'Conclua todas as aulas para liberar a prova':'Fazer prova final'}</button>
+ <button onclick="openQuiz()" ${p<70?'disabled':''}>${p<70?'Conclua pelo menos 70% das aulas para liberar a prova (você está em '+p+'%)':'Fazer prova final'}</button>
  ${u.certs[c.id]?`<p><button onclick="showCert('${c.id}')">Ver meu certificado</button></p>`:''}`
  :`<div class="card"><h2>Acesso do aluno</h2><p>Já comprou? Digite o código de acesso enviado pela I&M após a confirmação do Pix.</p>
  ${u?'': '<p class="err">Primeiro entre ou crie sua conta.</p><button onclick="show(\'auth\')">Entrar / criar conta</button>'}
@@ -140,11 +153,11 @@ async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
  const a=document.createElement('a');a.href=url;a.download='apostila-'+current.id+'.pdf';a.click();
  $('pdfMsg').innerHTML='<span class="ok">PDF liberado.</span>';
  }catch(e){$('pdfMsg').innerHTML='<span class="err">Não consegui abrir o PDF. Confira sua internet e tente de novo.</span>'}}
-function openQuiz(){const c=current;
+function openQuiz(){const c=current;if(progressOf(c)<70){alert('Conclua pelo menos 70% das aulas para fazer a prova. Você está em '+progressOf(c)+'%.');openCourse(c.id);return}
  $('quizDetail').innerHTML=`<h1>Prova final — ${c.name}</h1><p>Responda as 10 questões. Nota mínima para aprovar: <b>70%</b>.</p>
  ${c.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div>`).join('')}
  <button onclick="submitQuiz()">Enviar prova</button><p id="quizMsg"></p>`;show('quiz')}
-async function submitQuiz(){const c=current;let right=0,answered=0;
+async function submitQuiz(){const c=current;if(progressOf(c)<70){$('quizMsg').innerHTML='<span class="err">Prova bloqueada: conclua pelo menos 70% das aulas primeiro.</span>';return}let right=0,answered=0;
  c.quiz.forEach((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');if(s){answered++;if(+s.value===q.a)right++}});
  if(answered<c.quiz.length){$('quizMsg').innerHTML='<span class="err">Responda todas as questões.</span>';return}
  const score=Math.round(right/c.quiz.length*100);const u=users();
@@ -158,23 +171,31 @@ async function submitQuiz(){const c=current;let right=0,answered=0;
  saveUsers(u);
  if(score>=70){showCert(c.id)}else{$('quizMsg').innerHTML=`<span class="err">Você fez ${score}%. Revise a apostila e tente de novo.</span><p><button onclick="openCourse('${c.id}')">Voltar ao curso</button></p>`}
 }
-function certHtml(name,c,date,code){return `<div class="cert"><div class="logo" style="color:#071426">I<span>&</span>M Informática</div>
-<h2>Certificado de Conclusão</h2><p>Certificamos que</p><h2>${name}</h2>
-<p>concluiu o curso livre <b>${c.name}</b>, com carga horária de <b>${c.hours} horas</b>,<br>conteúdo: ${c.modules.join('; ')}.</p>
-<p>Presidente Figueiredo/AM, ${date.split('-').reverse().join('/')}.</p>
-<p><b>I&M Informática</b><br>Código de validação:</p><p style="word-break:break-all"><b>${code}</b></p>
-<p class="muted" style="color:#444">Valide em: isacdev89.github.io/im-informatica/cursos.html (Validar certificado)</p></div>`}
+function esc(x){return String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function certHtml(name,c,date,code,score){const d=date.split('-').reverse().join('/');
+return `<div class="cert"><div class="brand">I<span>&</span>M Informática<small>SOLUÇÕES TECNOLÓGICAS • PRESIDENTE FIGUEIREDO/AM</small></div>
+<h2>Certificado de Conclusão</h2><div class="rule"></div>
+<p>Certificamos que</p><div class="student">${esc(name)}</div>
+<p>concluiu pelo menos 70% das aulas e foi aprovado(a)${score?' com nota <b>'+score+'%</b>':''} na prova final do curso livre</p>
+<div class="course">${esc(c.name)}</div>
+<p>com carga horária de <b>${c.hours} horas</b>.</p>
+<div class="content"><b>Conteúdo programático</b><ul>${c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul></div>
+<p>Presidente Figueiredo/AM, ${d}.</p>
+<div class="foot"><div><div class="sign">Isac da Silva Santos</div><div class="sigline"><b>Isac da Silva Santos</b><br>Responsável — I&M Informática</div></div>
+<div class="qr"><div id="certQr"></div><p>Aponte a câmera para validar<br><span class="code">${esc(code)}</span></p></div></div>
+<p style="font-size:12px;color:#666">Curso livre com certificado próprio da I&M Informática, conforme a Lei nº 9.394/1996. Não é diploma técnico, de graduação ou pós-graduação. Valide em isacdev89.github.io/im-informatica/cursos.html</p></div>`}
+function makeQr(code){const el=$('certQr');if(el&&window.QRCode){el.innerHTML='';new QRCode(el,{text:'https://isacdev89.github.io/im-informatica/cursos.html#validar='+encodeURIComponent(code),width:128,height:128,correctLevel:QRCode.CorrectLevel.M})}}
 function showCert(id){const c=COURSES.find(x=>x.id===id),u=me(),cert=u.certs[id];
- $('certDetail').innerHTML=certHtml(u.name,c,cert.date,cert.code)+
+ $('certDetail').innerHTML=certHtml(u.name,c,cert.date,cert.code,cert.score)+
  `<p class="noprint"><button onclick="window.print()">Imprimir / salvar em PDF</button>
- <button class="sec" onclick="openCourse('${id}')">Voltar ao curso</button></p>`;show('cert')}
+ <button class="sec" onclick="openCourse('${id}')">Voltar ao curso</button></p>`;show('cert');makeQr(cert.code)}
 async function verifyCert(){const code=$('verifyCode').value.trim();
  try{const m=code.match(/^IMC-(.+)-([0-9A-F]{10})$/);if(!m)throw 0;
  const payload=decodeURIComponent(escape(atob(m[1].replaceAll('-','+').replaceAll('_','/'))));
  const sig=(await sha(payload+'|IMCURSOS2026')).slice(0,10).toUpperCase();
  if(sig!==m[2])throw 0;
  const [name,cid,date]=payload.split('|');const c=COURSES.find(x=>x.id===cid);if(!c)throw 0;
- $('verifyMsg').innerHTML='<span class="ok">Certificado válido.</span>'+certHtml(name,c,date,code);
+ $('verifyMsg').innerHTML='<span class="ok">Certificado válido.</span>'+certHtml(name,c,date,code);makeQr(code);
  }catch(e){$('verifyMsg').innerHTML='<span class="err">Código inválido. Confira se copiou o código completo.</span>'}}
 async function adminLogin(){const pass=$('adminPass').value;
  if(await sha(pass)!==ADMIN_HASH){$('adminMsg').innerHTML='<span class="err">Senha incorreta.</span>';return}
@@ -195,5 +216,5 @@ async function adminLogin(){const pass=$('adminPass').value;
  $('adminPanel').classList.remove('hidden');$('adminBox').classList.add('hidden');
  }catch(e){$('adminMsg').innerHTML='<span class="err">Não consegui abrir o painel.</span>'}}
 renderCatalog();
-if(location.hash==='#validar')show('verify');
+if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}
 </script></body></html>
