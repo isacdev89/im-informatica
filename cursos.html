@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261217-2238-player-nativo-leve sem WhatsApp na compra -->
+<title>I&M Cursos — Cursos livres com certificado</title>
+<meta name="description" content="Cursos livres de informática com certificado I&M Informática: Excel, Word, informática básica e avançada, montagem e manutenção, prompts de IA e segurança digital.">
+<meta property="og:title" content="I&M Cursos — Cursos livres com certificado">
+<meta property="og:description" content="Aprenda informática, faça a prova e receba certificado com código de validação.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#071426;color:#f4f8ff;line-height:1.5}
+header{background:#0b2a52;padding:16px;position:sticky;top:0;z-index:5;border-bottom:3px solid #f5b301}
+.logo{font-size:28px;font-weight:900}.logo span{color:#f5b301}nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{background:#f5b301;color:#071426;border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;font-size:16px}
+button.sec,.btn.sec{background:#123a6e;color:#fff;border:1px solid #7fb2ff}button:disabled{opacity:.5}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}.hero h1{font-size:clamp(28px,6vw,46px);margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:stretch}.card{background:#0d2c52;border:1px solid #2b5a94;border-radius:16px;padding:18px;display:flex;flex-direction:column}
+.card .actions{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:10px}.card .actions button{width:100%;text-align:center}
+.card p{margin:8px 0}
+.card h3{margin:4px 0}.price{font-size:26px;font-weight:900;color:#ffd34d}.muted{color:#c7d9f2}
+input,select{width:100%;padding:13px;border-radius:10px;border:2px solid #7fb2ff;background:#fff;color:#071426;font-size:16px;margin:6px 0 14px}
+label{font-weight:700}.bar{background:#123a6e;border-radius:99px;height:16px;overflow:hidden}.bar i{display:block;height:100%;background:#2ee66b}
+.lesson{display:flex;gap:12px;align-items:flex-start;background:#0d2c52;border:1px solid #2b5a94;border-radius:12px;padding:14px;margin:10px 0}
+.lesson input{width:26px;height:26px;flex:none}.q{background:#0d2c52;border:1px solid #2b5a94;border-radius:12px;padding:16px;margin:14px 0}
+.q label{display:block;font-weight:400;padding:8px;border-radius:8px}.q label:hover{background:#123a6e}.q input{width:20px;height:20px}
+.cert{background:#fffdf6;color:#071426;border:3px solid #0b2a52;outline:6px solid #f5b301;outline-offset:-16px;border-radius:8px;padding:44px 48px;text-align:center;max-width:980px;margin:auto;box-shadow:0 10px 40px #0008}
+.cert .brand{font-size:30px;font-weight:900;color:#0b2a52}.cert .brand span{color:#d99a00}
+.cert .brand small{display:block;font-size:13px;font-weight:700;letter-spacing:3px;color:#52657d}
+.cert h2{font-size:38px;margin:14px 0 4px;color:#0b2a52;letter-spacing:1px}
+.cert .rule{width:180px;height:4px;background:#f5b301;margin:12px auto;border-radius:99px}
+.cert .student{font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);font-weight:700;color:#0b2a52;margin:8px 0}
+.cert .course{font-size:clamp(20px,3.5vw,28px);font-weight:900;color:#b97d00}
+.cert .content{text-align:left;max-width:760px;margin:16px auto;background:#f2f6fc;border:1px solid #cfddf0;border-radius:12px;padding:14px 20px}
+.cert .content b{color:#0b2a52}.cert .content ul{columns:2;margin:8px 0;padding-left:20px}
+.cert .foot{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-top:22px;text-align:left}
+.cert .sign{font-family:'Segoe Script','Brush Script MT',cursive;font-size:30px;color:#0b2a52}
+.cert .sigline{border-top:2px solid #0b2a52;padding-top:6px;min-width:260px}
+.cert .qr{text-align:center;font-size:12px;color:#444}.cert .qr img,.cert .qr canvas{margin:auto}
+.cert .code{font-family:monospace;font-size:12px;word-break:break-all;max-width:300px}
+.free-enroll{border:2px solid #2ee66b}.enroll-item{border-top:1px solid #2b5a94;padding:14px 0}.enroll-item:first-child{border-top:0}.codebox{background:#071426;border:1px dashed #ffd34d;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:640px){.cert{padding:30px 22px}.cert .content ul{columns:1}.cert .foot{justify-content:center;text-align:center}}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
+.pixbox{max-width:720px;margin:auto}.pixqr{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:16px auto}.pixqr img,.pixqr canvas{display:block}.pixcode{width:100%;min-height:96px;border-radius:10px;padding:12px;font-size:14px;word-break:break-all}.steps li{margin:8px 0}footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}main{max-width:none;padding:0}.cert{box-shadow:none}}@page{size:A4 landscape;margin:10mm}
+
+/* IHC I&M: cores com significado, contraste >4,5:1, foco visivel, alvos grandes */
+body{font-size:17px}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:3px;border-radius:6px}
+button,.btn{min-height:52px;line-height:1.25}
+button:hover,.btn:hover{filter:brightness(1.07)}
+main h2{margin:36px 0 14px;padding-top:8px;border-top:2px solid #2b5a94}
+.hero p{max-width:75ch}
+.hero .rules{background:#0d2c52;border:1px solid #2b5a94;border-left:6px solid #2ee66b;border-radius:12px;padding:14px 18px;margin:16px 0}
+.hero .rules li{margin:6px 0}
+.card{box-shadow:0 4px 18px #0006}
+.card h3{font-size:22px;line-height:1.3}
+.meta{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;color:#c7d9f2;font-size:15px}
+.pricelabel{margin:12px 0 0;color:#c7d9f2;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.price{margin:2px 0 8px}
+.ok,.err{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid currentColor}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd34d;outline-offset:2px}
+::placeholder{color:#40536b;opacity:1}
+.skiplink{position:absolute;left:-9999px;top:0;background:#f5b301;color:#071426;padding:12px 16px;font-weight:800;z-index:20}
+.skiplink:focus{left:8px;top:8px}
+@media(max-width:640px){main{padding:16px 12px 48px}nav button,nav .btn{flex:1 1 auto;text-align:center}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.lesson>span{flex:1 1 auto;min-width:0;max-width:100%}
+.video-wrap{display:block;position:relative;width:100%;max-width:100%;aspect-ratio:16/9;margin-top:10px;background:#000;border-radius:10px;overflow:hidden}
+.video-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:contain;background:#000}.video-play{position:absolute;inset:0;width:100%;height:100%;min-height:56px;border:0;border-radius:0;background:rgba(0,0,0,.18);color:#fff;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:14px;cursor:pointer;text-shadow:0 2px 8px #000}.video-play span{background:#f5b301;color:#071426;border-radius:99px;padding:12px 20px;text-shadow:none;box-shadow:0 4px 16px #0009}.video-wrap.playing .video-play{display:none}
+@media(max-width:640px){.lesson{padding:12px;gap:10px}.lesson input{width:24px;height:24px}}
+
+/* ===== Celular: botoes espacados, video inteiro 16:9, texto sem corte (2026-12-17) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,iframe,video,canvas,table{max-width:100%}
+h1,h2,h3,p,li,label,.card,.lesson{overflow-wrap:break-word}
+button,.btn{white-space:normal;overflow-wrap:break-word}
+.video-wrap{width:100%;max-width:960px;margin-left:auto;margin-right:auto}
+@media(max-width:640px){
+  header{position:static;padding:16px 14px 18px}
+  .logo{font-size:30px;line-height:1.15}
+  header .muted{font-size:15px;line-height:1.35}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  nav button,nav .btn{width:100%;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 10px;line-height:1.25;font-size:16px}
+  main{width:100%;padding:18px 12px 56px}
+  .hero h1{font-size:34px;line-height:1.2}
+  main h2{margin:32px 0 16px}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .card{padding:18px 16px}
+  .card .actions{gap:12px;padding-top:18px}
+  button,.btn{min-height:56px}
+  .card button,.card .btn{width:100%;display:flex;align-items:center;justify-content:center;text-align:center;margin:6px 0;padding:14px 16px;line-height:1.3}
+  .card .actions button{margin:0}
+  .actions-row{flex-direction:column;gap:12px}
+  .actions-row>*{width:100%;text-align:center}
+  .lesson{display:block;padding:16px 14px;margin:16px 0;border-radius:16px}
+  .lesson input[type="checkbox"]{width:28px;height:28px;margin:0 10px 10px 0;vertical-align:top}
+  .lesson>span{display:block;width:100%;min-width:0;max-width:100%}
+  .video-wrap{width:100%;max-width:100%;aspect-ratio:16/9;height:auto;margin:14px 0 4px;border-radius:12px;background:#000}
+  .video-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+  input,select,textarea{font-size:16px;min-height:52px}
+  .q{padding:16px 14px;margin:16px 0}
+  .q label{padding:12px 10px;min-height:52px}
+  .pixqr{max-width:100%}
+  .pixqr img,.pixqr canvas{max-width:100%;height:auto}
+  .pixcode{font-size:14px}
+  footer{padding:24px 14px 40px}
+  footer .btn{min-height:56px;display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;margin-top:12px}
+}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
+<a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
+<nav aria-label="Navegação principal"><a class="btn sec" href="index.html">← Site I&M</a><button class="sec" onclick="show('catalog')">Cursos</button><button class="sec" onclick="show('mine')">Meus cursos</button>
+<button class="sec" onclick="show('verify')">Validar certificado</button><button class="sec" onclick="show('admin')">Administrador</button>
+<button id="authBtn" onclick="show('auth')">Entrar</button></nav></header>
+<main id="conteudo">
+<section id="view-catalog">
+<div class="hero"><h1>Cursos livres com certificado</h1>
+<div class="rules"><strong>Como funciona:</strong><ul>
+<li>✅ Estude pelo celular, no seu ritmo</li>
+<li>✅ Conclua <b>pelo menos 70% das aulas</b> para liberar a prova final</li>
+<li>✅ Aprovando na prova com <b>70% ou mais</b>, receba o certificado I&M com código e QR Code de validação</li>
+</ul></div>
+<p class="muted">Curso livre com certificado próprio da I&M Informática. Não é diploma técnico, de graduação ou pós-graduação, e não promete reconhecimento do MEC. Em vagas e processos seletivos, vale conforme o edital aceitar curso livre na área e carga horária.</p></div>
+<h2>Cursos</h2><div class="grid" id="courseGrid"></div>
+<h2>Trilhas (combos)</h2><div class="grid" id="trackGrid"></div>
+</section>
+<section id="view-buy" class="hidden"><div class="card pixbox"><button class="sec" onclick="show('catalog')">← Voltar aos cursos</button>
+<p class="muted"><b>Pagamento Pix — QR Code e copia e cola aqui mesmo, sem sair desta página</b></p>
+<h1 id="buyTitle">Comprar no Pix aqui mesmo</h1>
+<ol class="steps"><li>Escolha o curso ou trilha no painel de pagamento logo abaixo.</li><li>Informe o seu <b>e-mail</b> e toque em <b>“Registrar e-mail para receber o código de acesso”</b>. Esse e-mail é usado só para entregar o acesso da sua compra. Toque em enviar no seu e-mail e depois pague o Pix abaixo.</li><li>Com o e-mail válido preenchido, o <b>QR Code</b> e o <b>código copia e cola</b> são liberados no painel: pague no aplicativo do seu banco.</li><li>O <b>código de acesso chega automático no seu e-mail em até cerca de 5 minutos após a aprovação</b> do pagamento.</li></ol>
+<label>1. Escolha o curso ou trilha:</label><select id="buyProduct" onchange="updateBuy()"></select>
+<p class="price" id="buyPrice"></p>
+<label>2. Seu e-mail para receber o código de acesso:</label>
+<input id="buyEmail" type="email" autocomplete="email" inputmode="email" placeholder="Ex.: seuemail@gmail.com" oninput="updateBuy()">
+<p id="buyEmailMsg" class="muted">Preencha um e-mail válido para liberar o QR Code e o copia e cola.</p>
+<a class="btn" id="buyRegister" href="#">Registrar e-mail para receber o código de acesso</a>
+<p class="muted">Este e-mail é usado só para entregar o código de acesso da sua compra. Toque em enviar no seu e-mail e depois pague o Pix abaixo. O código chega automático no seu e-mail em até cerca de 5 minutos após a aprovação.</p>
+<p class="muted" id="buyBlocked"><b>3. Pagar o Pix:</b> preencha um e-mail válido no passo 2 para liberar o QR Code e o código copia e cola aqui.</p>
+<div id="buyPix" class="hidden">
+<h2>3. Pagar o Pix</h2><p>Escaneie o QR Code no app do seu banco ou copie o código e cole na opção Pix copia e cola. Confira o valor e o recebedor no app do seu banco (conta Mercado Pago da I&M Informática).</p>
+<div class="pixqr" id="buyQr" aria-label="QR Code Pix"></div>
+<label>Código Pix copia e cola</label><textarea class="pixcode" id="buyCode" readonly></textarea>
+<p><button onclick="copyPix()">Copiar código Pix</button> <span id="copyMsg"></span></p>
+</div>
+</div></section>
+<section id="view-auth" class="hidden"><h1 id="authTitle">Entrar</h1>
+<div class="card"><label>Nome completo (para o certificado)</label><input id="authName" autocomplete="name">
+<label>E-mail</label><input id="authEmail" type="email" autocomplete="email">
+<label>Senha</label><input id="authPass" type="password" autocomplete="current-password">
+<p id="authMsg"></p><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button>
+<p class="muted">Sua conta e progresso ficam salvos neste aparelho. Use o mesmo celular/computador para continuar.</p></div></section>
+<section id="view-mine" class="hidden"><h1>Meus cursos</h1><div id="mineList"></div></section>
+<section id="view-course" class="hidden"><div id="courseDetail"></div></section>
+<section id="view-quiz" class="hidden"><div id="quizDetail"></div></section>
+<section id="view-cert" class="hidden"><div id="certDetail"></div></section>
+<section id="view-verify" class="hidden"><h1>Validar certificado</h1><div class="card">
+<label>Código do certificado</label><input id="verifyCode" placeholder="IMC-...">
+<button onclick="verifyCert()">Validar</button><p id="verifyMsg"></p></div></section>
+<section id="view-admin" class="hidden"><h1>Administrador</h1><div class="card" id="adminBox">
+<label>Senha do administrador</label><input id="adminPass" type="password">
+<button onclick="adminLogin()">Entrar no painel</button><p id="adminMsg"></p></div>
+<div id="adminPanel" class="hidden"></div></section>
+</main>
+<footer>I&M Informática • WhatsApp (92) 99423-5355 • @montefuscoinformatica<br>
+<a class="btn sec" href="index.html">Site I&M Informática</a></footer>
+<script>
+const COURSES=[{"id":"basica","name":"Informática Básica","hours":40,"price":59.9,"modules":["Conhecendo o computador e o Windows", "Mouse, teclado e digitação", "Arquivos, pastas e o Explorador", "Organizar: copiar, mover, renomear e excluir", "Pendrive, backup e imprimir em PDF", "Programas essenciais do Windows", "Internet e navegador sem se perder", "E-mail e serviços online", "Segurança, senhas e golpes", "Projeto final: organizar seus documentos"],"videos":["1kCrztnx9rujGBSqWfBdvFYve-84ho0pU", "1QlPZeoouf2HcbYeDIl8TqdhYg4HOezJT", "1_Lu-PPfLgKJRUGAugiotB2xq-OgVKXMR", "15RPfHUf-4-0tosHUEb4Y1vU2YQ5sL8zN", "1YmKnFg2g-2K9sfDgcboFwCfSegmowEsG", "1BKNG8b_zr8ngf31drXmJWap5afoSiD-E", "1wsdIuCmUive_4VyRBqshsVWtkJjCLU8k", "1YN0mlhEERRZxCc8bRTY0YZYtzwX-Bux9", "1dSQs9vXi2_yzULm-y0p0JMb6NBNjMV37", "1tO4VrvU9J-NXh0bVtGUtXaWkHl9FukJN"],"quiz":[{"q":"Qual atalho copia um texto selecionado no Windows?","o":["Ctrl+C","Ctrl+V","Ctrl+X","Ctrl+P"],"a":0},{"q":"Para colar o que foi copiado, usa-se:","o":["Ctrl+C","Ctrl+V","Ctrl+Z","Ctrl+A"],"a":1},{"q":"O que é uma pasta no computador?","o":["Um programa","Um lugar para organizar arquivos","Um tipo de vírus","A tela inicial"],"a":1},{"q":"Qual extensão é de documento do Word?","o":[".mp3",".docx",".jpg",".exe"],"a":1},{"q":"Para pesquisar na internet, você usa:","o":["Um navegador","A lixeira","O bloco de notas","O desfragmentador"],"a":0},{"q":"E-mail serve para:","o":["Enviar e receber mensagens pela internet","Aumentar a memória","Limpar o computador","Trocar a senha do Wi-Fi"],"a":0},{"q":"Qual botão fecha uma janela no Windows?","o":["O X no canto superior","A barra de espaço","O botão iniciar","F1"],"a":0},{"q":"Pendrive é usado para:","o":["Guardar e transportar arquivos","Aumentar a tela","Imprimir","Carregar o celular"],"a":0},{"q":"Antes de desligar, o correto é:","o":["Tirar da tomada","Fechar programas e desligar pelo menu","Apertar o monitor","Remover a bateria"],"a":1},{"q":"Uma senha segura deve:","o":["Ser 123456","Misturar letras, números e símbolos","Ser sua data de nascimento","Ser igual em todos os sites"],"a":1}],"codeHash":"e380a3e64e0b7200a75bfee08ffb8508a64afb5162c1479eaa8882c29666f030"},{"id":"avancada","name":"Informática Avançada","hours":60,"price":79.9,"modules":["Windows avançado e configurações", "Gerenciador de Tarefas e desempenho", "Arquivos avançado: busca, extensões e compactação", "Rede, Wi-Fi, IP e compartilhamento", "Backup e restauração", "Drivers e Gerenciador de Dispositivos", "Atualizações e segurança do Windows", "Contas, privacidade e permissões", "Manutenção e solução de problemas", "Projeto final: PC rápido e seguro"],"videos":["avancada-01", "avancada-02", "avancada-03", "avancada-04", "avancada-05", "avancada-06", "avancada-07", "avancada-08", "avancada-09", "avancada-10"],"quiz":[{"q":"O Gerenciador de Tarefas é aberto com:","o":["Ctrl+Shift+Esc","Ctrl+P","Alt+F4","Win+R"],"a":0},{"q":"Para ver o IP do computador no Prompt, usa-se:","o":["ipconfig","dir","cls","format"],"a":0},{"q":"Backup significa:","o":["Cópia de segurança dos arquivos","Apagar arquivos","Formatar o disco","Atualizar o Windows"],"a":0},{"q":"SSD em relação ao HD tradicional é:","o":["Mais lento","Mais rápido","Igual","Só para celular"],"a":1},{"q":"Memória RAM serve para:","o":["Guardar arquivos para sempre","Executar programas em uso","Imprimir","Conectar Wi-Fi"],"a":1},{"q":"Um driver é:","o":["Programa que faz o hardware funcionar","Um cabo","Um vírus","Uma pasta"],"a":0},{"q":"Para desinstalar um programa, o caminho é:","o":["Configurações > Aplicativos","Lixeira","Área de trabalho","Navegador"],"a":0},{"q":"Restauração do sistema serve para:","o":["Voltar configurações a um ponto anterior","Apagar tudo","Aumentar a internet","Trocar a tela"],"a":0},{"q":"Compactar um arquivo (.zip) serve para:","o":["Diminuir tamanho e juntar arquivos","Aumentar o tamanho","Criptografar sempre","Imprimir"],"a":0},{"q":"Atualizações do Windows servem para:","o":["Segurança e correções","Deixar lento","Apagar programas","Nada"],"a":0}],"codeHash":"537f364931034495da7ae302bdb6355fa2d3e3e82220b873ccfb2cfc52ccb85f"},{"id":"excel","name":"Excel Prático","hours":40,"price":69.9,"modules":["Conhecendo o Excel e sua primeira planilha","Formatando sua planilha","Fórmulas básicas","SOMA, MÉDIA, MÁXIMO e MÍNIMO","Função SE: o Excel decide","SOMASE e CONTSE","PROCV: buscar pelo código","Classificar e filtrar","Gráficos que mostram a venda","Impressão e projeto final"],"videos":["1WF9pzyaVyGu_gE16fmOwbeoaxAn2YehI", "1nIL0dNlQMfNWw9gVYzuGP_N0abhVlqei", "1j8yMhhv6W_PaJZoTf9NAeCbtcIkEX6Yu", "1Nd44mJ3trk4AcyTskpgRdh2HHdH_W3ji", "19lxbhcGH1pYBzXFifivOl7qjrk0au-BP", "1QBjqe9-F7EEEi9e0JOn1w71ZdAuoBTUs", "16d0DIkLZgHfG64B3IkV6k-aV65LhgYBT", "1PXSqHMZSV-MishSqtI215lHWGR8Metxi", "1Je7LYLexBi8qzbkHFz4YHxG36vKeIida", "1qbR8qmE4lY22fOqyRwWHlFLVWnw4NNEO"],"quiz":[{"q":"No Excel, a célula B3 fica:","o":["Na coluna 3, linha B","Na coluna B, linha 3","Na terceira planilha","No arquivo B","Na guia B3"],"a":1},{"q":"A extensão padrão de uma pasta de trabalho do Excel é:","o":[".docx",".pptx",".xlsx",".pdf",".jpg"],"a":2},{"q":"Para editar o conteúdo de uma célula sem apagar tudo, usa-se:","o":["Delete","F2","Esc","Ctrl+P","Alt+F4"],"a":1},{"q":"Ao digitar uma linha de venda, a tecla que confirma e anda para a direita é:","o":["Enter","Tab C) Esc","Shift","F4"],"a":1},{"q":"Toda fórmula no Excel começa com:","o":["#","@","=","$","%"],"a":2},{"q":"=SOMA(B2:B10) calcula:","o":["Só B2 e B10","De B2 até B10","B2 dividido por B10","A média de B2 a B10","O maior valor"],"a":1},{"q":"=SOMA(B2;B5) soma:","o":["De B2 até B5","Apenas B2 e B5","B2 menos B5","Texto de B2","Nada, está errada"],"a":1},{"q":"A função que devolve a maior venda de um intervalo é:","o":["MÉDIA","MÍNIMO C) MÁXIMO","CONT.NÚM","SOMA"],"a":2},{"q":"Alt+= no Excel:","o":["Imprime","Insere a SOMA automática","Fecha o arquivo","Cria gráfico","Trava a referência"],"a":1},{"q":"Erro #DIV/0! significa:","o":["Arquivo não encontrado","Divisão por zero ou célula vazia","Senha errada","Sem internet","Impressora desligada"],"a":1}],"codeHash":"fbb6fa726712477fcac4c8ad0b54e987b1ea04af8d472394941dae0ddd8498b6"},{"id":"word","name":"Word Prático","hours":40,"price":59.9,"modules":["Conhecendo o Word e seu primeiro documento", "Formatação de texto: fonte, negrito e cor", "Parágrafos, alinhamento e espaçamento", "Listas, marcadores e numeração", "Estilos e sumário automático", "Tabelas profissionais", "Imagens, formas e legendas", "Cabeçalho, rodapé e número de página", "Revisão, ortografia e mala direta", "Impressão, PDF e projeto final"],"videos":["word-01", "word-02", "word-03", "word-04", "word-05", "word-06", "word-07", "word-08", "word-09", "word-10"],"quiz":[{"q":"No Word em português, qual atalho salva o documento?","o":["Ctrl+S","Ctrl+B","Ctrl+N","Ctrl+P","Ctrl+T"],"a":1},{"q":"Ao digitar um parágrafo longo, o certo é:","o":["Apertar Enter no fim de cada linha","Digitar sem Enter e deixar o Word quebrar a linha","Usar espaços para alinhar","Digitar tudo em maiúsculas","Salvar só no final"],"a":1},{"q":"Dois cliques sobre uma palavra no Word:","o":["Apagam a palavra","Selecionam a palavra","Selecionam o parágrafo","Abrem o corretor","Salvam o documento"],"a":1},{"q":"Ctrl+Z serve para:","o":["Refazer","Desfazer a última ação C) Colar","Imprimir","Selecionar tudo"],"a":1},{"q":"O Pincel de Formatação serve para:","o":["Pintar a página","Copiar a formatação de um trecho para outro","Apagar o texto","Inserir imagem","Numerar páginas"],"a":1},{"q":"Texto colado da internet veio com formatação estranha. A melhor saída é:","o":["Digitar tudo de novo","Colar como Manter Somente Texto e formatar","Aumentar a fonte","Imprimir assim mesmo","Trocar de computador"],"a":1},{"q":"Para o sumário automático funcionar, os títulos precisam estar:","o":["Em negrito e fonte grande","Com estilos Título 1, Título 2 etc.","Sublinhados","Em maiúsculas","Centralizados"],"a":1},{"q":"O documento mudou de páginas. Para corrigir o sumário:","o":["Digitar os números de novo","Botão direito no sumário > Atualizar Campo > índice inteiro C) Apagar o sumário","Imprimir sem sumário","Fechar e abrir o Word"],"a":1},{"q":"Em tabela longa, para o cabeçalho repetir em todas as páginas:","o":["Copiar a linha em cada página","Ativar Repetir Linhas de Cabeçalho","Mesclar tudo","Diminuir a fonte","Usar paisagem"],"a":1},{"q":"Mesclar células de uma tabela significa:","o":["Apagar células","Juntar duas ou mais células em uma","Somar valores","Ordenar linhas","Congelar a tabela"],"a":1}],"codeHash":"05023554833fa209333060467352f90203a0f9781cd88b213dc393be7cbf4f4a"},{"id":"montagem","name":"Montagem e Manutenção","hours":60,"price":99.9,"modules":["Segurança e método de trabalho", "Peças do computador: placa-mãe, processador e memória", "Armazenamento, fonte, placa de vídeo e gabinete", "Montagem passo a passo: preparando a placa", "Montagem no gabinete, cabos e primeiro boot", "Limpeza e pasta térmica", "Formatação e instalação do Windows 10", "Drivers, atualizações e programas essenciais", "Diagnóstico de defeitos", "Projeto final: manutenção completa e atendimento"],"videos":["montagem-01", "montagem-02", "montagem-03", "montagem-04", "montagem-05", "montagem-06", "montagem-07", "montagem-08", "montagem-09", "montagem-10"],"quiz":[{"q":"Antes de abrir o computador, deve-se:","o":["Desligar e tirar da tomada","Ligar para testar","Molhar as mãos","Usar chave de fenda grande"],"a":0},{"q":"A pulseira antiestática protege contra:","o":["Eletricidade estática","Água","Calor","Vírus"],"a":0},{"q":"A pasta térmica fica entre:","o":["Processador e cooler","HD e fonte","Memória e placa-mãe","Monitor e gabinete"],"a":0},{"q":"Notebook esquentando e desligando pode ser:","o":["Ventoinha suja ou pasta térmica seca","Tela grande","Muita memória","Wi-Fi fraco"],"a":0},{"q":"A fonte de alimentação:","o":["Converte energia para as peças","Guarda arquivos","Mostra imagem","Conecta internet"],"a":0},{"q":"Memória RAM mal encaixada pode causar:","o":["PC não ligar ou apitar","Internet lenta","Impressora falhar","Som baixo"],"a":0},{"q":"Para limpar ventoinha, o ideal é:","o":["Pincel macio e ar comprimido","Água e sabão","Aspirador forte encostado","Pano molhado"],"a":0},{"q":"Formatar significa:","o":["Apagar e reinstalar o sistema","Limpar a tela","Trocar peças","Atualizar o antivírus"],"a":0},{"q":"Antes de formatar, é essencial:","o":["Fazer backup dos arquivos","Apagar tudo sem olhar","Trocar o HD","Desligar o Wi-Fi"],"a":0},{"q":"Diagnóstico correto segue:","o":["Sintoma, hipótese, um teste por vez","Trocar tudo de uma vez","Chutar a peça","Formatar primeiro"],"a":0}],"codeHash":"83da0fb9981283cb98aa234f9da1711c8f36af5c8a0ca6c727c674977f6dd004"},{"id":"concursos","name":"Informática para Concursos","hours":40,"price":69.9,"modules":["Hardware e software", "Windows para prova", "Arquivos, pastas e atalhos", "Word para prova", "Excel para prova", "Internet e navegadores", "E-mail e nuvem", "Segurança da informação", "Redes e conceitos cobrados", "Questões estilo concurso e revisão final"],"videos":["concursos-01", "concursos-02", "concursos-03", "concursos-04", "concursos-05", "concursos-06", "concursos-07", "concursos-08", "concursos-09", "concursos-10"],"quiz":[{"q":"No Windows, Ctrl+Z serve para:","o":["Desfazer","Refazer","Salvar","Imprimir"],"a":0},{"q":"Hardware é:","o":["A parte física do computador","Os programas","A internet","O usuário"],"a":0},{"q":"Software é:","o":["A parte física","Os programas","O monitor","O teclado"],"a":1},{"q":"No Excel, toda fórmula começa com:","o":["=","+","@","#"],"a":0},{"q":"A função SOMA no Excel:","o":["Soma valores","Conta letras","Ordena","Apaga"],"a":0},{"q":"No Word, Ctrl+N (português) aplica:","o":["Negrito","Novo documento","Salvar","Sublinhado"],"a":0},{"q":"URL é:","o":["O endereço de um site","Um vírus","Um programa","Uma senha"],"a":0},{"q":"Phishing é:","o":["Golpe para roubar dados","Um antivírus","Um navegador","Um backup"],"a":0},{"q":"A unidade de armazenamento maior é:","o":["KB","MB","GB","TB"],"a":3},{"q":"Intranet é:","o":["Rede interna de uma organização","Internet mundial","Um site de compras","Um e-mail"],"a":0}],"codeHash":"94d066820267cf01f05a671ad5a6926fbea0990770f55eaf9e642127654158bd"},{"id":"prompts","name":"Prompts de IA","hours":30,"price":59.9,"modules":["Como falar com a IA","Estrutura de um bom prompt","Prompts para estudo","Prompts para trabalho","Prompts para negócio","Modelos prontos para copiar"],"quiz":[{"q":"Um bom prompt deve ser:","o":["Claro, com contexto e objetivo","Uma palavra só","Sem dizer o que quer","Sempre em inglês"],"a":0},{"q":"Pedir um formato de saída ajuda a IA a:","o":["Responder organizado como você quer","Ficar mais lenta","Errar mais","Não responder"],"a":0},{"q":"Dar exemplos no prompt serve para:","o":["Mostrar o padrão esperado","Confundir a IA","Gastar tempo","Nada"],"a":0},{"q":"Se a resposta veio ruim, o melhor é:","o":["Refinar o prompt com mais detalhes","Desistir","Repetir igual","Apagar a conta"],"a":0},{"q":"Pedir para a IA agir como especialista é:","o":["Definir um papel/contexto","Um erro","Proibido","Só para programadores"],"a":0},{"q":"Dividir uma tarefa grande em etapas:","o":["Melhora o resultado","Piora sempre","Não muda nada","Trava a IA"],"a":0},{"q":"Informações pessoais sensíveis no prompt:","o":["Devem ser evitadas","Devem ser sempre enviadas","São obrigatórias","Ajudam a IA"],"a":0},{"q":"A IA pode errar, por isso é importante:","o":["Conferir informações importantes","Acreditar em tudo","Nunca usar","Só usar de madrugada"],"a":0},{"q":"Colchetes [tema] num modelo de prompt indicam:","o":["Parte para você trocar pelos seus dados","Erro de digitação","Segredo","Link"],"a":0},{"q":"Pedir revisão e correção de um texto à IA é:","o":["Um uso válido e comum","Impossível","Só para empresas","Proibido"],"a":0}],"codeHash":"1f791541ca2cf3525e544c33b4c3aea99fcfd66f33f8cdd7ef473731ff4b640a"},{"id":"celular","name":"Celular sem Medo","hours":20,"price":39.9,"modules":["Ligar e desbloquear","Chamadas e contatos","WhatsApp sem medo","Fotos e câmera","Internet e aplicativos","Segurança no celular"],"quiz":[{"q":"Para ligar o celular desligado, você deve:","o":["Apertar e segurar o botão lateral por alguns segundos","Sacudir o aparelho","Apertar a tela com força"],"a":0},{"q":"Para voltar à tela inicial de qualquer lugar:","o":["Desligue o celular","Toque no botão do meio embaixo da tela","Tire a bateria"],"a":1},{"q":"Onde se aumenta o tamanho da letra?","o":["Na câmera","Em Configurações, em Tela/Visor ou Acessibilidade","No WhatsApp apenas"],"a":1},{"q":"Para clarear a tela no sol:","o":["Aumentar o brilho no painel rápido (deslizar de cima para baixo)","Desligar o Wi-Fi","Tirar a capinha"],"a":0},{"q":"Salvar contato com nome serve para:","o":["Gastar memória","Ligar tocando no nome, sem digitar número","Bloquear a pessoa"],"a":1},{"q":"'Filho' mandou mensagem de número novo pedindo dinheiro. O certo é:","o":["Mandar o Pix rápido","Ligar para o número antigo e confirmar falando com ele","Mandar metade"],"a":1},{"q":"Para mandar áudio no WhatsApp:","o":["Apertar e segurar o botão do microfone e falar","Gritar com o celular","Digitar com letras maiúsculas"],"a":0},{"q":"Dois risquinhos azuis no WhatsApp significam:","o":["Mensagem apagada","A pessoa leu a mensagem","Sem internet"],"a":1},{"q":"Na chamada de vídeo, a luz deve ficar:","o":["Atrás de você","Na sua frente, iluminando seu rosto","Apagada"],"a":1},{"q":"Para ampliar uma foto na galeria:","o":["Dois dedos na tela, afastando um do outro","Apertar o botão lateral","Virar o celular de cabeça para baixo"],"a":0}],"codeHash":"58ddeebe463ab80e76d8a0875457781c03572531159ca13579275af2626f058c"},{"id":"seguranca","name":"Segurança contra Golpes Digitais","hours":20,"price":39.9,"modules":["Como o golpista pensa","Golpes no WhatsApp","Pix seguro","Links e mensagens falsas","Senhas e verificação em duas etapas","O que fazer se cair em golpe"],"quiz":[{"q":"Chega mensagem de número novo com foto da sua filha: 'troquei de celular, faz um Pix urgente'. O que fazer primeiro?","o":["Fazer o Pix para ajudar rápido","Ligar para o número antigo dela ou fazer chamada de vídeo","Pedir a chave Pix e pagar","Responder pedindo o valor"],"a":1},{"q":"Quem liga diz ser do banco e pede o código que chegou por SMS para cancelar uma compra. Você:","o":["Passa o código","Passa só os três primeiros números","Desliga e liga para o número atrás do cartão","Pede para ligar mais tarde"],"a":2},{"q":"'Sua conta será bloqueada em 30 minutos, clique aqui.' A atitude certa é:","o":["Clicar e confirmar os dados","Ignorar o link e abrir o aplicativo oficial do banco","Responder com a senha","Encaminhar para a família"],"a":1},{"q":"Para proteger o WhatsApp contra clonagem, o essencial é:","o":["Trocar a foto de perfil","Ativar a confirmação em duas etapas com PIN","Apagar conversas antigas D) Usar só Wi-Fi"],"a":1},{"q":"Você ganhou um prêmio e pedem o código de 6 dígitos do SMS para confirmar. Isso é:","o":["Procedimento normal","Tentativa de clonagem da sua conta","Confirmação do banco","Entrega dos Correios"],"a":1},{"q":"Antes de confirmar um Pix para uma conta nova, o mais importante conferir é:","o":["A cor do aplicativo","Nome completo e banco de quem vai receber","O horário","Seu saldo apenas"],"a":1},{"q":"A 'conta segura' que o falso atendente manda você usar para proteger o saldo:","o":["É um serviço do Banco Central","Não existe: é a conta do golpista","Só funciona à noite","É criada pelo gerente"],"a":1},{"q":"Boleto de energia chegou por WhatsApp de número desconhecido com desconto para pagar hoje. Você:","o":["Paga para aproveitar","Gera a segunda via no aplicativo oficial da empresa","Pede outro boleto ao mesmo número","Paga metade"],"a":1},{"q":"Na tela de pagamento do boleto, o beneficiário é uma pessoa física desconhecida, mas a conta é de uma empresa. Você: A) Paga mesmo assim","o":["Para e não paga: sinal de boleto falso","Paga em dinheiro","Ignora o nome"],"a":1},{"q":"Celular de R$ 2.999 anunciado por R$ 899, só hoje, pagamento só no Pix. Provavelmente é:","o":["Promoção verdadeira","Loja falsa","Erro do site","Queima de estoque oficial"],"a":1}],"codeHash":"46012e432495969709aae5ec8d16da075d1d9a9cad06e014857372e8091d02c5"}];
+const ADMIN_BLOB={"salt":"cXD2oP2Y2sHN2Rqlcxqr8g==","iv":"nPz4G3MN3qBdfpub","data":"G4PXHbx0AO9JIt7r31PZjf3tdGEmgWalcwQl90hKVTNkI6B2QGutC7xbO09BpiiDs6lmDxqlHjaA/kMx0eTagmMAgI9QLrUWdM7GGpSUUfk0bRWiabpZcCkkkepeql/FPql0kF9y4qNXjQzroyP1WocsJtPNJSUdl/5aVPaZn4AbvuuoZl1s0lYXpJdAsj2Yokm0uLnz+NZFj6h+rI9fH53HVZB6xuQnBMwPnAIoqpx17vzJ7JLQ+CJi9LFlSD03hvZpDjGXsMb8JafgiQX5wyK64T6WB1BEv39WvUABHmkK0WGWTFZ2OTjtZo/1eCGZzmQ="}; const ADMIN_HASH="fd87c22f8df00274a612148f7af3ef81d4ac1c4945057aeb9a0b5151397ebb18";
+const TRACKS=[
+ {id:'trilha-escritorio',name:'Trilha Escritório Completo',hours:120,price:149.90,ids:['basica','excel','word']},
+ {id:'trilha-tecnico',name:'Trilha Técnico de Informática',hours:160,price:199.90,ids:['basica','avancada','montagem']},
+ {id:'trilha-familia',name:'Trilha Família Segura',hours:40,price:69.90,ids:['celular','seguranca']}];
+const PRODUCTS=[{"id": "basica", "name": "Curso Informática Básica", "price": 59.9, "txid": "IMCURBASICA", "pix": "00020126730014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180211IMCURBASICA520400005303986540559.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62150511IMCURBASICA6304A04B"}, {"id": "avancada", "name": "Curso Informática Avançada", "price": 79.9, "txid": "IMCURAVANCADA", "pix": "00020126750014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180213IMCURAVANCADA520400005303986540579.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62170513IMCURAVANCADA6304C35F"}, {"id": "excel", "name": "Curso Excel Prático", "price": 69.9, "txid": "IMCUREXCEL", "pix": "00020126720014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180210IMCUREXCEL520400005303986540569.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62140510IMCUREXCEL6304F3D7"}, {"id": "word", "name": "Curso Word Prático", "price": 59.9, "txid": "IMCURWORD", "pix": "00020126710014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180209IMCURWORD520400005303986540559.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62130509IMCURWORD6304B22F"}, {"id": "montagem", "name": "Curso Montagem e Manutenção", "price": 99.9, "txid": "IMCURMONTAGEM", "pix": "00020126750014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180213IMCURMONTAGEM520400005303986540599.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62170513IMCURMONTAGEM63042F00"}, {"id": "concursos", "name": "Curso Informática para Concursos", "price": 69.9, "txid": "IMCURCONCURSOS", "pix": "00020126760014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180214IMCURCONCURSOS520400005303986540569.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62180514IMCURCONCURSOS63043C16"}, {"id": "prompts", "name": "Curso Prompts de IA", "price": 59.9, "txid": "IMCURPROMPTS", "pix": "00020126740014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180212IMCURPROMPTS520400005303986540559.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62160512IMCURPROMPTS6304DFC9"}, {"id": "celular", "name": "Curso Celular sem Medo", "price": 39.9, "txid": "IMCURCELULAR", "pix": "00020126740014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180212IMCURCELULAR520400005303986540539.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62160512IMCURCELULAR6304B074"}, {"id": "seguranca", "name": "Curso Segurança contra Golpes Digitais", "price": 39.9, "txid": "IMCURSEGURANCA", "pix": "00020126760014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180214IMCURSEGURANCA520400005303986540539.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62180514IMCURSEGURANCA6304981D"}, {"id": "trilha-escritorio", "name": "Trilha Escritório Completo", "price": 149.9, "txid": "IMCURESCRITORIO", "pix": "00020126770014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180215IMCURESCRITORIO5204000053039865406149.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62190515IMCURESCRITORIO630473B1"}, {"id": "trilha-tecnico", "name": "Trilha Técnico de Informática", "price": 199.9, "txid": "IMCURTECNICO", "pix": "00020126740014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180212IMCURTECNICO5204000053039865406199.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62160512IMCURTECNICO6304B60D"}, {"id": "trilha-familia", "name": "Trilha Família Segura", "price": 69.9, "txid": "IMCURFAMILIA", "pix": "00020126740014br.gov.bcb.pix0136fc292e7b-497a-4c38-a3b8-47723a7695180212IMCURFAMILIA520400005303986540569.905802BR5917MIGUEL MONTEFUSCO6015PRESIDENTE FIGU62160512IMCURFAMILIA6304447A"}];
+const $=id=>document.getElementById(id);
+const money=v=>'R$ '+v.toFixed(2).replace('.',',');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let session=store.get('imc_session',null);
+let adminCodes=null;try{adminCodes=JSON.parse(sessionStorage.getItem('imc_admin_codes')||'null')}catch(e){}
+function isAdmin(){return !!(adminCodes&&Object.keys(adminCodes).length)}
+function adminLogout(){adminCodes=null;try{sessionStorage.removeItem('imc_admin_codes')}catch(e){} $('adminPanel').classList.add('hidden');$('adminBox').classList.remove('hidden');$('adminPass').value='';show('catalog')}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function users(){return store.get('imc_users',{})} function saveUsers(u){store.set('imc_users',u)}
+function me(){return session?users()[session]:null}
+function show(v){['catalog','buy','auth','mine','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+ $('authBtn').textContent=me()?('Sair ('+me().name.split(' ')[0]+')'):'Entrar';
+ if(v==='mine')renderMine(); window.scrollTo(0,0)}
+$('authBtn').onclick=()=>{if(me()){session=null;store.set('imc_session',null);show('catalog')}else show('auth')};
+function renderCatalog(){
+ $('courseGrid').innerHTML=COURSES.map(c=>`<article class="card"><h3>${c.name}</h3><ul class="meta"><li>🕒 ${c.hours}h</li><li>📄 Apostila PDF</li><li>📝 Prova final</li><li>🎓 Certificado</li></ul>
+ <p class="pricelabel">Investimento</p><p class="price">${money(c.price)}</p><p>${c.modules.slice(0,3).join(' • ')}…</p>
+ <div class="actions"><button onclick="openBuy('${c.id}')">Pagar com Pix aqui — ${money(c.price)}</button>
+ <button class="sec" onclick="openCourse('${c.id}')">Ver curso</button></div></article>`).join('');
+ $('trackGrid').innerHTML=TRACKS.map(t=>`<article class="card"><h3>${t.name}</h3><ul class="meta"><li>🕒 ${t.hours}h</li><li>🎓 Certificado de cada curso</li></ul><p class="muted">${t.ids.map(id=>COURSES.find(c=>c.id===id).name).join(' + ')}</p>
+ <p class="pricelabel">Investimento</p><p class="price">${money(t.price)}</p><p class="muted">Certificado de cada curso da trilha.</p>
+ <div class="actions"><button onclick="openBuy('${t.id}')">Pagar com Pix aqui — ${money(t.price)}</button></div></article>`).join('');
+}
+async function register(){
+ const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value;
+ if(name.length<3||!email.includes('@')||pass.length<6){$('authMsg').innerHTML='<span class="err">Preencha nome, e-mail válido e senha com 6+ caracteres.</span>';return}
+ const u=users(); if(u[email]){$('authMsg').innerHTML='<span class="err">Já existe conta com esse e-mail. Faça login.</span>';return}
+ u[email]={name,passHash:await sha(pass),unlocked:{},progress:{},quiz:{},certs:{}}; saveUsers(u);
+ session=email;store.set('imc_session',email);show('mine');
+}
+async function login(){
+ const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,u=users();
+ if(!u[email]||u[email].passHash!==await sha(pass)){$('authMsg').innerHTML='<span class="err">E-mail ou senha incorretos. Se é sua primeira vez, toque em Criar conta.</span>';return}
+ session=email;store.set('imc_session',email);show('mine');
+}
+function progressOf(c){const u=me();if(!u)return 0;const done=(u.progress[c.id]||[]).length;return Math.round(done/c.modules.length*100)}
+function renderMine(){
+ if(isAdmin()){$('mineList').innerHTML='<p>✅ <b>Modo administrador:</b> todos os cursos liberados, sem código de aluno.</p>'+COURSES.map(c=>{const p=progressOf(c);
+  return `<div class="card" style="margin:12px 0"><h3>${c.name}</h3><div class="bar"><i style="width:${p}%"></i></div><p>${p}% concluído</p>
+  <button onclick="openCourse('${c.id}')">Entrar no curso</button></div>`}).join('');return}
+ if(!me()){$('mineList').innerHTML='<div class="card"><p>Entre ou crie sua conta para ver seus cursos.</p><button onclick="show(\'auth\')">Entrar / criar conta</button></div>';return}
+ const u=me();const ids=Object.keys(u.unlocked);
+ $('mineList').innerHTML='<p>Olá, <b>'+u.name+'</b></p>'+(ids.length?ids.map(id=>{const c=COURSES.find(x=>x.id===id);const p=progressOf(c);
+  return `<div class="card" style="margin:12px 0"><h3>${c.name}</h3><div class="bar"><i style="width:${p}%"></i></div><p>${p}% concluído</p>
+  <button onclick="openCourse('${c.id}')">${p?'Continuar':'Começar'}</button></div>`}).join('')
+  :'<div class="card"><p>Você ainda não tem curso liberado. Compre no Pix aqui na plataforma e, após a aprovação, o código de acesso chega automático no e-mail registrado. Depois abra o curso e digite o código.</p><button onclick="show(\'catalog\')">Ver cursos</button></div>');
+}
+let current=null;
+const VIDEO_SIZES={"basica-01.txt": 1991832, "basica-02.txt": 1889620, "basica-03.txt": 1962080, "basica-04.txt": 2056176, "basica-05.txt": 2112056, "basica-06.txt": 2365268, "basica-07.txt": 2304124, "basica-08.txt": 2447248, "basica-09.txt": 2493216, "basica-10.txt": 2624848, "excel-01.txt": 3122856, "excel-02.txt": 1514968, "excel-03.txt": 1665828, "excel-04.txt": 1558084, "excel-05.txt": 1617188, "excel-06.txt": 1726184, "excel-07.txt": 1541336, "excel-08.txt": 1484040, "excel-09.txt": 1423456, "excel-10.txt": 1639084, "montagem-01.txt": 2878860, "montagem-02.txt": 2872472, "montagem-03.txt": 2441224, "montagem-04.txt": 2709288, "montagem-05.txt": 2481332, "montagem-06.txt": 2612292, "montagem-07.txt": 2434144, "montagem-08.txt": 2573016, "montagem-09.txt": 2662712, "montagem-10.txt": 2735260, "word-01.txt": 2490184, "word-02.txt": 2482456, "word-03.txt": 2599116, "word-04.txt": 2694320, "word-05.txt": 2752668, "word-06.txt": 2362564, "word-07.txt": 2599952, "word-08.txt": 2575076, "word-09.txt": 2493692, "word-10.txt": 2669436, "avancada-01.txt": 2160800, "avancada-02.txt": 2078048, "avancada-03.txt": 2355288, "avancada-04.txt": 2192420, "avancada-05.txt": 2335224, "avancada-06.txt": 2305516, "avancada-07.txt": 2242164, "avancada-08.txt": 2247176, "avancada-09.txt": 2269816, "avancada-10.txt": 2415060, "concursos-01.txt": 2390232, "concursos-02.txt": 2294396, "concursos-03.txt": 2485272, "concursos-04.txt": 2327716, "concursos-05.txt": 2422280, "concursos-06.txt": 2304248, "concursos-07.txt": 2520484, "concursos-08.txt": 2694932, "concursos-09.txt": 2485384, "concursos-10.txt": 2784968};
+async function playLesson(btn){const wrap=btn.closest('.video-wrap'),v=wrap.querySelector('video'),label=btn.querySelector('span');
+ document.querySelectorAll('.video-wrap video').forEach(x=>{if(x!==v&&!x.paused)x.pause()});
+ if(v.dataset.blob){wrap.classList.add('playing');try{await v.play()}catch(e){wrap.classList.remove('playing')}return}
+ if(btn.disabled)return;btn.disabled=true;
+ try{
+  const name=v.dataset.file,total=VIDEO_SIZES[name]||0;
+  label.textContent='⏳ Carregando aula… 0%';
+  const resp=await fetch('videos/'+name,{cache:'force-cache'});
+  if(!resp.ok)throw new Error('HTTP '+resp.status);
+  let text='';
+  if(resp.body&&resp.body.getReader){const reader=resp.body.getReader(),dec=new TextDecoder();let got=0;
+   for(;;){const{done,value}=await reader.read();if(done)break;got+=value.length;text+=dec.decode(value,{stream:true});
+    if(total)label.textContent='⏳ Carregando aula… '+Math.min(99,Math.round(got/total*100))+'%';}
+   text+=dec.decode();
+  }else{text=await resp.text()}
+  label.textContent='⏳ Preparando vídeo…';
+  const bin=atob(text.trim()),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i+=65536){const end=Math.min(i+65536,bin.length);for(let j=i;j<end;j++)bytes[j]=bin.charCodeAt(j)}
+  v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));v.dataset.blob='1';v.preload='auto';
+  wrap.classList.add('playing');await v.play();
+ }catch(e){wrap.classList.remove('playing');label.textContent='⚠ Não carregou. Toque para tentar de novo';btn.disabled=false;return}
+ btn.disabled=false;label.textContent='▶ Assistir aula'}
+function setupLessonVideos(){const vids=[...document.querySelectorAll('.video-wrap video')];if(!('IntersectionObserver' in window)){vids.forEach(v=>{if(v.dataset.poster)v.poster=v.dataset.poster});return}const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;io.unobserve(v)}})},{rootMargin:'240px 0px'});vids.forEach(v=>io.observe(v))}
+function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
+ const prog=u?(u.progress[c.id]||[]):[],quizScore=u?u.quiz[c.id]:null,cert=u?u.certs[c.id]:null;
+ const p=progressOf(c);
+ $('courseDetail').innerHTML=`<button class="sec" onclick="show('catalog')">← Voltar</button><h1>${c.name}</h1>
+ <p class="muted">${c.hours}h • ${money(c.price)} • certificado após concluir pelo menos 70% das aulas e aprovar na prova (nota mínima 70%)</p>
+ ${unlocked?`${isAdmin()?'<p class="ok">✅ Modo administrador: curso liberado sem código de aluno.</p>':''}<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-prog.length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
+ <button onclick="downloadPdf()">Baixar apostila PDF do curso</button> <span id="pdfMsg"></span>
+ <h2>Aulas</h2>${c.modules.map((m,i)=>`<div class="lesson"><input type="checkbox" aria-label="Marcar aula ${i+1} como concluída" ${prog.includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Toque em Assistir aula: carrega só esta videoaula. Depois faça o exercício e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<span class="video-wrap"><video controls playsinline preload="none" data-file="${c.id}-${String(i+1).padStart(2,'0')}.txt" ${c.videos[i].length>20?`data-poster="https://lh3.googleusercontent.com/d/${c.videos[i]}=w640"`:``} title="Videoaula ${i+1}: ${m}" aria-label="Videoaula ${i+1}: ${m}"></video><button type="button" class="video-play" onclick="playLesson(this)" aria-label="Assistir aula ${i+1}: ${m}"><span>▶ Assistir aula</span></button></span>`:''}</span></div>`).join('')}
+ <h2>Prova final</h2><p>${quizScore?('Sua melhor nota: <b>'+quizScore+'%</b>'):'10 questões. Nota mínima: 70%.'}</p>
+ <button onclick="openQuiz()" ${p<70?'disabled':''}>${p<70?'Conclua pelo menos 70% das aulas para liberar a prova (você está em '+p+'%)':'Fazer prova final'}</button>
+ ${cert?`<p><button onclick="showCert('${c.id}')">Ver meu certificado</button></p>`:''}`
+ :`<div class="card"><h2>Acesso do aluno</h2><p>Já comprou? Digite o código de acesso enviado automático para seu e-mail após a aprovação do Pix.</p>
+ ${u?'': '<p class="err">Primeiro entre ou crie sua conta.</p><button onclick="show(\'auth\')">Entrar / criar conta</button>'}
+ <label>Código de acesso</label><input id="accessCode" placeholder="IM-XXXX-XXXX" style="text-transform:uppercase">
+ <button onclick="unlock()">Liberar meu curso</button><p id="unlockMsg"></p>
+ <p>Ainda não comprou?</p><button onclick="openBuy('${c.id}')">Pagar com Pix aqui — ${money(c.price)}</button></div>
+ <h2>Conteúdo do curso</h2>${c.modules.map((m,i)=>`<div class="lesson"><span><b>Aula ${i+1}:</b> ${m}</span></div>`).join('')}`}`;
+ show('course');setupLessonVideos();
+}
+async function unlock(){const code=$('accessCode').value.trim().toUpperCase();const u=users();
+ if(await sha(code)!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
+ u[session].unlocked[current.id]=code;saveUsers(u);openCourse(current.id)}
+function toggleLesson(i,on){if(!session){openCourse(current.id);return}const u=users();const arr=new Set(u[session].progress[current.id]||[]);
+ on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);openCourse(current.id)}
+async function deriveKey(password,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
+ try{const code=(me()&&me().unlocked[current.id])||(adminCodes&&adminCodes[current.id]);
+ let txt='';const r0=await fetch('cursos-data/'+current.id+'.txt');
+ if(r0.ok){txt=await r0.text()}else{for(let i=0;i<10;i++){const r=await fetch('cursos-data/'+current.id+'-0'+i+'.txt');if(!r.ok)break;txt+=await r.text()}}
+ const raw=Uint8Array.from(atob(txt.trim()),ch=>ch.charCodeAt(0));
+ const key=await deriveKey(code,raw.slice(0,16));
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(16,28)},key,raw.slice(28));
+ const url=URL.createObjectURL(new Blob([plain],{type:'application/pdf'}));
+ const a=document.createElement('a');a.href=url;a.download='apostila-'+current.id+'.pdf';a.click();
+ $('pdfMsg').innerHTML='<span class="ok">PDF liberado.</span>';
+ }catch(e){$('pdfMsg').innerHTML='<span class="err">Não consegui abrir o PDF. Confira sua internet e tente de novo.</span>'}}
+function openQuiz(){const c=current;if(progressOf(c)<70){alert('Conclua pelo menos 70% das aulas para fazer a prova. Você está em '+progressOf(c)+'%.');openCourse(c.id);return}
+ $('quizDetail').innerHTML=`<h1>Prova final — ${c.name}</h1><p>Responda as 10 questões. Nota mínima para aprovar: <b>70%</b>.</p>
+ ${c.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div>`).join('')}
+ <button onclick="submitQuiz()">Enviar prova</button><p id="quizMsg"></p>`;show('quiz')}
+async function submitQuiz(){const c=current;if(!session){$('quizMsg').innerHTML='<span class="err">Entre com uma conta de aluno para enviar a prova e gerar o certificado.</span>';return}if(progressOf(c)<70){$('quizMsg').innerHTML='<span class="err">Prova bloqueada: conclua pelo menos 70% das aulas primeiro.</span>';return}let right=0,answered=0;
+ c.quiz.forEach((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');if(s){answered++;if(+s.value===q.a)right++}});
+ if(answered<c.quiz.length){$('quizMsg').innerHTML='<span class="err">Responda todas as questões.</span>';return}
+ const score=Math.round(right/c.quiz.length*100);const u=users();
+ u[session].quiz[c.id]=Math.max(u[session].quiz[c.id]||0,score);
+ if(score>=70&&!u[session].certs[c.id]){
+   const date=new Date().toISOString().slice(0,10);
+   const payload=[u[session].name,c.id,date].join('|');
+   const sig=(await sha(payload+'|IMCURSOS2026')).slice(0,10).toUpperCase();
+   u[session].certs[c.id]={code:'IMC-'+btoa(unescape(encodeURIComponent(payload))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')+'-'+sig,date,score};
+ }
+ saveUsers(u);
+ if(score>=70){showCert(c.id)}else{$('quizMsg').innerHTML=`<span class="err">Você fez ${score}%. Revise a apostila e tente de novo.</span><p><button onclick="openCourse('${c.id}')">Voltar ao curso</button></p>`}
+}
+function esc(x){return String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function certHtml(name,c,date,code,score){const d=date.split('-').reverse().join('/');
+return `<div class="cert"><div class="brand">I<span>&</span>M Informática<small>SOLUÇÕES TECNOLÓGICAS • PRESIDENTE FIGUEIREDO/AM</small></div>
+<h2>Certificado de Conclusão</h2><div class="rule"></div>
+<p>Certificamos que</p><div class="student">${esc(name)}</div>
+<p>concluiu pelo menos 70% das aulas e foi aprovado(a)${score?' com nota <b>'+score+'%</b>':''} na prova final do curso livre</p>
+<div class="course">${esc(c.name)}</div>
+<p>com carga horária de <b>${c.hours} horas</b>.</p>
+<div class="content"><b>Conteúdo programático</b><ul>${c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul></div>
+<p>Presidente Figueiredo/AM, ${d}.</p>
+<div class="foot"><div><div class="sign">Isac da Silva Santos</div><div class="sigline"><b>Isac da Silva Santos</b><br>Responsável — I&M Informática</div></div>
+<div class="qr"><div id="certQr"></div><p>Aponte a câmera para validar<br><span class="code">${esc(code)}</span></p></div></div>
+<p style="font-size:12px;color:#666">Curso livre com certificado próprio da I&M Informática, conforme a Lei nº 9.394/1996. Não é diploma técnico, de graduação ou pós-graduação. Valide em isacdev89.github.io/im-informatica/cursos.html</p></div>`}
+function makeQr(code){const el=$('certQr');if(el&&window.QRCode){el.innerHTML='';new QRCode(el,{text:'https://isacdev89.github.io/im-informatica/cursos.html#validar='+encodeURIComponent(code),width:128,height:128,correctLevel:QRCode.CorrectLevel.M})}}
+function showCert(id){const c=COURSES.find(x=>x.id===id),u=me(),cert=u.certs[id];
+ $('certDetail').innerHTML=certHtml(u.name,c,cert.date,cert.code,cert.score)+
+ `<p class="noprint"><button onclick="window.print()">Imprimir / salvar em PDF</button>
+ <button class="sec" onclick="openCourse('${id}')">Voltar ao curso</button></p>`;show('cert');makeQr(cert.code)}
+async function verifyCert(){const code=$('verifyCode').value.trim();
+ try{const m=code.match(/^IMC-(.+)-([0-9A-F]{10})$/);if(!m)throw 0;
+ const payload=decodeURIComponent(escape(atob(m[1].replaceAll('-','+').replaceAll('_','/'))));
+ const sig=(await sha(payload+'|IMCURSOS2026')).slice(0,10).toUpperCase();
+ if(sig!==m[2])throw 0;
+ const [name,cid,date]=payload.split('|');const c=COURSES.find(x=>x.id===cid);if(!c)throw 0;
+ $('verifyMsg').innerHTML='<span class="ok">Certificado válido.</span>'+certHtml(name,c,date,code);makeQr(code);
+ }catch(e){$('verifyMsg').innerHTML='<span class="err">Código inválido. Confira se copiou o código completo.</span>'}}
+
+function adminEnrollments(){return store.get('imc_admin_enrollments',[])}
+function saveAdminEnrollments(list){store.set('imc_admin_enrollments',list)}
+function freeProductOptions(){
+ const courses=COURSES.map(c=>`<option value="${c.id}">Curso: ${esc(c.name)} (${c.hours}h) — sem custo</option>`).join('');
+ const tracks=TRACKS.map(t=>`<option value="${t.id}">Trilha: ${esc(t.name)} (${t.hours}h) — sem custo</option>`).join('');
+ return courses+tracks;
+}
+function enrollmentCourseIds(productId){const track=TRACKS.find(t=>t.id===productId);return track?track.ids:[productId]}
+function enrollmentProductName(productId){
+ const track=TRACKS.find(t=>t.id===productId);if(track)return track.name;
+ const course=COURSES.find(c=>c.id===productId);return course?course.name:productId;
+}
+function enrollmentMessage(enrollment){
+ const lines=Object.entries(enrollment.codes).map(([courseId,code])=>{
+  const course=COURSES.find(c=>c.id===courseId);
+  return '- '+(course?course.name:courseId)+': '+code;
+ });
+ return 'Olá, '+enrollment.name+'! Sua matrícula gratuita na I&M Cursos foi liberada.\n\n'+
+  enrollment.productName+'\nCódigo(s) de acesso:\n'+lines.join('\n')+'\n\n'+
+  'Como entrar:\n1. Acesse https://isacdev89.github.io/im-informatica/cursos.html\n'+
+  '2. Toque em Entrar e crie sua conta com o nome '+enrollment.name+' e o e-mail '+enrollment.email+'.\n'+
+  '3. Abra o curso e digite o código de acesso acima.\n\nBons estudos!\nI&M Informática';
+}
+function enrollmentMailto(enrollment){
+ return 'mailto:'+encodeURIComponent(enrollment.email)+
+  '?subject='+encodeURIComponent('Seu acesso gratuito — '+enrollment.productName+' | I&M Cursos')+
+  '&body='+encodeURIComponent(enrollmentMessage(enrollment));
+}
+async function copyEnrollmentMessage(id){
+ const enrollment=adminEnrollments().find(x=>String(x.id)===String(id));if(!enrollment)return;
+ try{await navigator.clipboard.writeText(enrollmentMessage(enrollment));$('freeMsg').innerHTML='<span class="ok">✅ Mensagem com o código copiada.</span>'}
+ catch(e){$('freeMsg').innerHTML='<span class="err">Não consegui copiar automaticamente. Use o botão de enviar por e-mail.</span>'}
+}
+function deleteEnrollment(id){
+ if(!confirm('Excluir este registro de matrícula do painel? Isso não cancela o código já entregue ao aluno.'))return;
+ saveAdminEnrollments(adminEnrollments().filter(x=>String(x.id)!==String(id)));
+ renderFreeEnrollments();$('freeResult').innerHTML='';
+ $('freeMsg').innerHTML='<span class="ok">Registro excluído do painel.</span>';
+}
+function enrollmentHtml(enrollment){
+ const date=new Date(enrollment.createdAt).toLocaleString('pt-BR');
+ const codes=Object.entries(enrollment.codes).map(([courseId,code])=>{
+  const course=COURSES.find(c=>c.id===courseId);
+  return `<div class="codebox"><b>${esc(course?course.name:courseId)}</b><br><b>${esc(code)}</b></div>`;
+ }).join('');
+ return `<div class="enroll-item"><p><b>${esc(enrollment.name)}</b> (${esc(enrollment.email)})<br>
+ <b>${esc(enrollment.productName)}</b> • matrícula gratuita em ${esc(date)}</p>${codes}
+ <div class="actions-row"><a class="btn" href="${enrollmentMailto(enrollment)}">Enviar código por e-mail</a>
+ <button class="sec" onclick="copyEnrollmentMessage('${enrollment.id}')">Copiar mensagem</button>
+ <button class="sec" onclick="deleteEnrollment('${enrollment.id}')">Excluir registro</button></div></div>`;
+}
+function renderFreeEnrollments(){
+ const box=$('freeList');if(!box)return;
+ const list=adminEnrollments();
+ box.innerHTML=list.length?list.slice().reverse().map(enrollmentHtml).join(''):
+  '<p class="muted">Nenhuma matrícula gratuita registrada neste aparelho ainda.</p>';
+}
+function enrollFreeStudent(){
+ if(!isAdmin()){$('freeMsg').innerHTML='<span class="err">Entre como administrador primeiro.</span>';return}
+ const name=$('freeName').value.trim();
+ const email=$('freeEmail').value.trim().toLowerCase();
+ const productId=$('freeProduct').value;
+ if(name.length<3){$('freeMsg').innerHTML='<span class="err">Informe o nome completo do aluno.</span>';$('freeName').focus();return}
+ if(!validEmail(email)){$('freeMsg').innerHTML='<span class="err">Informe um e-mail válido do aluno.</span>';$('freeEmail').focus();return}
+ const courseIds=enrollmentCourseIds(productId);const codes={};
+ for(const courseId of courseIds){
+  if(!adminCodes[courseId]){$('freeMsg').innerHTML='<span class="err">Não encontrei o código deste curso. Saia e entre novamente como administrador.</span>';return}
+  codes[courseId]=adminCodes[courseId];
+ }
+ const list=adminEnrollments();
+ const existing=list.find(x=>x.email===email&&x.productId===productId);
+ const enrollment=existing||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+ enrollment.name=name;enrollment.email=email;enrollment.productId=productId;
+ enrollment.productName=enrollmentProductName(productId);enrollment.courseIds=courseIds;
+ enrollment.codes=codes;enrollment.source='admin-gratuito';enrollment.createdAt=new Date().toISOString();
+ if(!existing)list.push(enrollment);
+ saveAdminEnrollments(list);renderFreeEnrollments();
+ $('freeMsg').innerHTML='<span class="ok">✅ '+(existing?'Matrícula atualizada':'Aluno cadastrado sem custo')+': '+esc(name)+' — '+esc(enrollment.productName)+'.</span>';
+ $('freeResult').innerHTML='<h3>Código para entregar ao aluno</h3>'+enrollmentHtml(enrollment)+
+  '<p class="muted">Envie por e-mail ou copie a mensagem e cole no WhatsApp do aluno. Ele cria a conta com esse nome/e-mail e digita o código no curso.</p>';
+ $('freeResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function adminLogin(){const pass=$('adminPass').value;
+ if(await sha(pass)!==ADMIN_HASH){$('adminMsg').innerHTML='<span class="err">Senha incorreta.</span>';return}
+ try{const salt=Uint8Array.from(atob(ADMIN_BLOB.salt),ch=>ch.charCodeAt(0));
+ const iv=Uint8Array.from(atob(ADMIN_BLOB.iv),ch=>ch.charCodeAt(0));
+ const data=Uint8Array.from(atob(ADMIN_BLOB.data),ch=>ch.charCodeAt(0));
+ const key=await deriveKey(pass,salt);
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);
+ const codes=JSON.parse(new TextDecoder().decode(plain));
+ adminCodes=codes;try{sessionStorage.setItem('imc_admin_codes',JSON.stringify(codes))}catch(e){}
+ const u=users();
+ $('adminPanel').innerHTML=`<div class="card"><h2>✅ Administrador logado</h2><p>Você entra em <b>todos os cursos e aulas sem código de aluno</b>, inclusive apostila PDF.</p><p><button onclick="show('catalog')">Ver cursos liberados</button> <button class="sec" onclick="show('mine')">Meus cursos (todos)</button> <button class="sec" onclick="adminLogout()">Sair do administrador</button></p></div>
+ <div class="card free-enroll" style="margin-top:14px"><h2>🎓 Cadastrar aluno sem custo</h2>
+ <p>Libere um curso ou trilha gratuitamente, sem Pix. O código aparece na hora para enviar ao aluno e a matrícula fica registrada abaixo.</p>
+ <label for="freeName">Nome completo do aluno</label><input id="freeName" autocomplete="name" placeholder="Ex.: Maria da Silva">
+ <label for="freeEmail">E-mail do aluno</label><input id="freeEmail" type="email" autocomplete="email" inputmode="email" placeholder="Ex.: aluno@gmail.com">
+ <label for="freeProduct">Curso ou trilha sem custo</label><select id="freeProduct">${freeProductOptions()}</select>
+ <button onclick="enrollFreeStudent()">Cadastrar aluno sem custo e gerar código</button>
+ <p id="freeMsg" aria-live="polite"></p><div id="freeResult"></div>
+ <p class="muted">O aluno cria a própria conta com o nome/e-mail cadastrados e digita o código no curso. Como esta plataforma é estática, o registro das matrículas gratuitas fica salvo neste aparelho/navegador do administrador.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Matrículas gratuitas registradas</h2><div id="freeList"></div></div>
+ <div class="card" style="margin-top:14px"><h2>Códigos de acesso (envio automático após Pix aprovado; manual só como apoio)</h2>
+ ${COURSES.map(c=>`<p><b>${c.name}</b> (${money(c.price)}): <b>${codes[c.id]}</b>
+ <button class="sec" onclick="navigator.clipboard.writeText('${codes[c.id]}')">Copiar</button></p>`).join('')}
+ <p class="muted">Trilha: envie os códigos de cada curso da trilha. Não divulgue estes códigos publicamente; troque-os se vazarem.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Alunos neste aparelho</h2>
+ ${Object.entries(u).length?Object.entries(u).map(([email,x])=>`<p><b>${x.name}</b> (${email}) — cursos: ${Object.keys(x.unlocked).join(', ')||'nenhum'}; certificados: ${Object.keys(x.certs).length}</p>`).join(''):'<p>Nenhum aluno cadastrado neste aparelho. O progresso de cada aluno fica no aparelho dele.</p>'}
+ </div>`;
+ $('adminPanel').classList.remove('hidden');$('adminBox').classList.add('hidden');renderFreeEnrollments();
+ }catch(e){$('adminMsg').innerHTML='<span class="err">Não consegui abrir o painel.</span>'}}
+function openBuy(id){const sel=$('buyProduct');
+ if(!sel.options.length)sel.innerHTML=PRODUCTS.map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}</option>`).join('');
+ if(id)sel.value=id; if(me()&&!$('buyEmail').value)$('buyEmail').value=session||'';
+ show('buy');updateBuy()}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)}
+function updateBuy(){const p=PRODUCTS.find(x=>x.id===$('buyProduct').value)||PRODUCTS[0];const email=$('buyEmail').value.trim().toLowerCase();const ok=validEmail(email);
+ $('buyPrice').textContent=money(p.price);$('buyTitle').textContent=p.name;
+ const subject='PEDIDO-CURSO '+p.txid;
+ const body='Produto: '+p.id+'\nIdentificador: '+p.txid+'\nE-mail para receber o código de acesso: '+email;
+ $('buyRegister').href='mailto:isacdev.santos@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ $('buyRegister').style.opacity=ok?'1':'.5';$('buyRegister').style.pointerEvents=ok?'auto':'none';
+ $('buyEmailMsg').innerHTML=ok?'<span class="ok">E-mail válido. Registre o pedido e depois pague o Pix abaixo.</span>':'Preencha um e-mail válido para liberar o QR Code e o copia e cola.';
+ $('buyPix').classList.toggle('hidden',!ok);$('buyBlocked').classList.toggle('hidden',ok);
+ if(ok){$('buyCode').value=p.pix;const qr=$('buyQr');qr.innerHTML='';
+  if(window.QRCode)new QRCode(qr,{text:p.pix,width:256,height:256,correctLevel:QRCode.CorrectLevel.M});
+  else qr.textContent='Use o código copia e cola abaixo.';}
+}
+async function copyPix(){const code=$('buyCode').value;
+ try{await navigator.clipboard.writeText(code);$('copyMsg').innerHTML='<span class="ok">✓ Código copiado</span>'}
+ catch(e){$('buyCode').select();document.execCommand('copy');$('copyMsg').innerHTML='<span class="ok">✓ Código copiado</span>'}}
+renderCatalog();
+if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}
+</script></body></html>
