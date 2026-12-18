@@ -215,7 +215,29 @@ function renderMine(){
   :'<div class="card"><p>Você ainda não tem curso liberado. Compre no Pix aqui na plataforma e, após a aprovação, o código de acesso chega automático no e-mail registrado. Depois abra o curso e digite o código.</p><button onclick="show(\'catalog\')">Ver cursos</button></div>');
 }
 let current=null;
-function playLesson(btn){const wrap=btn.closest('.video-wrap'),v=wrap.querySelector('video');document.querySelectorAll('.video-wrap video').forEach(x=>{if(x!==v&&!x.paused)x.pause()});if(!v.src){v.preload='auto';v.src=v.dataset.src;v.load()}wrap.classList.add('playing');const p=v.play();if(p)p.catch(()=>{wrap.classList.remove('playing')})}
+const VIDEO_SIZES={"basica-01.txt": 1991832, "basica-02.txt": 1889620, "basica-03.txt": 1962080, "basica-04.txt": 2056176, "basica-05.txt": 2112056, "basica-06.txt": 2365268, "basica-07.txt": 2304124, "basica-08.txt": 2447248, "basica-09.txt": 2493216, "basica-10.txt": 2624848, "excel-01.txt": 3122856, "excel-02.txt": 1514968, "excel-03.txt": 1665828, "excel-04.txt": 1558084, "excel-05.txt": 1617188, "excel-06.txt": 1726184, "excel-07.txt": 1541336, "excel-08.txt": 1484040, "excel-09.txt": 1423456, "excel-10.txt": 1639084};
+async function playLesson(btn){const wrap=btn.closest('.video-wrap'),v=wrap.querySelector('video'),label=btn.querySelector('span');
+ document.querySelectorAll('.video-wrap video').forEach(x=>{if(x!==v&&!x.paused)x.pause()});
+ if(v.dataset.blob){wrap.classList.add('playing');try{await v.play()}catch(e){wrap.classList.remove('playing')}return}
+ if(btn.disabled)return;btn.disabled=true;
+ try{
+  const name=v.dataset.file,total=VIDEO_SIZES[name]||0;
+  label.textContent='⏳ Carregando aula… 0%';
+  const resp=await fetch('videos/'+name,{cache:'force-cache'});
+  if(!resp.ok)throw new Error('HTTP '+resp.status);
+  let text='';
+  if(resp.body&&resp.body.getReader){const reader=resp.body.getReader(),dec=new TextDecoder();let got=0;
+   for(;;){const{done,value}=await reader.read();if(done)break;got+=value.length;text+=dec.decode(value,{stream:true});
+    if(total)label.textContent='⏳ Carregando aula… '+Math.min(99,Math.round(got/total*100))+'%';}
+   text+=dec.decode();
+  }else{text=await resp.text()}
+  label.textContent='⏳ Preparando vídeo…';
+  const bin=atob(text.trim()),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i+=65536){const end=Math.min(i+65536,bin.length);for(let j=i;j<end;j++)bytes[j]=bin.charCodeAt(j)}
+  v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));v.dataset.blob='1';v.preload='auto';
+  wrap.classList.add('playing');await v.play();
+ }catch(e){wrap.classList.remove('playing');label.textContent='⚠ Não carregou. Toque para tentar de novo';btn.disabled=false;return}
+ btn.disabled=false;label.textContent='▶ Assistir aula'}
 function setupLessonVideos(){const vids=[...document.querySelectorAll('.video-wrap video')];if(!('IntersectionObserver' in window)){vids.forEach(v=>{if(v.dataset.poster)v.poster=v.dataset.poster});return}const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const v=e.target;if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;io.unobserve(v)}})},{rootMargin:'240px 0px'});vids.forEach(v=>io.observe(v))}
 function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
  const prog=u?(u.progress[c.id]||[]):[],quizScore=u?u.quiz[c.id]:null,cert=u?u.certs[c.id]:null;
@@ -224,7 +246,7 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(
  <p class="muted">${c.hours}h • ${money(c.price)} • certificado após concluir pelo menos 70% das aulas e aprovar na prova (nota mínima 70%)</p>
  ${unlocked?`${isAdmin()?'<p class="ok">✅ Modo administrador: curso liberado sem código de aluno.</p>':''}<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-prog.length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
  <button onclick="downloadPdf()">Baixar apostila PDF do curso</button> <span id="pdfMsg"></span>
- <h2>Aulas</h2>${c.modules.map((m,i)=>`<div class="lesson"><input type="checkbox" aria-label="Marcar aula ${i+1} como concluída" ${prog.includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Toque em Assistir aula: carrega só esta videoaula. Depois faça o exercício e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<span class="video-wrap"><video controls playsinline preload="none" data-src="https://drive.usercontent.google.com/download?id=${c.videos[i]}&export=download&confirm=t" data-poster="https://lh3.googleusercontent.com/d/${c.videos[i]}=w640" title="Videoaula ${i+1}: ${m}" aria-label="Videoaula ${i+1}: ${m}"></video><button type="button" class="video-play" onclick="playLesson(this)" aria-label="Assistir aula ${i+1}: ${m}"><span>▶ Assistir aula</span></button></span>`:''}</span></div>`).join('')}
+ <h2>Aulas</h2>${c.modules.map((m,i)=>`<div class="lesson"><input type="checkbox" aria-label="Marcar aula ${i+1} como concluída" ${prog.includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Toque em Assistir aula: carrega só esta videoaula. Depois faça o exercício e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<span class="video-wrap"><video controls playsinline preload="none" data-file="${c.id}-${String(i+1).padStart(2,'0')}.txt" data-poster="https://lh3.googleusercontent.com/d/${c.videos[i]}=w640" title="Videoaula ${i+1}: ${m}" aria-label="Videoaula ${i+1}: ${m}"></video><button type="button" class="video-play" onclick="playLesson(this)" aria-label="Assistir aula ${i+1}: ${m}"><span>▶ Assistir aula</span></button></span>`:''}</span></div>`).join('')}
  <h2>Prova final</h2><p>${quizScore?('Sua melhor nota: <b>'+quizScore+'%</b>'):'10 questões. Nota mínima: 70%.'}</p>
  <button onclick="openQuiz()" ${p<70?'disabled':''}>${p<70?'Conclua pelo menos 70% das aulas para liberar a prova (você está em '+p+'%)':'Fazer prova final'}</button>
  ${cert?`<p><button onclick="showCert('${c.id}')">Ver meu certificado</button></p>`:''}`
