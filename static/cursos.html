@@ -34,6 +34,7 @@ label{font-weight:700}.bar{background:#123a6e;border-radius:99px;height:16px;ove
 .cert .sigline{border-top:2px solid #0b2a52;padding-top:6px;min-width:260px}
 .cert .qr{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;color:#444}.cert .qr #certQr{display:flex;justify-content:center;align-items:center;width:128px;height:128px;margin:0 auto}.cert .qr img,.cert .qr canvas{display:block;margin:0 auto}.cert .qr p{text-align:center;margin:8px auto 0}
 .cert .code{display:block;text-align:center;font-family:monospace;font-size:12px;word-break:break-all;max-width:300px;margin:4px auto 0}
+.cert-back{margin-top:24px;page-break-before:always;break-before:page}.cert .back-note{color:#52657d;font-size:14px;margin:18px 0 0}.cert .back-id{font-weight:800;color:#0b2a52;margin:10px 0 4px}.cert .legal{font-size:12px;color:#52657d;text-align:center;margin:18px 0 0}@media print{.cert{page-break-inside:avoid;break-inside:avoid}.cert-back{margin-top:0}}
 .free-enroll{border:2px solid #2ee66b}.enroll-item{border-top:1px solid #2b5a94;padding:14px 0}.enroll-item:first-child{border-top:0}.codebox{background:#071426;border:1px dashed #ffd34d;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:640px){.cert{padding:30px 22px}.cert .content ul{columns:1}.cert .foot{justify-content:center;text-align:center}}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
 .pixbox{max-width:720px;margin:auto}.pixqr{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:16px auto}.pixqr img,.pixqr canvas{display:block}.pixcode{width:100%;min-height:96px;border-radius:10px;padding:12px;font-size:14px;word-break:break-all}.steps li{margin:8px 0}footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}main{max-width:none;padding:0}.cert{box-shadow:none}}@page{size:A4 landscape;margin:10mm}
@@ -164,7 +165,7 @@ button,.btn{white-space:normal;overflow-wrap:break-word}
 <h3>Quem vende</h3>
 <p><strong>I&amp;M Informática</strong>, responsável <strong>Isac da Silva Santos</strong>, Presidente Figueiredo/AM. Atendimento online e a domicílio (sem loja física aberta ao público). WhatsApp <a href="https://wa.me/5592994235355">(92) 99423-5355</a> e e-mail <a href="mailto:isacdev.santos@gmail.com">isacdev.santos@gmail.com</a>. Respondemos solicitações de atendimento em até 5 dias.</p>
 <h3>Curso livre e certificado</h3>
-<p>Os cursos são <strong>cursos livres online</strong>, com carga horária somando os minutos do roteiro de estudos de cada curso (videoaulas quando houver, leitura da apostila, exercícios guiados, mini-projeto e avaliação), arredondada para baixo. A prova final libera ao concluir pelo menos 70% das aulas; o certificado é emitido após concluir 100% das aulas, os exercícios guiados e o mini-projeto do roteiro de estudos e alcançar pelo menos 70% na prova final, e o aluno recebe <strong>certificado próprio da I&amp;M Informática</strong>, com conteúdo programático, carga horária e código/QR de conferência. <strong>Não é diploma</strong> de curso técnico, graduação ou pós-graduação, <strong>não é credenciado nem autorizado pelo MEC</strong>, não confere habilitação profissional e não garantimos aceitação ou pontuação em concurso, processo seletivo ou vaga: isso depende do edital, do órgão ou da instituição. Confira as regras antes da compra. A conferência pelo código verifica o formato e os dados informados no certificado; guarde também seu comprovante de compra.</p>
+<p>Os cursos são <strong>cursos livres online</strong>, com carga horária somando os minutos do roteiro de estudos de cada curso (videoaulas quando houver, leitura da apostila, exercícios guiados, mini-projeto e avaliação), arredondada para baixo. A prova final libera ao concluir pelo menos 70% das aulas; o certificado é emitido após concluir 100% das aulas, os exercícios guiados e o mini-projeto do roteiro de estudos e alcançar pelo menos 70% na prova final, e o aluno recebe <strong>certificado próprio da I&amp;M Informática</strong>, com conteúdo programático no verso, carga horária e código/QR de conferência. <strong>Não é diploma</strong> de curso técnico, graduação ou pós-graduação, <strong>não é credenciado nem autorizado pelo MEC</strong>, não confere habilitação profissional e não garantimos aceitação ou pontuação em concurso, processo seletivo ou vaga: isso depende do edital, do órgão ou da instituição. Confira as regras antes da compra. A conferência pelo código verifica o formato e os dados informados no certificado; guarde também seu comprovante de compra.</p>
 <h3>Apostilas</h3>
 <p>Material digital em PDF para estudo pessoal, sem certificado. Após a confirmação do Pix, o arquivo é enviado ao e-mail registrado; se não chegar, fale com o suporte. Não redistribua o arquivo.</p>
 <h3>Pagamento Pix</h3>
@@ -335,11 +336,19 @@ return `<div class="cert"><div class="brand">I<span>&</span>M Informática<small
 <p>concluiu as aulas, os exercícios guiados e o mini-projeto e foi aprovado(a)${score?' com nota <b>'+score+'%</b>':''} na prova final do curso livre</p>
 <div class="course">${esc(c.name)}</div>
 <p>com carga horária de <b>${c.hours} horas</b>, conforme o roteiro de estudos do curso (videoaulas quando houver, leitura da apostila, exercícios guiados, mini-projeto e avaliação), total planejado arredondado para baixo.</p>
-<div class="content"><b>Conteúdo programático</b><ul>${c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul></div>
+<p class="back-note">Conteúdo programático no verso deste certificado.</p>
 <p>Presidente Figueiredo/AM, ${d}.</p>
 <div class="foot"><div><div class="sign">Isac da Silva Santos</div><div class="sigline"><b>Isac da Silva Santos</b><br>Responsável — I&M Informática</div></div>
 <div class="qr"><div id="certQr"></div><p>Aponte a câmera para validar<br><span class="code">${esc(code)}</span></p></div></div>
-<p style="font-size:12px;color:#52657d;text-align:center;margin:14px 0 0">Curso livre: não é diploma nem credenciado pelo MEC. Certificado próprio da I&amp;M Informática; não confere habilitação profissional. Confira o código em isacdev89.github.io/im-informatica/cursos.html</p></div>`}
+<p class="legal">Curso livre: não é diploma nem credenciado pelo MEC.</p></div>
+<div class="cert cert-back"><div class="brand">I<span>&</span>M Informática<small>VERSO DO CERTIFICADO</small></div>
+<h2>Conteúdo programático</h2><div class="rule"></div>
+<p class="back-id">${esc(name)} • ${esc(c.name)} • ${c.hours} horas</p>
+<p>Presidente Figueiredo/AM, ${d}.</p>
+<div class="content"><ul>${c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul></div>
+<p><b>Código de conferência:</b><br><span class="code">${esc(code)}</span></p>
+<p class="back-note">Confira o código em isacdev89.github.io/im-informatica/cursos.html</p>
+<p class="legal">Curso livre: não é diploma nem credenciado pelo MEC.</p></div>`}
 function makeQr(code){const el=$('certQr');if(el&&window.QRCode){el.innerHTML='';new QRCode(el,{text:'https://isacdev89.github.io/im-informatica/cursos.html#validar='+encodeURIComponent(code),width:128,height:128,correctLevel:QRCode.CorrectLevel.M})}}
 function showCert(id){const c=COURSES.find(x=>x.id===id),u=me(),cert=u.certs[id];
  $('certDetail').innerHTML=certHtml(u.name,c,cert.date,cert.code,cert.score)+
