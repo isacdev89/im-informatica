@@ -335,11 +335,11 @@ return `<div class="cert"><div class="brand">I<span>&</span>M Informática<small
 <p>concluiu as aulas, os exercícios guiados e o mini-projeto e foi aprovado(a)${score?' com nota <b>'+score+'%</b>':''} na prova final do curso livre</p>
 <div class="course">${esc(c.name)}</div>
 <p>com carga horária de <b>${c.hours} horas</b>, conforme o roteiro de estudos do curso (videoaulas quando houver, leitura da apostila, exercícios guiados, mini-projeto e avaliação), total planejado arredondado para baixo.</p>
-<div class="mec-alert" role="note">⚠️ Curso livre: não é diploma nem credenciado pelo MEC<small>Certificado próprio da I&amp;M Informática; não confere habilitação profissional.</small></div><div class="content"><b>Conteúdo programático</b><ul>${c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul></div>
+<div class="content"><b>Conteúdo programático</b><ul>${c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')}</ul></div>
 <p>Presidente Figueiredo/AM, ${d}.</p>
 <div class="foot"><div><div class="sign">Isac da Silva Santos</div><div class="sigline"><b>Isac da Silva Santos</b><br>Responsável — I&M Informática</div></div>
 <div class="qr"><div id="certQr"></div><p>Aponte a câmera para validar<br><span class="code">${esc(code)}</span></p></div></div>
-<p style="font-size:16px;font-weight:800;color:#071426;background:#fff3cd;border:2px solid #b97d00;border-radius:10px;padding:12px">⚠️ Curso livre: não é diploma nem credenciado pelo MEC. Certificado emitido pela I&amp;M Informática, Presidente Figueiredo/AM. Confira o código em isacdev89.github.io/im-informatica/cursos.html</p></div>`}
+<p style="font-size:12px;color:#52657d;text-align:center;margin:14px 0 0">Curso livre: não é diploma nem credenciado pelo MEC. Certificado próprio da I&amp;M Informática; não confere habilitação profissional. Confira o código em isacdev89.github.io/im-informatica/cursos.html</p></div>`}
 function makeQr(code){const el=$('certQr');if(el&&window.QRCode){el.innerHTML='';new QRCode(el,{text:'https://isacdev89.github.io/im-informatica/cursos.html#validar='+encodeURIComponent(code),width:128,height:128,correctLevel:QRCode.CorrectLevel.M})}}
 function showCert(id){const c=COURSES.find(x=>x.id===id),u=me(),cert=u.certs[id];
  $('certDetail').innerHTML=certHtml(u.name,c,cert.date,cert.code,cert.score)+
