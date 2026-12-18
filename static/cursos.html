@@ -36,15 +36,42 @@ label{font-weight:700}.bar{background:#123a6e;border-radius:99px;height:16px;ove
 .cert .code{font-family:monospace;font-size:12px;word-break:break-all;max-width:300px}
 @media(max-width:640px){.cert{padding:30px 22px}.cert .content ul{columns:1}.cert .foot{justify-content:center;text-align:center}}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
 .pixbox{max-width:720px;margin:auto}.pixqr{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:16px auto}.pixqr img,.pixqr canvas{display:block}.pixcode{width:100%;min-height:96px;border-radius:10px;padding:12px;font-size:14px;word-break:break-all}.steps li{margin:8px 0}footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}main{max-width:none;padding:0}.cert{box-shadow:none}}@page{size:A4 landscape;margin:10mm}
+
+/* IHC I&M: cores com significado, contraste >4,5:1, foco visivel, alvos grandes */
+body{font-size:17px}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:3px;border-radius:6px}
+button,.btn{min-height:52px;line-height:1.25}
+button:hover,.btn:hover{filter:brightness(1.07)}
+main h2{margin:36px 0 14px;padding-top:8px;border-top:2px solid #2b5a94}
+.hero p{max-width:75ch}
+.hero .rules{background:#0d2c52;border:1px solid #2b5a94;border-left:6px solid #2ee66b;border-radius:12px;padding:14px 18px;margin:16px 0}
+.hero .rules li{margin:6px 0}
+.card{box-shadow:0 4px 18px #0006}
+.card h3{font-size:22px;line-height:1.3}
+.meta{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;color:#c7d9f2;font-size:15px}
+.pricelabel{margin:12px 0 0;color:#c7d9f2;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.price{margin:2px 0 8px}
+.ok,.err{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid currentColor}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd34d;outline-offset:2px}
+::placeholder{color:#40536b;opacity:1}
+.skiplink{position:absolute;left:-9999px;top:0;background:#f5b301;color:#071426;padding:12px 16px;font-weight:800;z-index:20}
+.skiplink:focus{left:8px;top:8px}
+@media(max-width:640px){main{padding:16px 12px 48px}nav button,nav .btn{flex:1 1 auto;text-align:center}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
+<a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
-<nav><a class="btn sec" href="https://tinyurl.com/2965dox2">← Site I&M</a><button class="sec" onclick="show('catalog')">Cursos</button><button class="sec" onclick="show('mine')">Meus cursos</button>
+<nav aria-label="Navegação principal"><a class="btn sec" href="https://tinyurl.com/2965dox2">← Site I&M</a><button class="sec" onclick="show('catalog')">Cursos</button><button class="sec" onclick="show('mine')">Meus cursos</button>
 <button class="sec" onclick="show('verify')">Validar certificado</button><button class="sec" onclick="show('admin')">Administrador</button>
 <button id="authBtn" onclick="show('auth')">Entrar</button></nav></header>
-<main>
+<main id="conteudo">
 <section id="view-catalog">
 <div class="hero"><h1>Cursos livres com certificado</h1>
-<p>Estude pelo celular e conclua <b>pelo menos 70% das aulas</b> para liberar a prova final. Aprovando na prova com <b>70% ou mais</b>, receba seu certificado I&M com código e QR Code de validação.</p>
+<div class="rules"><strong>Como funciona:</strong><ul>
+<li>✅ Estude pelo celular, no seu ritmo</li>
+<li>✅ Conclua <b>pelo menos 70% das aulas</b> para liberar a prova final</li>
+<li>✅ Aprovando na prova com <b>70% ou mais</b>, receba o certificado I&M com código e QR Code de validação</li>
+</ul></div>
 <p class="muted">Curso livre com certificado próprio da I&M Informática. Não é diploma técnico, de graduação ou pós-graduação, e não promete reconhecimento do MEC. Em vagas e processos seletivos, vale conforme o edital aceitar curso livre na área e carga horária.</p></div>
 <h2>Cursos</h2><div class="grid" id="courseGrid"></div>
 <h2>Trilhas (combos)</h2><div class="grid" id="trackGrid"></div>
@@ -108,12 +135,12 @@ function show(v){['catalog','buy','auth','mine','course','quiz','cert','verify',
  if(v==='mine')renderMine(); window.scrollTo(0,0)}
 $('authBtn').onclick=()=>{if(me()){session=null;store.set('imc_session',null);show('catalog')}else show('auth')};
 function renderCatalog(){
- $('courseGrid').innerHTML=COURSES.map(c=>`<article class="card"><h3>${c.name}</h3><p class="muted">Carga horária: ${c.hours}h • Apostila PDF • Prova final • Certificado</p>
- <p class="price">${money(c.price)}</p><p>${c.modules.slice(0,3).join(' • ')}…</p>
+ $('courseGrid').innerHTML=COURSES.map(c=>`<article class="card"><h3>${c.name}</h3><ul class="meta"><li>🕒 ${c.hours}h</li><li>📄 Apostila PDF</li><li>📝 Prova final</li><li>🎓 Certificado</li></ul>
+ <p class="pricelabel">Investimento</p><p class="price">${money(c.price)}</p><p>${c.modules.slice(0,3).join(' • ')}…</p>
  <div class="actions"><button onclick="openBuy('${c.id}')">Pagar com Pix aqui — ${money(c.price)}</button>
  <button class="sec" onclick="openCourse('${c.id}')">Ver curso</button></div></article>`).join('');
- $('trackGrid').innerHTML=TRACKS.map(t=>`<article class="card"><h3>${t.name}</h3><p class="muted">${t.hours}h • ${t.ids.map(id=>COURSES.find(c=>c.id===id).name).join(' + ')}</p>
- <p class="price">${money(t.price)}</p><p class="muted">Certificado de cada curso da trilha.</p>
+ $('trackGrid').innerHTML=TRACKS.map(t=>`<article class="card"><h3>${t.name}</h3><ul class="meta"><li>🕒 ${t.hours}h</li><li>🎓 Certificado de cada curso</li></ul><p class="muted">${t.ids.map(id=>COURSES.find(c=>c.id===id).name).join(' + ')}</p>
+ <p class="pricelabel">Investimento</p><p class="price">${money(t.price)}</p><p class="muted">Certificado de cada curso da trilha.</p>
  <div class="actions"><button onclick="openBuy('${t.id}')">Pagar com Pix aqui — ${money(t.price)}</button></div></article>`).join('');
 }
 async function register(){
