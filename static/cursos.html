@@ -59,6 +59,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid #ffd34d;outline-offset
 .skiplink:focus{left:8px;top:8px}
 @media(max-width:640px){main{padding:16px 12px 48px}nav button,nav .btn{flex:1 1 auto;text-align:center}.card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.lesson>span{flex:1 1 auto;min-width:0;max-width:100%}
+.video-wrap{display:block;position:relative;width:100%;max-width:100%;aspect-ratio:16/9;margin-top:10px;background:#000;border-radius:10px;overflow:hidden}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(max-width:640px){.lesson{padding:12px;gap:10px}.lesson input{width:24px;height:24px}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
@@ -179,7 +183,7 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(
  <p class="muted">${c.hours}h • ${money(c.price)} • certificado após concluir pelo menos 70% das aulas e aprovar na prova (nota mínima 70%)</p>
  ${unlocked?`${isAdmin()?'<p class="ok">✅ Modo administrador: curso liberado sem código de aluno.</p>':''}<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-prog.length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
  <button onclick="downloadPdf()">Baixar apostila PDF do curso</button> <span id="pdfMsg"></span>
- <h2>Aulas</h2>${c.modules.map((m,i)=>`<label class="lesson"><input type="checkbox" ${prog.includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Assista à videoaula, faça o exercício da aula e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<br><iframe src="https://drive.google.com/file/d/${c.videos[i]}/preview" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px" allow="autoplay" allowfullscreen loading="lazy"></iframe>`:''}</span></label>`).join('')}
+ <h2>Aulas</h2>${c.modules.map((m,i)=>`<label class="lesson"><input type="checkbox" ${prog.includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Assista à videoaula, faça o exercício da aula e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<span class="video-wrap"><iframe src="https://drive.google.com/file/d/${c.videos[i]}/preview" title="Videoaula ${i+1}: ${m}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></span>`:''}</span></label>`).join('')}
  <h2>Prova final</h2><p>${quizScore?('Sua melhor nota: <b>'+quizScore+'%</b>'):'10 questões. Nota mínima: 70%.'}</p>
  <button onclick="openQuiz()" ${p<70?'disabled':''}>${p<70?'Conclua pelo menos 70% das aulas para liberar a prova (você está em '+p+'%)':'Fazer prova final'}</button>
  ${cert?`<p><button onclick="showCert('${c.id}')">Ver meu certificado</button></p>`:''}`
