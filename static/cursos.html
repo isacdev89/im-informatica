@@ -32,8 +32,8 @@ label{font-weight:700}.bar{background:#123a6e;border-radius:99px;height:16px;ove
 .cert .foot{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-top:22px;text-align:left}
 .cert .sign{font-family:'Segoe Script','Brush Script MT',cursive;font-size:30px;color:#0b2a52}
 .cert .sigline{border-top:2px solid #0b2a52;padding-top:6px;min-width:260px}
-.cert .qr{text-align:center;font-size:12px;color:#444}.cert .qr img,.cert .qr canvas{margin:auto}
-.cert .code{font-family:monospace;font-size:12px;word-break:break-all;max-width:300px}
+.cert .qr{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;color:#444}.cert .qr #certQr{display:flex;justify-content:center;align-items:center;width:128px;height:128px;margin:0 auto}.cert .qr img,.cert .qr canvas{display:block;margin:0 auto}.cert .qr p{text-align:center;margin:8px auto 0}
+.cert .code{display:block;text-align:center;font-family:monospace;font-size:12px;word-break:break-all;max-width:300px;margin:4px auto 0}
 .free-enroll{border:2px solid #2ee66b}.enroll-item{border-top:1px solid #2b5a94;padding:14px 0}.enroll-item:first-child{border-top:0}.codebox{background:#071426;border:1px dashed #ffd34d;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:640px){.cert{padding:30px 22px}.cert .content ul{columns:1}.cert .foot{justify-content:center;text-align:center}}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
 .pixbox{max-width:720px;margin:auto}.pixqr{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:16px auto}.pixqr img,.pixqr canvas{display:block}.pixcode{width:100%;min-height:96px;border-radius:10px;padding:12px;font-size:14px;word-break:break-all}.steps li{margin:8px 0}footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}main{max-width:none;padding:0}.cert{box-shadow:none}}@page{size:A4 landscape;margin:10mm}
