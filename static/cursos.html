@@ -127,6 +127,9 @@ const $=id=>document.getElementById(id);
 const money=v=>'R$ '+v.toFixed(2).replace('.',',');
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
 let session=store.get('imc_session',null);
+let adminCodes=null;try{adminCodes=JSON.parse(sessionStorage.getItem('imc_admin_codes')||'null')}catch(e){}
+function isAdmin(){return !!(adminCodes&&Object.keys(adminCodes).length)}
+function adminLogout(){adminCodes=null;try{sessionStorage.removeItem('imc_admin_codes')}catch(e){} $('adminPanel').classList.add('hidden');$('adminBox').classList.remove('hidden');$('adminPass').value='';show('catalog')}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function users(){return store.get('imc_users',{})} function saveUsers(u){store.set('imc_users',u)}
 function me(){return session?users()[session]:null}
@@ -157,6 +160,9 @@ async function login(){
 }
 function progressOf(c){const u=me();if(!u)return 0;const done=(u.progress[c.id]||[]).length;return Math.round(done/c.modules.length*100)}
 function renderMine(){
+ if(isAdmin()){$('mineList').innerHTML='<p>✅ <b>Modo administrador:</b> todos os cursos liberados, sem código de aluno.</p>'+COURSES.map(c=>{const p=progressOf(c);
+  return `<div class="card" style="margin:12px 0"><h3>${c.name}</h3><div class="bar"><i style="width:${p}%"></i></div><p>${p}% concluído</p>
+  <button onclick="openCourse('${c.id}')">Entrar no curso</button></div>`}).join('');return}
  if(!me()){$('mineList').innerHTML='<div class="card"><p>Entre ou crie sua conta para ver seus cursos.</p><button onclick="show(\'auth\')">Entrar / criar conta</button></div>';return}
  const u=me();const ids=Object.keys(u.unlocked);
  $('mineList').innerHTML='<p>Olá, <b>'+u.name+'</b></p>'+(ids.length?ids.map(id=>{const c=COURSES.find(x=>x.id===id);const p=progressOf(c);
@@ -165,16 +171,17 @@ function renderMine(){
   :'<div class="card"><p>Você ainda não tem curso liberado. Compre no Pix aqui na plataforma e, após a aprovação, o código de acesso chega automático no e-mail registrado. Depois abra o curso e digite o código.</p><button onclick="show(\'catalog\')">Ver cursos</button></div>');
 }
 let current=null;
-function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(),unlocked=u&&u.unlocked[c.id];
+function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
+ const prog=u?(u.progress[c.id]||[]):[],quizScore=u?u.quiz[c.id]:null,cert=u?u.certs[c.id]:null;
  const p=progressOf(c);
  $('courseDetail').innerHTML=`<button class="sec" onclick="show('catalog')">← Voltar</button><h1>${c.name}</h1>
  <p class="muted">${c.hours}h • ${money(c.price)} • certificado após concluir pelo menos 70% das aulas e aprovar na prova (nota mínima 70%)</p>
- ${unlocked?`<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-(u.progress[c.id]||[]).length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
+ ${unlocked?`${isAdmin()?'<p class="ok">✅ Modo administrador: curso liberado sem código de aluno.</p>':''}<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-prog.length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
  <button onclick="downloadPdf()">Baixar apostila PDF do curso</button> <span id="pdfMsg"></span>
- <h2>Aulas</h2>${c.modules.map((m,i)=>`<label class="lesson"><input type="checkbox" ${(u.progress[c.id]||[]).includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Assista à videoaula, pratique na planilha e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<br><iframe src="https://drive.google.com/file/d/${c.videos[i]}/preview" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px" allow="autoplay" allowfullscreen loading="lazy"></iframe>`:''}</span></label>`).join('')}
- <h2>Prova final</h2><p>${u.quiz[c.id]?('Sua melhor nota: <b>'+u.quiz[c.id]+'%</b>'):'10 questões. Nota mínima: 70%.'}</p>
+ <h2>Aulas</h2>${c.modules.map((m,i)=>`<label class="lesson"><input type="checkbox" ${prog.includes(i)?'checked':''} onchange="toggleLesson(${i},this.checked)"><span><b>Aula ${i+1}:</b> ${m}<br><span class="muted">${c.videos&&c.videos[i]?'Assista à videoaula, pratique na planilha e marque como concluído.':'Estude este capítulo na apostila PDF e marque como concluído.'}</span>${c.videos&&c.videos[i]?`<br><iframe src="https://drive.google.com/file/d/${c.videos[i]}/preview" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px" allow="autoplay" allowfullscreen loading="lazy"></iframe>`:''}</span></label>`).join('')}
+ <h2>Prova final</h2><p>${quizScore?('Sua melhor nota: <b>'+quizScore+'%</b>'):'10 questões. Nota mínima: 70%.'}</p>
  <button onclick="openQuiz()" ${p<70?'disabled':''}>${p<70?'Conclua pelo menos 70% das aulas para liberar a prova (você está em '+p+'%)':'Fazer prova final'}</button>
- ${u.certs[c.id]?`<p><button onclick="showCert('${c.id}')">Ver meu certificado</button></p>`:''}`
+ ${cert?`<p><button onclick="showCert('${c.id}')">Ver meu certificado</button></p>`:''}`
  :`<div class="card"><h2>Acesso do aluno</h2><p>Já comprou? Digite o código de acesso enviado automático para seu e-mail após a aprovação do Pix.</p>
  ${u?'': '<p class="err">Primeiro entre ou crie sua conta.</p><button onclick="show(\'auth\')">Entrar / criar conta</button>'}
  <label>Código de acesso</label><input id="accessCode" placeholder="IM-XXXX-XXXX" style="text-transform:uppercase">
@@ -186,12 +193,12 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(
 async function unlock(){const code=$('accessCode').value.trim().toUpperCase();const u=users();
  if(await sha(code)!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
  u[session].unlocked[current.id]=code;saveUsers(u);openCourse(current.id)}
-function toggleLesson(i,on){const u=users();const arr=new Set(u[session].progress[current.id]||[]);
+function toggleLesson(i,on){if(!session){openCourse(current.id);return}const u=users();const arr=new Set(u[session].progress[current.id]||[]);
  on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);openCourse(current.id)}
 async function deriveKey(password,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
- try{const code=me().unlocked[current.id];
+ try{const code=(me()&&me().unlocked[current.id])||(adminCodes&&adminCodes[current.id]);
  let txt='';const r0=await fetch('cursos-data/'+current.id+'.txt');
  if(r0.ok){txt=await r0.text()}else{for(let i=0;i<10;i++){const r=await fetch('cursos-data/'+current.id+'-0'+i+'.txt');if(!r.ok)break;txt+=await r.text()}}
  const raw=Uint8Array.from(atob(txt.trim()),ch=>ch.charCodeAt(0));
@@ -205,7 +212,7 @@ function openQuiz(){const c=current;if(progressOf(c)<70){alert('Conclua pelo men
  $('quizDetail').innerHTML=`<h1>Prova final — ${c.name}</h1><p>Responda as 10 questões. Nota mínima para aprovar: <b>70%</b>.</p>
  ${c.quiz.map((q,i)=>`<div class="q"><b>${i+1}. ${q.q}</b>${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div>`).join('')}
  <button onclick="submitQuiz()">Enviar prova</button><p id="quizMsg"></p>`;show('quiz')}
-async function submitQuiz(){const c=current;if(progressOf(c)<70){$('quizMsg').innerHTML='<span class="err">Prova bloqueada: conclua pelo menos 70% das aulas primeiro.</span>';return}let right=0,answered=0;
+async function submitQuiz(){const c=current;if(!session){$('quizMsg').innerHTML='<span class="err">Entre com uma conta de aluno para enviar a prova e gerar o certificado.</span>';return}if(progressOf(c)<70){$('quizMsg').innerHTML='<span class="err">Prova bloqueada: conclua pelo menos 70% das aulas primeiro.</span>';return}let right=0,answered=0;
  c.quiz.forEach((q,i)=>{const s=document.querySelector('input[name=q'+i+']:checked');if(s){answered++;if(+s.value===q.a)right++}});
  if(answered<c.quiz.length){$('quizMsg').innerHTML='<span class="err">Responda todas as questões.</span>';return}
  const score=Math.round(right/c.quiz.length*100);const u=users();
@@ -253,8 +260,10 @@ async function adminLogin(){const pass=$('adminPass').value;
  const key=await deriveKey(pass,salt);
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);
  const codes=JSON.parse(new TextDecoder().decode(plain));
+ adminCodes=codes;try{sessionStorage.setItem('imc_admin_codes',JSON.stringify(codes))}catch(e){}
  const u=users();
- $('adminPanel').innerHTML=`<div class="card"><h2>Códigos de acesso (envio automático após Pix aprovado; manual só como apoio)</h2>
+ $('adminPanel').innerHTML=`<div class="card"><h2>✅ Administrador logado</h2><p>Você entra em <b>todos os cursos e aulas sem código de aluno</b>, inclusive apostila PDF.</p><p><button onclick="show('catalog')">Ver cursos liberados</button> <button class="sec" onclick="show('mine')">Meus cursos (todos)</button> <button class="sec" onclick="adminLogout()">Sair do administrador</button></p></div>
+ <div class="card" style="margin-top:14px"><h2>Códigos de acesso (envio automático após Pix aprovado; manual só como apoio)</h2>
  ${COURSES.map(c=>`<p><b>${c.name}</b> (${money(c.price)}): <b>${codes[c.id]}</b>
  <button class="sec" onclick="navigator.clipboard.writeText('${codes[c.id]}')">Copiar</button></p>`).join('')}
  <p class="muted">Trilha: envie os códigos de cada curso da trilha. Não divulgue estes códigos publicamente; troque-os se vazarem.</p></div>
