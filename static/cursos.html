@@ -34,6 +34,7 @@ label{font-weight:700}.bar{background:#123a6e;border-radius:99px;height:16px;ove
 .cert .sigline{border-top:2px solid #0b2a52;padding-top:6px;min-width:260px}
 .cert .qr{text-align:center;font-size:12px;color:#444}.cert .qr img,.cert .qr canvas{margin:auto}
 .cert .code{font-family:monospace;font-size:12px;word-break:break-all;max-width:300px}
+.free-enroll{border:2px solid #2ee66b}.enroll-item{border-top:1px solid #2b5a94;padding:14px 0}.enroll-item:first-child{border-top:0}.codebox{background:#071426;border:1px dashed #ffd34d;border-radius:10px;padding:12px;margin:10px 0;word-break:break-word}.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:640px){.cert{padding:30px 22px}.cert .content ul{columns:1}.cert .foot{justify-content:center;text-align:center}}.ok{color:#2ee66b;font-weight:800}.err{color:#ff9a9a;font-weight:800}
 .pixbox{max-width:720px;margin:auto}.pixqr{background:#fff;padding:16px;border-radius:16px;width:fit-content;margin:16px auto}.pixqr img,.pixqr canvas{display:block}.pixcode{width:100%;min-height:96px;border-radius:10px;padding:12px;font-size:14px;word-break:break-all}.steps li{margin:8px 0}footer{padding:24px;text-align:center;color:#c7d9f2}.hidden{display:none}@media print{header,footer,.noprint{display:none}body{background:#fff}main{max-width:none;padding:0}.cert{box-shadow:none}}@page{size:A4 landscape;margin:10mm}
 
@@ -252,6 +253,89 @@ async function verifyCert(){const code=$('verifyCode').value.trim();
  const [name,cid,date]=payload.split('|');const c=COURSES.find(x=>x.id===cid);if(!c)throw 0;
  $('verifyMsg').innerHTML='<span class="ok">Certificado válido.</span>'+certHtml(name,c,date,code);makeQr(code);
  }catch(e){$('verifyMsg').innerHTML='<span class="err">Código inválido. Confira se copiou o código completo.</span>'}}
+
+function adminEnrollments(){return store.get('imc_admin_enrollments',[])}
+function saveAdminEnrollments(list){store.set('imc_admin_enrollments',list)}
+function freeProductOptions(){
+ const courses=COURSES.map(c=>`<option value="${c.id}">Curso: ${esc(c.name)} (${c.hours}h) — sem custo</option>`).join('');
+ const tracks=TRACKS.map(t=>`<option value="${t.id}">Trilha: ${esc(t.name)} (${t.hours}h) — sem custo</option>`).join('');
+ return courses+tracks;
+}
+function enrollmentCourseIds(productId){const track=TRACKS.find(t=>t.id===productId);return track?track.ids:[productId]}
+function enrollmentProductName(productId){
+ const track=TRACKS.find(t=>t.id===productId);if(track)return track.name;
+ const course=COURSES.find(c=>c.id===productId);return course?course.name:productId;
+}
+function enrollmentMessage(enrollment){
+ const lines=Object.entries(enrollment.codes).map(([courseId,code])=>{
+  const course=COURSES.find(c=>c.id===courseId);
+  return '- '+(course?course.name:courseId)+': '+code;
+ });
+ return 'Olá, '+enrollment.name+'! Sua matrícula gratuita na I&M Cursos foi liberada.\n\n'+
+  enrollment.productName+'\nCódigo(s) de acesso:\n'+lines.join('\n')+'\n\n'+
+  'Como entrar:\n1. Acesse https://isacdev89.github.io/im-informatica/cursos.html\n'+
+  '2. Toque em Entrar e crie sua conta com o nome '+enrollment.name+' e o e-mail '+enrollment.email+'.\n'+
+  '3. Abra o curso e digite o código de acesso acima.\n\nBons estudos!\nI&M Informática';
+}
+function enrollmentMailto(enrollment){
+ return 'mailto:'+encodeURIComponent(enrollment.email)+
+  '?subject='+encodeURIComponent('Seu acesso gratuito — '+enrollment.productName+' | I&M Cursos')+
+  '&body='+encodeURIComponent(enrollmentMessage(enrollment));
+}
+async function copyEnrollmentMessage(id){
+ const enrollment=adminEnrollments().find(x=>String(x.id)===String(id));if(!enrollment)return;
+ try{await navigator.clipboard.writeText(enrollmentMessage(enrollment));$('freeMsg').innerHTML='<span class="ok">✅ Mensagem com o código copiada.</span>'}
+ catch(e){$('freeMsg').innerHTML='<span class="err">Não consegui copiar automaticamente. Use o botão de enviar por e-mail.</span>'}
+}
+function deleteEnrollment(id){
+ if(!confirm('Excluir este registro de matrícula do painel? Isso não cancela o código já entregue ao aluno.'))return;
+ saveAdminEnrollments(adminEnrollments().filter(x=>String(x.id)!==String(id)));
+ renderFreeEnrollments();$('freeResult').innerHTML='';
+ $('freeMsg').innerHTML='<span class="ok">Registro excluído do painel.</span>';
+}
+function enrollmentHtml(enrollment){
+ const date=new Date(enrollment.createdAt).toLocaleString('pt-BR');
+ const codes=Object.entries(enrollment.codes).map(([courseId,code])=>{
+  const course=COURSES.find(c=>c.id===courseId);
+  return `<div class="codebox"><b>${esc(course?course.name:courseId)}</b><br><b>${esc(code)}</b></div>`;
+ }).join('');
+ return `<div class="enroll-item"><p><b>${esc(enrollment.name)}</b> (${esc(enrollment.email)})<br>
+ <b>${esc(enrollment.productName)}</b> • matrícula gratuita em ${esc(date)}</p>${codes}
+ <div class="actions-row"><a class="btn" href="${enrollmentMailto(enrollment)}">Enviar código por e-mail</a>
+ <button class="sec" onclick="copyEnrollmentMessage('${enrollment.id}')">Copiar mensagem</button>
+ <button class="sec" onclick="deleteEnrollment('${enrollment.id}')">Excluir registro</button></div></div>`;
+}
+function renderFreeEnrollments(){
+ const box=$('freeList');if(!box)return;
+ const list=adminEnrollments();
+ box.innerHTML=list.length?list.slice().reverse().map(enrollmentHtml).join(''):
+  '<p class="muted">Nenhuma matrícula gratuita registrada neste aparelho ainda.</p>';
+}
+function enrollFreeStudent(){
+ if(!isAdmin()){$('freeMsg').innerHTML='<span class="err">Entre como administrador primeiro.</span>';return}
+ const name=$('freeName').value.trim();
+ const email=$('freeEmail').value.trim().toLowerCase();
+ const productId=$('freeProduct').value;
+ if(name.length<3){$('freeMsg').innerHTML='<span class="err">Informe o nome completo do aluno.</span>';$('freeName').focus();return}
+ if(!validEmail(email)){$('freeMsg').innerHTML='<span class="err">Informe um e-mail válido do aluno.</span>';$('freeEmail').focus();return}
+ const courseIds=enrollmentCourseIds(productId);const codes={};
+ for(const courseId of courseIds){
+  if(!adminCodes[courseId]){$('freeMsg').innerHTML='<span class="err">Não encontrei o código deste curso. Saia e entre novamente como administrador.</span>';return}
+  codes[courseId]=adminCodes[courseId];
+ }
+ const list=adminEnrollments();
+ const existing=list.find(x=>x.email===email&&x.productId===productId);
+ const enrollment=existing||{id:Date.now().toString(36)+Math.random().toString(36).slice(2,7)};
+ enrollment.name=name;enrollment.email=email;enrollment.productId=productId;
+ enrollment.productName=enrollmentProductName(productId);enrollment.courseIds=courseIds;
+ enrollment.codes=codes;enrollment.source='admin-gratuito';enrollment.createdAt=new Date().toISOString();
+ if(!existing)list.push(enrollment);
+ saveAdminEnrollments(list);renderFreeEnrollments();
+ $('freeMsg').innerHTML='<span class="ok">✅ '+(existing?'Matrícula atualizada':'Aluno cadastrado sem custo')+': '+esc(name)+' — '+esc(enrollment.productName)+'.</span>';
+ $('freeResult').innerHTML='<h3>Código para entregar ao aluno</h3>'+enrollmentHtml(enrollment)+
+  '<p class="muted">Envie por e-mail ou copie a mensagem e cole no WhatsApp do aluno. Ele cria a conta com esse nome/e-mail e digita o código no curso.</p>';
+ $('freeResult').scrollIntoView({behavior:'smooth',block:'start'});
+}
 async function adminLogin(){const pass=$('adminPass').value;
  if(await sha(pass)!==ADMIN_HASH){$('adminMsg').innerHTML='<span class="err">Senha incorreta.</span>';return}
  try{const salt=Uint8Array.from(atob(ADMIN_BLOB.salt),ch=>ch.charCodeAt(0));
@@ -263,6 +347,15 @@ async function adminLogin(){const pass=$('adminPass').value;
  adminCodes=codes;try{sessionStorage.setItem('imc_admin_codes',JSON.stringify(codes))}catch(e){}
  const u=users();
  $('adminPanel').innerHTML=`<div class="card"><h2>✅ Administrador logado</h2><p>Você entra em <b>todos os cursos e aulas sem código de aluno</b>, inclusive apostila PDF.</p><p><button onclick="show('catalog')">Ver cursos liberados</button> <button class="sec" onclick="show('mine')">Meus cursos (todos)</button> <button class="sec" onclick="adminLogout()">Sair do administrador</button></p></div>
+ <div class="card free-enroll" style="margin-top:14px"><h2>🎓 Cadastrar aluno sem custo</h2>
+ <p>Libere um curso ou trilha gratuitamente, sem Pix. O código aparece na hora para enviar ao aluno e a matrícula fica registrada abaixo.</p>
+ <label for="freeName">Nome completo do aluno</label><input id="freeName" autocomplete="name" placeholder="Ex.: Maria da Silva">
+ <label for="freeEmail">E-mail do aluno</label><input id="freeEmail" type="email" autocomplete="email" inputmode="email" placeholder="Ex.: aluno@gmail.com">
+ <label for="freeProduct">Curso ou trilha sem custo</label><select id="freeProduct">${freeProductOptions()}</select>
+ <button onclick="enrollFreeStudent()">Cadastrar aluno sem custo e gerar código</button>
+ <p id="freeMsg" aria-live="polite"></p><div id="freeResult"></div>
+ <p class="muted">O aluno cria a própria conta com o nome/e-mail cadastrados e digita o código no curso. Como esta plataforma é estática, o registro das matrículas gratuitas fica salvo neste aparelho/navegador do administrador.</p></div>
+ <div class="card" style="margin-top:14px"><h2>Matrículas gratuitas registradas</h2><div id="freeList"></div></div>
  <div class="card" style="margin-top:14px"><h2>Códigos de acesso (envio automático após Pix aprovado; manual só como apoio)</h2>
  ${COURSES.map(c=>`<p><b>${c.name}</b> (${money(c.price)}): <b>${codes[c.id]}</b>
  <button class="sec" onclick="navigator.clipboard.writeText('${codes[c.id]}')">Copiar</button></p>`).join('')}
@@ -270,7 +363,7 @@ async function adminLogin(){const pass=$('adminPass').value;
  <div class="card" style="margin-top:14px"><h2>Alunos neste aparelho</h2>
  ${Object.entries(u).length?Object.entries(u).map(([email,x])=>`<p><b>${x.name}</b> (${email}) — cursos: ${Object.keys(x.unlocked).join(', ')||'nenhum'}; certificados: ${Object.keys(x.certs).length}</p>`).join(''):'<p>Nenhum aluno cadastrado neste aparelho. O progresso de cada aluno fica no aparelho dele.</p>'}
  </div>`;
- $('adminPanel').classList.remove('hidden');$('adminBox').classList.add('hidden');
+ $('adminPanel').classList.remove('hidden');$('adminBox').classList.add('hidden');renderFreeEnrollments();
  }catch(e){$('adminMsg').innerHTML='<span class="err">Não consegui abrir o painel.</span>'}}
 function openBuy(id){const sel=$('buyProduct');
  if(!sel.options.length)sel.innerHTML=PRODUCTS.map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}</option>`).join('');
