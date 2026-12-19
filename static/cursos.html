@@ -228,6 +228,10 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 }
 @media print{#menuBackdrop{display:none!important}header{display:none}}
 
+
+.pw-wrap{position:relative}.pw-wrap input{padding-right:118px}.pw-toggle{position:absolute;right:6px;top:6px;min-height:44px;padding:8px 12px;font-size:14px;background:#123a6e;color:#fff;border:1px solid #7fb2ff}
+.pw-rules{list-style:none;padding:0;margin:4px 0 14px;color:#c7d9f2;font-size:15px}.pw-rules li{margin:3px 0}.pw-rules li.ok-rule{color:#2ee66b;font-weight:700}
+.pw-meter{height:12px;background:#123a6e;border-radius:99px;overflow:hidden;margin:8px 0}.pw-meter i{display:block;height:100%;width:0;background:#ff9a9a;transition:width .2s}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
@@ -268,11 +272,14 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 </div>
 </div></section>
 <section id="view-auth" class="hidden"><h1 id="authTitle">Entrar</h1>
-<div class="card"><label>Nome completo (para o certificado)</label><input id="authName" autocomplete="name">
-<label>E-mail</label><input id="authEmail" type="email" autocomplete="email">
-<label>Senha</label><input id="authPass" type="password" autocomplete="current-password">
-<p id="authMsg"></p><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button>
-<p class="muted">Sua conta e progresso ficam salvos neste aparelho. Use o mesmo celular/computador para continuar.</p></div></section>
+<div class="card"><label for="authName">Nome completo (para o certificado)</label><input id="authName" autocomplete="name" placeholder="Ex.: Maria da Silva">
+<label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
+<label for="authPass">Senha</label><div class="pw-wrap"><input id="authPass" type="password" autocomplete="current-password" oninput="updatePwMeter()" aria-describedby="pwRules"><button type="button" class="pw-toggle" onclick="togglePw('authPass',this)" aria-label="Mostrar senha">👁 Mostrar</button></div>
+<div class="pw-meter" aria-hidden="true"><i id="pwMeter"></i></div>
+<ul class="pw-rules" id="pwRules"><li id="rule-len">○ Pelo menos 8 caracteres</li><li id="rule-upper">○ Uma letra maiúscula (A-Z)</li><li id="rule-lower">○ Uma letra minúscula (a-z)</li><li id="rule-num">○ Um número (0-9)</li><li id="rule-symbol">○ Um símbolo (ex.: ! @ #) — recomendado</li></ul>
+<label for="authPass2">Confirmar senha (só para criar conta)</label><div class="pw-wrap"><input id="authPass2" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw('authPass2',this)" aria-label="Mostrar confirmação de senha">👁 Mostrar</button></div>
+<p id="authMsg" aria-live="polite"></p><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button>
+<p class="muted">🔒 Sua senha nunca fica salva em texto puro: guardamos só um código de conferência (hash com sal) neste aparelho. Conta e progresso ficam neste celular/computador; use o mesmo aparelho para continuar. Não use a mesma senha do seu e-mail ou banco.</p></div></section>
 <section id="view-mine" class="hidden"><h1>Meus cursos</h1><div id="mineList"></div></section>
 <section id="view-map" class="hidden"><h1>Mapa de estudos</h1><p class="muted">Veja o caminho das aulas, onde você está e toque em uma etapa para abrir.</p><label for="mapCourse"><b>Escolha o curso</b></label><select id="mapCourse" onchange="renderMap(this.value)"></select><div id="mapDetail"></div></section>
 <section id="view-certs" class="hidden"><h1>Meus certificados</h1><div id="certsList"></div></section>
@@ -339,16 +346,57 @@ function renderCatalog(){
  <div class="mec-alert" role="note">⚠️ Curso livre: não é diploma nem credenciado pelo MEC</div><p class="pricelabel">Investimento</p><p class="price">${money(t.price)}</p><p class="muted">Certificado de cada curso da trilha.</p>
  <div class="actions"><button onclick="openBuy('${t.id}')">Pagar com Pix aqui — ${money(t.price)}</button></div></article>`).join('');
 }
+function togglePw(id,btn){const i=$(id);const show=i.type==='password';i.type=show?'text':'password';btn.textContent=show?'🙈 Ocultar':'👁 Mostrar';btn.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');i.focus()}
+function pwChecks(pass){return{len:pass.length>=8,upper:/[A-Z]/.test(pass),lower:/[a-z]/.test(pass),num:/[0-9]/.test(pass),symbol:/[^A-Za-z0-9]/.test(pass)}}
+function updatePwMeter(){const pass=$('authPass').value,c=pwChecks(pass);let score=0;for(const k in c){const el=$('rule-'+k);if(el){el.textContent=(c[k]?'✓ ':'○ ')+el.textContent.slice(2);el.classList.toggle('ok-rule',c[k])}if(c[k])score++}
+ const m=$('pwMeter');if(m){m.style.width=(score*20)+'%';m.style.background=score<=2?'#ff9a9a':score===3?'#ffd34d':'#2ee66b'}}
+function authError(msg){$('authMsg').innerHTML='<span class="err">⚠️ '+msg+'</span>'}
+const COMMON_PW=['12345678','123456789','87654321','password','senha123','qwerty123','11111111','00000000','abc12345','futebol1','brasil123'];
+function pwProblem(pass,email,name){const c=pwChecks(pass);
+ if(!c.len)return'A senha precisa ter pelo menos 8 caracteres.';
+ if(!c.upper)return'Falta uma letra maiúscula na senha (A-Z).';
+ if(!c.lower)return'Falta uma letra minúscula na senha (a-z).';
+ if(!c.num)return'Falta um número na senha (0-9).';
+ const low=pass.toLowerCase();
+ if(COMMON_PW.includes(low))return'Essa senha é muito comum e fácil de adivinhar. Escolha outra.';
+ const local=(email||'').split('@')[0];if(local&&local.length>=4&&low.includes(local))return'Não use seu e-mail dentro da senha.';
+ const first=(name||'').trim().toLowerCase().split(/\s+/)[0];if(first&&first.length>=4&&low.includes(first))return'Não use seu nome dentro da senha.';
+ if(/(.)\1{3,}/.test(pass))return'Evite repetir o mesmo caractere várias vezes seguidas.';
+ return''}
+function hex(buf){return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function unhex(h){const a=new Uint8Array(h.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
+async function hashPw(pass){const salt=crypto.getRandomValues(new Uint8Array(16));const iter=150000;
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},key,256);
+ return 'pbkdf2$'+iter+'$'+hex(salt)+'$'+hex(bits)}
+async function verifyPw(pass,stored){if(!stored)return false;
+ if(!stored.startsWith('pbkdf2$'))return stored===await sha(pass); // contas antigas
+ const[,iter,salt,hash]=stored.split('$');
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(salt),iterations:+iter,hash:'SHA-256'},key,256);
+ return hex(bits)===hash}
 async function register(){
- const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value;
- if(name.length<3||!email.includes('@')||pass.length<6){$('authMsg').innerHTML='<span class="err">Preencha nome, e-mail válido e senha com 6+ caracteres.</span>';return}
- const u=users(); if(u[email]){$('authMsg').innerHTML='<span class="err">Já existe conta com esse e-mail. Faça login.</span>';return}
- u[email]={name,passHash:await sha(pass),unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{}}; saveUsers(u);
+ const name=$('authName').value.trim().replace(/\s+/g,' '),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,pass2=$('authPass2').value;
+ if(name.split(' ').length<2||name.length<5){authError('Digite seu nome completo (nome e sobrenome), como vai no certificado.');$('authName').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){authError('Digite um e-mail válido, ex.: seuemail@exemplo.com.');$('authEmail').focus();return}
+ const prob=pwProblem(pass,email,name);if(prob){authError(prob);$('authPass').focus();return}
+ if(pass!==pass2){authError('As senhas não são iguais. Digite a mesma senha nos dois campos.');$('authPass2').focus();return}
+ const u=users(); if(u[email]){authError('Já existe conta com esse e-mail neste aparelho. Toque em Entrar.');return}
+ u[email]={name,passHash:await hashPw(pass),unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString()}; saveUsers(u);
+ $('authPass').value='';$('authPass2').value='';updatePwMeter();
  session=email;store.set('imc_session',email);show('mine');
 }
 async function login(){
  const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,u=users();
- if(!u[email]||u[email].passHash!==await sha(pass)){$('authMsg').innerHTML='<span class="err">E-mail ou senha incorretos. Se é sua primeira vez, toque em Criar conta.</span>';return}
+ const lock=store.get('imc_login_lock',{});
+ if(lock.until&&Date.now()<lock.until){authError('Muitas tentativas. Aguarde '+Math.ceil((lock.until-Date.now())/1000)+' segundos e tente de novo.');return}
+ if(!u[email]||!await verifyPw(pass,u[email].passHash)){
+  lock.count=(lock.count||0)+1;if(lock.count>=5){lock.until=Date.now()+60000;lock.count=0}
+  store.set('imc_login_lock',lock);
+  authError('E-mail ou senha incorretos. Confira e tente de novo. Se é sua primeira vez, toque em Criar conta.');return}
+ store.set('imc_login_lock',{});
+ if(!u[email].passHash.startsWith('pbkdf2$')){u[email].passHash=await hashPw(pass);saveUsers(u)} // atualiza conta antiga
+ $('authPass').value='';$('authPass2').value='';updatePwMeter();
  session=email;store.set('imc_session',email);show('mine');
 }
 function progressOf(c){const u=me();if(!u)return 0;const done=(u.progress[c.id]||[]).length;return Math.round(done/c.modules.length*100)}
