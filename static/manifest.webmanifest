@@ -12,10 +12,10 @@
   "theme_color": "#05142d",
   "icons": [
     {
-      "src": "/im-informatica/icons/icon.svg",
+      "src": "/im-informatica/icons/icon-v3.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -25,7 +25,7 @@
       "url": "/im-informatica/cursos.html",
       "icons": [
         {
-          "src": "/im-informatica/icons/icon.svg",
+          "src": "/im-informatica/icons/icon-v3.svg",
           "sizes": "any"
         }
       ]
@@ -36,7 +36,7 @@
       "url": "/im-informatica/",
       "icons": [
         {
-          "src": "/im-informatica/icons/icon.svg",
+          "src": "/im-informatica/icons/icon-v3.svg",
           "sizes": "any"
         }
       ]
@@ -47,7 +47,7 @@
       "url": "https://wa.me/5592994235355",
       "icons": [
         {
-          "src": "/im-informatica/icons/icon.svg",
+          "src": "/im-informatica/icons/icon-v3.svg",
           "sizes": "any"
         }
       ]
