@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>I&M Informática — App</title>
+<meta name="description" content="App da I&M Informática: serviços, apostilas, cursos livres e WhatsApp.">
+<link rel="manifest" href="/im-informatica/manifest.webmanifest">
+<meta name="theme-color" content="#05142d">
+<link rel="icon" href="/im-informatica/icons/icon.svg">
+<link rel="apple-touch-icon" href="/im-informatica/icons/icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#05142d,#0a2a5e);color:#fff;min-height:100dvh;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+header{text-align:center;margin:12px 0 24px}header img{width:132px;height:132px;border-radius:50%;box-shadow:0 8px 30px #0008}
+h1{font-size:28px;margin:14px 0 4px}p.sub{opacity:.85;margin:0}
+.grid{display:grid;gap:14px;max-width:520px;margin:0 auto}
+a.card{display:flex;gap:14px;align-items:center;background:#ffffff14;border:1px solid #ffffff2a;border-radius:18px;padding:18px;color:#fff;text-decoration:none;font-size:18px;font-weight:600}
+a.card small{display:block;font-weight:400;opacity:.8;font-size:14px;margin-top:2px}
+.ico{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:#ffffff1f;border-radius:14px;flex:none}
+button#instalar{display:none;width:100%;max-width:520px;margin:18px auto 0;padding:16px;border:0;border-radius:16px;background:#ffd54d;color:#05142d;font-size:17px;font-weight:700}
+footer{text-align:center;opacity:.75;font-size:13px;margin-top:26px}
+:focus-visible{outline:3px solid #ffd54d;outline-offset:2px}
+</style></head><body>
+<header><img src="/im-informatica/icons/icon.svg" alt="Logo circular da I&M Informática">
+<h1>I&amp;M Informática</h1><p class="sub">Soluções Tecnológicas • Presidente Figueiredo/AM</p></header>
+<main class="grid">
+<a class="card" href="/im-informatica/cursos.html"><span class="ico" aria-hidden="true">🎓</span><span>I&amp;M Cursos<small>Cursos livres com certificado próprio</small></span></a>
+<a class="card" href="/im-informatica/"><span class="ico" aria-hidden="true">🛠️</span><span>Serviços e apostilas<small>Formatação, manutenção, sistemas e Pix</small></span></a>
+<a class="card" href="/im-informatica/orcamento/"><span class="ico" aria-hidden="true">📄</span><span>OrçaFácil<small>Orçamento profissional em PDF</small></span></a>
+<a class="card" href="/im-informatica/financeiro/"><span class="ico" aria-hidden="true">💰</span><span>BolsoCerto<small>Controle financeiro do mês</small></span></a>
+<a class="card" href="https://wa.me/5592994235355?text=Ol%C3%A1!%20Vim%20pelo%20app%20da%20I%26M%20Inform%C3%A1tica."><span class="ico" aria-hidden="true">💬</span><span>WhatsApp<small>(92) 99423-5355 — pedir orçamento</small></span></a>
+</main>
+<button id="instalar" type="button">📲 Instalar o app no celular</button>
+<footer>Atendimento a domicílio e online • montefuscoinformatica@gmail.com</footer>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/im-informatica/sw.js',{scope:'/im-informatica/'}).catch(()=>{});}
+let promptInstalar=null;const btn=document.getElementById('instalar');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;btn.style.display='block';});
+btn.addEventListener('click',async()=>{if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;btn.style.display='none';});
+</script></body></html>
