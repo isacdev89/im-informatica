@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b4f8a">
+<link rel="icon" href="icone.svg">
+<title>VesteCerto — Vendas e Estoque | I&M Informática</title>
+<style>
+:root{--azul:#0b4f8a;--azul2:#0a6ebd;--verde:#137333;--vermelho:#b3261e;--amarelo:#b26a00;--fundo:#eef3f8;--card:#fff;--texto:#17212b;--muted:#52606d;--borda:#c9d6e2}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto);font-size:16px}
+header{background:linear-gradient(135deg,#073b66,#0a6ebd);color:#fff;padding:18px 16px}
+.marca{display:flex;gap:14px;align-items:center;max-width:1180px;margin:auto}
+.logo{width:64px;height:64px;border-radius:18px;background:#fff;color:var(--azul);display:grid;place-items:center;font-size:34px;font-weight:900;flex:0 0 auto}
+h1{margin:0;font-size:clamp(28px,5vw,42px)}header p{margin:4px 0 0;font-size:17px}
+main{max-width:1180px;margin:auto;padding:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.btn{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;background:#dcebf7;color:#073b66;min-height:48px}
+button.ativo{background:var(--azul);color:#fff}button.primario{background:var(--verde);color:#fff}button.perigo{background:#fdecea;color:var(--vermelho)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #ffbf47;outline-offset:2px}
+.secao{display:none}.secao.ativa{display:block}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001}
+.numero{font-size:32px;font-weight:900;color:var(--azul)}.rotulo{color:var(--muted);font-weight:700}
+form.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+label{font-weight:700;display:block}input,select{width:100%;margin-top:6px;padding:12px;border:2px solid #8aa4ba;border-radius:10px;font-size:16px;background:#fff;color:var(--texto)}
+.largo{grid-column:1/-1}.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:11px;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top}th{background:#dcebf7}
+.tabela{overflow-x:auto;border-radius:14px;border:1px solid var(--borda);margin-bottom:14px}
+.selo{display:inline-block;padding:4px 9px;border-radius:999px;font-weight:800;font-size:13px}.baixo{background:#fff1d6;color:#7a4a00}.ok{background:#dff3e4;color:#0d5c28}.exemplo{background:#e8def8;color:#4a2b8f}
+.duas{display:grid;grid-template-columns:1.35fr .85fr;gap:14px;align-items:start}
+.total{font-size:34px;font-weight:900;color:var(--verde)}
+.aviso{background:#fff8e1;border-left:6px solid #f2b705;padding:14px;border-radius:10px;margin-bottom:14px}
+footer{text-align:center;color:var(--muted);padding:24px 14px 36px}
+@media(max-width:760px){main{padding:10px}.duas{grid-template-columns:1fr}nav button{flex:1 1 42%}th,td{padding:9px}.logo{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<header><div class="marca"><div class="logo" aria-hidden="true">V</div><div>
+<h1>VesteCerto</h1><p>Vendas e estoque para lojas de roupas e calçados</p>
+</div></div></header>
+<main>
+<div class="aviso"><strong>Modo de demonstração local:</strong> os itens marcados <span class="selo exemplo">EXEMPLO</span> podem ser apagados. Web e mobile usam o mesmo sistema; sincronização entre aparelhos em Relatórios.</div>
+<nav aria-label="Áreas do sistema">
+<button data-aba="painel" class="ativo">📊 Painel</button>
+<button data-aba="pdv">🛒 Vender (PDV)</button>
+<button data-aba="produtos">👕 Produtos e estoque</button>
+<button data-aba="clientes">👥 Clientes</button>
+<button data-aba="historico">🧾 Histórico</button>
+<button data-aba="relatorios">📈 Relatórios</button>
+</nav>
+
+<section id="painel" class="secao ativa">
+<div class="grade" id="resumo"></div>
+<h2>⚠️ Estoque baixo</h2><div class="tabela"><table><thead><tr><th>Produto</th><th>Tamanho / cor</th><th>Estoque</th></tr></thead><tbody id="estoqueBaixo"></tbody></table></div>
+</section>
+
+<section id="pdv" class="secao"><div class="duas">
+<div class="card"><h2>Adicionar ao carrinho</h2>
+<label>Buscar produto, tamanho ou cor<input id="buscaPdv" type="search" placeholder="Ex.: camiseta M azul"></label>
+<div class="tabela" style="margin-top:12px"><table><thead><tr><th>Produto</th><th>Grade</th><th>Preço</th><th>Estoque</th><th></th></tr></thead><tbody id="listaPdv"></tbody></table></div>
+</div>
+<div class="card"><h2>Carrinho</h2><div id="carrinho"></div>
+<label>Cliente<select id="clienteVenda"></select></label>
+<label>Desconto (R$)<input id="desconto" type="number" min="0" step="0.01" value="0"></label>
+<label>Forma de pagamento<select id="pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão de crédito</option><option>Cartão de débito</option></select></label>
+<p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p><p class="total" id="totalVenda">R$ 0,00</p>
+<button class="primario" id="finalizar" style="width:100%">✅ Finalizar venda</button>
+<p id="msgVenda" role="status"></p></div>
+</div></section>
+
+<section id="produtos" class="secao">
+<form class="card" id="formProduto">
+<h2 class="largo">Cadastrar produto com grade</h2>
+<label>Nome<input required id="pNome" placeholder="Camiseta básica"></label>
+<label>Categoria<select id="pCategoria"><option>Roupas</option><option>Calçados</option><option>Acessórios</option></select></label>
+<label>Preço de venda (R$)<input required id="pPreco" type="number" min="0" step="0.01"></label>
+<label>Tamanhos separados por vírgula<input required id="pTamanhos" placeholder="P, M, G ou 38, 39, 40"></label>
+<label>Cores separadas por vírgula<input required id="pCores" placeholder="Azul, Preto"></label>
+<label>Estoque inicial de cada grade<input required id="pEstoque" type="number" min="0" step="1" value="1"></label>
+<label>Alerta quando chegar a<input required id="pMinimo" type="number" min="0" step="1" value="2"></label>
+<div class="acoes largo"><button class="primario" type="submit">➕ Cadastrar produto</button></div>
+</form>
+<div class="card" style="margin-bottom:14px"><h2>Entrada / saída de estoque</h2>
+<div class="grade">
+<label>Produto — tamanho — cor<select id="movVariante"></select></label>
+<label>Tipo<select id="movTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label>
+<label>Quantidade<input id="movQtd" type="number" min="1" step="1" value="1"></label>
+</div><p><button id="movimentar">Registrar movimentação</button></p><p id="msgMov" role="status"></p></div>
+<label>Buscar no estoque<input id="buscaProduto" type="search" placeholder="Nome, tamanho ou cor"></label>
+<div class="tabela" style="margin-top:12px"><table><thead><tr><th>Produto</th><th>Tamanho</th><th>Cor</th><th>Preço</th><th>Estoque</th><th>Situação</th><th></th></tr></thead><tbody id="listaProdutos"></tbody></table></div>
+</section>
+
+<section id="clientes" class="secao">
+<form class="card" id="formCliente"><h2 class="largo">Cadastrar cliente</h2>
+<label>Nome<input required id="cNome"></label><label>WhatsApp<input id="cWhats" inputmode="tel" placeholder="(92) 99999-9999"></label>
+<label>Observação<input id="cObs" placeholder="Prefere tamanho M"></label>
+<div class="acoes largo"><button class="primario">➕ Cadastrar cliente</button></div></form>
+<div class="tabela"><table><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Compras</th><th>Total comprado</th><th></th></tr></thead><tbody id="listaClientes"></tbody></table></div>
+</section>
+
+<section id="historico" class="secao"><h2>Histórico de vendas</h2>
+<div class="tabela"><table><thead><tr><th>Data</th><th>Cliente</th><th>Itens</th><th>Pagamento</th><th>Total</th><th>Situação</th><th></th></tr></thead><tbody id="listaVendas"></tbody></table></div>
+<h2>Movimentações de estoque</h2><div class="tabela"><table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Quantidade</th></tr></thead><tbody id="listaMov"></tbody></table></div>
+</section>
+
+<section id="relatorios" class="secao"><div class="grade" id="relatorioCards"></div>
+<div class="card" style="margin-bottom:14px"><h2>📱💻 Web + mobile sincronizados</h2>
+<p id="syncStatus" role="status"></p>
+<div class="grade">
+<label>Código da loja<input id="syncLoja" placeholder="Ex.: loja-centro"></label>
+<label>Endereço do servidor de sincronização<input id="syncUrl" placeholder="https://seu-servidor.com/vestecerto"></label>
+<label>Chave de acesso da loja<input id="syncToken" type="password" autocomplete="off"></label>
+</div>
+<div class="acoes" style="margin-top:12px"><button id="salvarSync">Salvar configuração</button><button class="primario" id="sincronizar">🔄 Sincronizar agora</button><button id="instalarApp" hidden>📲 Instalar app no celular</button></div>
+<p><strong>Mesmo aparelho/navegador:</strong> web e app instalado usam os mesmos dados e atualizam entre abas na hora.<br>
+<strong>Aparelhos diferentes:</strong> precisa de servidor/conta na internet (endereço acima). Sem servidor, cada aparelho guarda seus dados; venda feita offline fica na fila e sincroniza quando a internet voltar. Em conflito, vale a versão mais recente e a outra fica guardada como cópia de segurança neste aparelho.</p></div>
+<div class="card"><h2>Exportar e backup</h2><div class="acoes">
+<button id="csvProdutos">⬇️ CSV de produtos</button><button id="csvVendas">⬇️ CSV de vendas</button>
+<button id="backup">💾 Baixar backup</button>
+<label class="btn" for="importar">📂 Restaurar backup</label><input id="importar" type="file" accept="application/json" hidden>
+<button class="perigo" id="apagarExemplos">Apagar exemplos</button>
+</div><p>CSV abre no Excel. O backup guarda produtos, clientes, vendas e movimentações.</p></div>
+</section>
+</main>
+<footer><strong>VesteCerto</strong> • Sistema criado pela <strong>I&M Informática</strong><br>Atendimento a domicílio e online • Presidente Figueiredo/AM • WhatsApp (92) 99423-5355</footer>
+
+<script>
+"use strict";
+const CHAVE="vestecerto-im-v1";
+const moeda=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function exemplos(){const agora=new Date().toISOString();return{
+produtos:[
+{id:id(),nome:"EXEMPLO — Camiseta básica",categoria:"Roupas",preco:49.9,minimo:2,exemplo:true,variantes:[["P","Azul",5],["M","Azul",2],["G","Preto",4]].map(([tamanho,cor,estoque])=>({id:id(),tamanho,cor,estoque}))},
+{id:id(),nome:"EXEMPLO — Tênis casual",categoria:"Calçados",preco:149.9,minimo:2,exemplo:true,variantes:[["38","Branco",3],["39","Branco",1],["40","Preto",4]].map(([tamanho,cor,estoque])=>({id:id(),tamanho,cor,estoque}))},
+{id:id(),nome:"EXEMPLO — Calça jeans",categoria:"Roupas",preco:119.9,minimo:2,exemplo:true,variantes:[["38","Azul",3],["40","Azul",5],["42","Preto",2]].map(([tamanho,cor,estoque])=>({id:id(),tamanho,cor,estoque}))}],
+clientes:[{id:id(),nome:"EXEMPLO — Maria Silva",whats:"(92) 99999-0000",obs:"",exemplo:true}],
+vendas:[],meta:{atualizadoEm:agora,versao:1},movimentos:[{id:id(),data:agora,produto:"Estoque inicial dos exemplos",tipo:"entrada",qtd:29}] };}
+let db;try{db=JSON.parse(localStorage.getItem(CHAVE))||exemplos()}catch(e){db=exemplos()}
+let carrinho=[];
+db.meta=db.meta||{atualizadoEm:new Date(0).toISOString(),versao:1};
+const CHAVE_SYNC="vestecerto-sync-config",CHAVE_FILA="vestecerto-sync-fila";
+let ultimoHash=JSON.stringify(db);
+function salvar(){const atual=JSON.stringify(db);localStorage.setItem(CHAVE,atual);
+ if(atual!==ultimoHash){db.meta.atualizadoEm=new Date().toISOString();db.meta.versao=(db.meta.versao||1)+1;
+  const comMeta=JSON.stringify(db);localStorage.setItem(CHAVE,comMeta);ultimoHash=comMeta;
+  localStorage.setItem(CHAVE_FILA,JSON.stringify({pendente:true,desde:db.meta.atualizadoEm}));atualizarSyncStatus();}}
+function configSync(){try{return JSON.parse(localStorage.getItem(CHAVE_SYNC))||{}}catch(e){return{}}}
+function atualizarSyncStatus(msg){const el=document.querySelector("#syncStatus");if(!el)return;const c=configSync();
+ const fila=JSON.parse(localStorage.getItem(CHAVE_FILA)||"{}");
+ el.textContent=msg||(!navigator.onLine?"📴 Offline: alterações guardadas na fila deste aparelho.":
+  fila.pendente?(c.url?"🟡 Há alterações aguardando sincronização.":"🟡 Alterações salvas neste aparelho. Configure o servidor para sincronizar com outros aparelhos."):
+  "🟢 Tudo sincronizado/salvo. Última atualização: "+new Date(db.meta.atualizadoEm).toLocaleString("pt-BR"));}
+async function sincronizar(manual){
+ const c=configSync();
+ if(!c.url||!c.loja){atualizarSyncStatus("⚠️ Informe código da loja e endereço do servidor para sincronizar entre aparelhos.");return}
+ if(!navigator.onLine){atualizarSyncStatus("📴 Sem internet: venda/alterações continuam na fila offline.");return}
+ atualizarSyncStatus("🔄 Sincronizando...");
+ try{
+  const sep=c.url.includes("?")?"&":"?";const url=c.url+sep+"loja="+encodeURIComponent(c.loja);
+  const cab={"Content-Type":"application/json"};if(c.token)cab.Authorization="Bearer "+c.token;
+  const resp=await fetch(url,{headers:cab});if(!resp.ok)throw new Error("servidor respondeu "+resp.status);
+  const remoto=await resp.json();const dadosRemotos=remoto.dados||remoto;
+  const tempoRemoto=dadosRemotos&&dadosRemotos.meta?Date.parse(dadosRemotos.meta.atualizadoEm):0;
+  const tempoLocal=Date.parse(db.meta.atualizadoEm);
+  if(dadosRemotos&&dadosRemotos.produtos&&tempoRemoto>tempoLocal){
+   localStorage.setItem("vestecerto-conflito-"+Date.now(),JSON.stringify(db));
+   db=dadosRemotos;carrinho=[];ultimoHash=JSON.stringify(db);localStorage.setItem(CHAVE,ultimoHash);
+   localStorage.removeItem(CHAVE_FILA);render();atualizarSyncStatus("🟢 Recebido do outro aparelho (versão mais recente). Cópia anterior guardada por segurança.");return}
+  const envio=await fetch(url,{method:"PUT",headers:cab,body:JSON.stringify({loja:c.loja,atualizadoEm:db.meta.atualizadoEm,dados:db})});
+  if(!envio.ok)throw new Error("servidor respondeu "+envio.status);
+  localStorage.removeItem(CHAVE_FILA);atualizarSyncStatus("🟢 Sincronizado com o servidor da loja.");
+ }catch(err){localStorage.setItem(CHAVE_FILA,JSON.stringify({pendente:true,desde:new Date().toISOString()}));
+  atualizarSyncStatus("❌ Não sincronizou ("+err.message+"). Continua na fila para tentar de novo.");}}
+window.addEventListener("online",()=>{atualizarSyncStatus();sincronizar(false)});
+window.addEventListener("offline",atualizarSyncStatus);
+window.addEventListener("storage",e=>{if(e.key===CHAVE&&e.newValue&&e.newValue!==ultimoHash){
+ try{db=JSON.parse(e.newValue);ultimoHash=e.newValue;render();atualizarSyncStatus("🟢 Atualizado de outra aba/app neste aparelho.");}catch(_){}}});
+const variantes=()=>db.produtos.flatMap(p=>p.variantes.map(v=>({produto:p,variante:v})));
+const acharVariante=vid=>variantes().find(x=>x.variante.id===vid);
+const vendasValidas=()=>db.vendas.filter(v=>!v.cancelada);
+function periodo(v,tipo){const d=new Date(v.data),h=new Date();return tipo==="dia"?d.toDateString()===h.toDateString():d.getMonth()===h.getMonth()&&d.getFullYear()===h.getFullYear()}
+function totalPeriodo(tipo){return vendasValidas().filter(v=>periodo(v,tipo)).reduce((s,v)=>s+v.total,0)}
+function render(){
+ const vars=variantes(),baixo=vars.filter(x=>x.variante.estoque<=x.produto.minimo);
+ document.querySelector("#resumo").innerHTML=[
+ ["Vendas hoje",moeda(totalPeriodo("dia"))],["Vendas no mês",moeda(totalPeriodo("mes"))],
+ ["Peças em estoque",vars.reduce((s,x)=>s+x.variante.estoque,0)],["Grades em alerta",baixo.length]
+ ].map(([r,n])=>`<div class="card"><div class="rotulo">${r}</div><div class="numero">${n}</div></div>`).join("");
+ document.querySelector("#estoqueBaixo").innerHTML=baixo.length?baixo.map(x=>`<tr><td>${esc(x.produto.nome)}</td><td>${esc(x.variante.tamanho)} / ${esc(x.variante.cor)}</td><td><span class="selo baixo">⚠️ ${x.variante.estoque}</span></td></tr>`).join(""):'<tr><td colspan="3">Nenhum item em alerta. ✅</td></tr>';
+ const busca=document.querySelector("#buscaPdv").value.toLowerCase();
+ document.querySelector("#listaPdv").innerHTML=vars.filter(x=>`${x.produto.nome} ${x.variante.tamanho} ${x.variante.cor}`.toLowerCase().includes(busca)).map(x=>`<tr><td>${esc(x.produto.nome)} ${x.produto.exemplo?'<span class="selo exemplo">EXEMPLO</span>':""}</td><td>${esc(x.variante.tamanho)} / ${esc(x.variante.cor)}</td><td>${moeda(x.produto.preco)}</td><td>${x.variante.estoque}</td><td><button data-add="${x.variante.id}" ${x.variante.estoque<1?"disabled":""}>Adicionar</button></td></tr>`).join("")||'<tr><td colspan="5">Nenhum produto encontrado.</td></tr>';
+ document.querySelector("#carrinho").innerHTML=carrinho.length?carrinho.map((i,idx)=>`<p><strong>${esc(i.nome)}</strong><br>${esc(i.tamanho)} / ${esc(i.cor)} — ${i.qtd} × ${moeda(i.preco)} = <strong>${moeda(i.qtd*i.preco)}</strong> <button class="perigo" data-remover="${idx}">Remover</button></p>`).join(""):"<p>Carrinho vazio.</p>";
+ const sub=carrinho.reduce((s,i)=>s+i.qtd*i.preco,0),desc=Math.min(sub,Math.max(0,Number(document.querySelector("#desconto").value)||0));
+ document.querySelector("#subtotal").textContent=moeda(sub);document.querySelector("#totalVenda").textContent=moeda(sub-desc);
+ document.querySelector("#clienteVenda").innerHTML='<option value="">Cliente avulso</option>'+db.clientes.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join("");
+ const bp=document.querySelector("#buscaProduto").value.toLowerCase();
+ document.querySelector("#listaProdutos").innerHTML=vars.filter(x=>`${x.produto.nome} ${x.variante.tamanho} ${x.variante.cor}`.toLowerCase().includes(bp)).map(x=>`<tr><td>${esc(x.produto.nome)}<br><small>${esc(x.produto.categoria)}</small></td><td>${esc(x.variante.tamanho)}</td><td>${esc(x.variante.cor)}</td><td>${moeda(x.produto.preco)}</td><td><strong>${x.variante.estoque}</strong></td><td>${x.variante.estoque<=x.produto.minimo?'<span class="selo baixo">⚠️ Repor</span>':'<span class="selo ok">✅ OK</span>'}</td><td><button class="perigo" data-apagar-produto="${x.produto.id}">Apagar produto</button></td></tr>`).join("")||'<tr><td colspan="7">Nenhum produto encontrado.</td></tr>';
+ document.querySelector("#movVariante").innerHTML=vars.map(x=>`<option value="${x.variante.id}">${esc(x.produto.nome)} — ${esc(x.variante.tamanho)} — ${esc(x.variante.cor)} (${x.variante.estoque})</option>`).join("");
+ document.querySelector("#listaClientes").innerHTML=db.clientes.map(c=>{const vs=vendasValidas().filter(v=>v.clienteId===c.id);return`<tr><td>${esc(c.nome)} ${c.exemplo?'<span class="selo exemplo">EXEMPLO</span>':""}<br><small>${esc(c.obs)}</small></td><td>${esc(c.whats)}</td><td>${vs.length}</td><td>${moeda(vs.reduce((s,v)=>s+v.total,0))}</td><td><button class="perigo" data-apagar-cliente="${c.id}">Apagar</button></td></tr>`}).join("")||'<tr><td colspan="5">Nenhum cliente cadastrado.</td></tr>';
+ document.querySelector("#listaVendas").innerHTML=[...db.vendas].reverse().map(v=>`<tr><td>${new Date(v.data).toLocaleString("pt-BR")}</td><td>${esc(v.cliente)}</td><td>${v.itens.map(i=>`${i.qtd}× ${esc(i.nome)} ${esc(i.tamanho)}/${esc(i.cor)}`).join("<br>")}</td><td>${esc(v.pagamento)}</td><td><strong>${moeda(v.total)}</strong>${v.desconto?`<br><small>Desconto ${moeda(v.desconto)}</small>`:""}</td><td>${v.cancelada?'<span class="selo baixo">Cancelada</span>':'<span class="selo ok">Concluída</span>'}</td><td>${v.cancelada?"":`<button class="perigo" data-cancelar="${v.id}">Cancelar e devolver estoque</button>`}</td></tr>`).join("")||'<tr><td colspan="7">Nenhuma venda ainda.</td></tr>';
+ document.querySelector("#listaMov").innerHTML=[...db.movimentos].reverse().slice(0,100).map(m=>`<tr><td>${new Date(m.data).toLocaleString("pt-BR")}</td><td>${esc(m.produto)}</td><td>${m.tipo==="entrada"?"⬆️ Entrada":"⬇️ Saída"}</td><td>${m.qtd}</td></tr>`).join("");
+ const porPagamento={};vendasValidas().filter(v=>periodo(v,"mes")).forEach(v=>porPagamento[v.pagamento]=(porPagamento[v.pagamento]||0)+v.total);
+ document.querySelector("#relatorioCards").innerHTML=[
+ ["Total hoje",moeda(totalPeriodo("dia"))],["Total no mês",moeda(totalPeriodo("mes"))],
+ ["Vendas no mês",vendasValidas().filter(v=>periodo(v,"mes")).length],
+ ["Ticket médio do mês",moeda(vendasValidas().filter(v=>periodo(v,"mes")).length?totalPeriodo("mes")/vendasValidas().filter(v=>periodo(v,"mes")).length:0)],
+ ...Object.entries(porPagamento).map(([k,v])=>[k+" no mês",moeda(v)])
+ ].map(([r,n])=>`<div class="card"><div class="rotulo">${esc(r)}</div><div class="numero">${n}</div></div>`).join("");
+ salvar();
+}
+document.querySelectorAll("[data-aba]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-aba]").forEach(x=>x.classList.toggle("ativo",x===b));document.querySelectorAll(".secao").forEach(s=>s.classList.toggle("ativa",s.id===b.dataset.aba));render()});
+document.addEventListener("click",e=>{
+ const add=e.target.dataset.add,rem=e.target.dataset.remover,ap=e.target.dataset.apagarProduto,ac=e.target.dataset.apagarCliente,canc=e.target.dataset.cancelar;
+ if(add){const x=acharVariante(add),item=carrinho.find(i=>i.varianteId===add);const qtd=item?item.qtd:0;
+  if(qtd>=x.variante.estoque){alert("Estoque insuficiente nesta grade.");return}
+  if(item)item.qtd++;else carrinho.push({varianteId:add,produtoId:x.produto.id,nome:x.produto.nome,tamanho:x.variante.tamanho,cor:x.variante.cor,preco:x.produto.preco,qtd:1});render()}
+ if(rem!==undefined&&rem!==null&&e.target.hasAttribute("data-remover")){carrinho.splice(Number(rem),1);render()}
+ if(ap&&confirm("Apagar este produto e todas as grades?")){db.produtos=db.produtos.filter(p=>p.id!==ap);carrinho=carrinho.filter(i=>i.produtoId!==ap);render()}
+ if(ac&&confirm("Apagar este cliente?")){db.clientes=db.clientes.filter(c=>c.id!==ac);render()}
+ if(canc&&confirm("Cancelar a venda e devolver os itens ao estoque?")){const v=db.vendas.find(x=>x.id===canc);v.cancelada=true;v.itens.forEach(i=>{const x=acharVariante(i.varianteId);if(x)x.variante.estoque+=i.qtd});db.movimentos.push({id:id(),data:new Date().toISOString(),produto:"Cancelamento de venda",tipo:"entrada",qtd:v.itens.reduce((s,i)=>s+i.qtd,0)});render()}
+});
+["buscaPdv","buscaProduto","desconto"].forEach(i=>document.querySelector("#"+i).addEventListener("input",render));
+document.querySelector("#formProduto").onsubmit=e=>{e.preventDefault();
+ const tamanhos=document.querySelector("#pTamanhos").value.split(",").map(s=>s.trim()).filter(Boolean);
+ const cores=document.querySelector("#pCores").value.split(",").map(s=>s.trim()).filter(Boolean);
+ const estoque=Number(document.querySelector("#pEstoque").value);
+ const variantes=tamanhos.flatMap(tamanho=>cores.map(cor=>({id:id(),tamanho,cor,estoque})));
+ db.produtos.push({id:id(),nome:document.querySelector("#pNome").value.trim(),categoria:document.querySelector("#pCategoria").value,preco:Number(document.querySelector("#pPreco").value),minimo:Number(document.querySelector("#pMinimo").value),variantes});
+ db.movimentos.push({id:id(),data:new Date().toISOString(),produto:document.querySelector("#pNome").value.trim(),tipo:"entrada",qtd:estoque*variantes.length});
+ e.target.reset();document.querySelector("#pEstoque").value=1;document.querySelector("#pMinimo").value=2;render();alert("Produto cadastrado com "+variantes.length+" grades.")};
+document.querySelector("#movimentar").onclick=()=>{const x=acharVariante(document.querySelector("#movVariante").value);if(!x)return;
+ const tipo=document.querySelector("#movTipo").value,qtd=Number(document.querySelector("#movQtd").value);
+ if(tipo==="saida"&&qtd>x.variante.estoque){document.querySelector("#msgMov").textContent="❌ Saída maior que o estoque disponível.";return}
+ x.variante.estoque+=tipo==="entrada"?qtd:-qtd;
+ db.movimentos.push({id:id(),data:new Date().toISOString(),produto:`${x.produto.nome} ${x.variante.tamanho}/${x.variante.cor}`,tipo,qtd});
+ document.querySelector("#msgMov").textContent="✅ Movimentação registrada.";render()};
+document.querySelector("#formCliente").onsubmit=e=>{e.preventDefault();db.clientes.push({id:id(),nome:document.querySelector("#cNome").value.trim(),whats:document.querySelector("#cWhats").value.trim(),obs:document.querySelector("#cObs").value.trim()});e.target.reset();render()};
+document.querySelector("#finalizar").onclick=()=>{
+ if(!carrinho.length){document.querySelector("#msgVenda").textContent="❌ Carrinho vazio.";return}
+ for(const i of carrinho){const x=acharVariante(i.varianteId);if(!x||i.qtd>x.variante.estoque){document.querySelector("#msgVenda").textContent="❌ Estoque insuficiente: "+i.nome;return}}
+ const sub=carrinho.reduce((s,i)=>s+i.qtd*i.preco,0),desc=Math.min(sub,Math.max(0,Number(document.querySelector("#desconto").value)||0));
+ const clienteId=document.querySelector("#clienteVenda").value,cliente=db.clientes.find(c=>c.id===clienteId);
+ carrinho.forEach(i=>acharVariante(i.varianteId).variante.estoque-=i.qtd);
+ db.vendas.push({id:id(),data:new Date().toISOString(),clienteId,cliente:cliente?cliente.nome:"Cliente avulso",itens:JSON.parse(JSON.stringify(carrinho)),subtotal:sub,desconto:desc,total:sub-desc,pagamento:document.querySelector("#pagamento").value,cancelada:false});
+ db.movimentos.push({id:id(),data:new Date().toISOString(),produto:"Venda no PDV",tipo:"saida",qtd:carrinho.reduce((s,i)=>s+i.qtd,0)});
+ carrinho=[];document.querySelector("#desconto").value=0;document.querySelector("#msgVenda").textContent="✅ Venda finalizada e estoque atualizado.";render()};
+function baixar(nome,conteudo,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const csvCampo=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+document.querySelector("#csvProdutos").onclick=()=>baixar("produtos-vestecerto.csv","\ufeffProduto;Categoria;Tamanho;Cor;Preço;Estoque\n"+variantes().map(x=>[x.produto.nome,x.produto.categoria,x.variante.tamanho,x.variante.cor,x.produto.preco.toFixed(2).replace(".",","),x.variante.estoque].map(csvCampo).join(";")).join("\n"),"text/csv;charset=utf-8");
+document.querySelector("#csvVendas").onclick=()=>baixar("vendas-vestecerto.csv","\ufeffData;Cliente;Itens;Pagamento;Desconto;Total;Situação\n"+db.vendas.map(v=>[new Date(v.data).toLocaleString("pt-BR"),v.cliente,v.itens.map(i=>`${i.qtd}x ${i.nome} ${i.tamanho}/${i.cor}`).join(", "),v.pagamento,v.desconto.toFixed(2).replace(".",","),v.total.toFixed(2).replace(".",","),v.cancelada?"Cancelada":"Concluída"].map(csvCampo).join(";")).join("\n"),"text/csv;charset=utf-8");
+document.querySelector("#backup").onclick=()=>baixar("backup-vestecerto.json",JSON.stringify(db,null,2),"application/json");
+document.querySelector("#importar").onchange=async e=>{try{const novo=JSON.parse(await e.target.files[0].text());if(!Array.isArray(novo.produtos)||!Array.isArray(novo.vendas))throw 0;db=novo;carrinho=[];render();alert("Backup restaurado.")}catch(_){alert("Arquivo de backup inválido.")}};
+document.querySelector("#apagarExemplos").onclick=()=>{if(!confirm("Apagar produtos e cliente de exemplo?"))return;db.produtos=db.produtos.filter(p=>!p.exemplo);db.clientes=db.clientes.filter(c=>!c.exemplo);carrinho=[];render()};
+(function(){const c=configSync();document.querySelector("#syncLoja").value=c.loja||"";document.querySelector("#syncUrl").value=c.url||"";document.querySelector("#syncToken").value=c.token||"";
+document.querySelector("#salvarSync").onclick=()=>{localStorage.setItem(CHAVE_SYNC,JSON.stringify({loja:document.querySelector("#syncLoja").value.trim(),url:document.querySelector("#syncUrl").value.trim(),token:document.querySelector("#syncToken").value.trim()}));atualizarSyncStatus("✅ Configuração salva neste aparelho.");sincronizar(false)};
+document.querySelector("#sincronizar").onclick=()=>sincronizar(true);atualizarSyncStatus();})();
+let promptInstalar=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptInstalar=e;document.querySelector("#instalarApp").hidden=false});
+document.querySelector("#instalarApp").onclick=async()=>{if(promptInstalar){promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;document.querySelector("#instalarApp").hidden=true}};
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+if(new URLSearchParams(location.search).has("teste")){
+ const antes=variantes()[0].variante.estoque;
+ document.querySelector('[data-aba="pdv"]').click();
+ document.querySelector("[data-add]").click();
+ document.querySelector("#desconto").value="9.90";render();
+ document.querySelector("#finalizar").click();
+ const ok=variantes()[0].variante.estoque===antes-1&&db.vendas.length===1&&Math.abs(db.vendas[0].total-40)<0.01&&totalPeriodo("dia")>0;
+ document.body.dataset.teste=ok?"PASS":"FAIL";document.title=(ok?"PASS":"FAIL")+" — "+document.title;
+}
+</script>
+</body>
+</html>
