@@ -635,6 +635,25 @@
     html{scroll-behavior:auto}
     .btn,.flutuante{transition:none}
   }
+
+/* Mobile 390px — auditoria 19/12/2026 */
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .topbar{flex-wrap:wrap;gap:8px 10px}
+ .topbar nav{order:3;width:100%;margin-left:0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ .topbar nav::-webkit-scrollbar{display:none}
+ .topbar nav a:not(.btn-whats-top){display:inline-flex;flex:none}
+ .btn-whats-top{order:-1;margin-left:0;flex:none}
+ .apostila{grid-template-columns:minmax(0,1fr);padding:24px 18px;gap:22px}
+ .apostila>*,.apostila-card>*,.grade-apostilas>*{min-width:0;max-width:100%}
+ .apostila .capa{width:min(280px,100%)}
+ .apostila h2,.apostila p{overflow-wrap:break-word}
+ .pix-painel,.como-comprar{padding:22px 16px}
+ #pix-codigo,textarea,input,select{max-width:100%;overflow-wrap:anywhere}
+ input,select,textarea{font-size:16px;min-height:52px}
+ footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+ img,video,iframe,table{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -666,7 +685,7 @@
   <div style="max-width:980px;margin:0 auto">
     <p style="display:inline-block;background:#b91c1c;color:#fff;font-weight:900;font-size:1.05rem;letter-spacing:.06em;padding:8px 20px;border-radius:999px;margin:0 0 14px">🎓 NOVO NA I&amp;M — CURSOS COM CERTIFICADO</p>
     <h2 style="color:#062a5e;font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;margin:0 0 12px;font-weight:900">I&amp;M CURSOS</h2>
-    <p style="color:#111827;font-size:clamp(1.15rem,3.5vw,1.6rem);font-weight:700;line-height:1.35;margin:0 auto 22px;max-width:820px">Excel, Word, Informática Básica e mais 6 cursos.<br>Estude pelo celular, faça a prova e receba seu <strong>certificado</strong>. Pagamento no Pix.</p>
+    <p style="color:#111827;font-size:clamp(1.15rem,3.5vw,1.6rem);font-weight:700;line-height:1.35;margin:0 auto 22px;max-width:820px">Informática Completa, Avançada, Montagem e mais.<br>Estude pelo celular, faça a prova e receba seu <strong>certificado</strong>. Pagamento no Pix.</p>
     <a href="cursos.html" style="display:inline-block;background:#062a5e;color:#fff;font-size:clamp(1.25rem,4vw,1.8rem);font-weight:900;padding:20px 42px;border-radius:16px;text-decoration:none;box-shadow:0 12px 30px rgba(6,42,94,.45);border:3px solid #fff">🎓 ENTRAR NA I&amp;M CURSOS →</a>
     <p style="color:#111827;font-weight:800;margin:16px 0 0;font-size:1rem">Informática Completa 40h • 7 cursos • 2 trilhas • de R$ 39,90 a R$ 199,90</p>
   </div>
