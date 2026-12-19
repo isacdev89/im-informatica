@@ -278,8 +278,8 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 <div class="pw-meter" aria-hidden="true"><i id="pwMeter"></i></div>
 <ul class="pw-rules" id="pwRules"><li id="rule-len">○ Pelo menos 8 caracteres</li><li id="rule-upper">○ Uma letra maiúscula (A-Z)</li><li id="rule-lower">○ Uma letra minúscula (a-z)</li><li id="rule-num">○ Um número (0-9)</li><li id="rule-symbol">○ Um símbolo (ex.: ! @ #) — recomendado</li></ul>
 <label for="authPass2">Confirmar senha (só para criar conta)</label><div class="pw-wrap"><input id="authPass2" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw('authPass2',this)" aria-label="Mostrar confirmação de senha">👁 Mostrar</button></div>
-<p id="authMsg" aria-live="polite"></p><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button>
-<p class="muted">🔒 Sua senha nunca fica salva em texto puro: guardamos só um código de conferência (hash com sal) neste aparelho. Conta e progresso ficam neste celular/computador; use o mesmo aparelho para continuar. Não use a mesma senha do seu e-mail ou banco.</p></div></section>
+<p id="authMsg" aria-live="polite"></p><div id="confirmBox" class="hidden"><p><b>📧 Falta confirmar seu e-mail.</b> Toque no botão abaixo, envie o e-mail pronto e aguarde o link de confirmação (chega em até cerca de 5 minutos). Abra o link <b>neste mesmo aparelho</b> para ativar a conta.</p><p><a class="btn" id="confirmMail" href="#">Enviar pedido de confirmação</a></p></div><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button> <button class="sec" onclick="forgotPassword()">Esqueci minha senha</button>
+<p class="muted">🔒 Sua senha nunca fica salva em texto puro: guardamos só um código de conferência (hash com sal) neste aparelho. Conta nova só entra depois de confirmar o e-mail pelo link enviado. Conta e progresso ficam neste celular/computador; use o mesmo aparelho para continuar. Não use a mesma senha do seu e-mail ou banco.</p></div></section>
 <section id="view-mine" class="hidden"><h1>Meus cursos</h1><div id="mineList"></div></section>
 <section id="view-map" class="hidden"><h1>Mapa de estudos</h1><p class="muted">Veja o caminho das aulas, onde você está e toque em uma etapa para abrir.</p><label for="mapCourse"><b>Escolha o curso</b></label><select id="mapCourse" onchange="renderMap(this.value)"></select><div id="mapDetail"></div></section>
 <section id="view-certs" class="hidden"><h1>Meus certificados</h1><div id="certsList"></div></section>
@@ -375,16 +375,23 @@ async function verifyPw(pass,stored){if(!stored)return false;
  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(salt),iterations:+iter,hash:'SHA-256'},key,256);
  return hex(bits)===hash}
+
+const AUTH_PUBLIC_JWK={"kty":"EC","x":"rdBWq0Ja9sf0iD_xKOn1fq6lDIptg0C1IQPKAaz_jiA","y":"df6_5yFdGNoJ5SllcnEvLa4_V7WlA1uI60Dge81ni_c","crv":"P-256"};
+function makeNonce(){const a=new Uint8Array(18);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function showConfirmRequest(email,nonce,purpose){const box=$('confirmBox'),link=$('confirmMail');if(!box||!link)return;const tag=purpose==='reset'?'RECUPERAR':'CONFIRMAR';const subject=tag+'-CONTA-IM email='+email+' nonce='+nonce;link.href='mailto:isacdev.santos@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(subject+'\n\nNão altere esta mensagem. Ela pede o link seguro para '+(purpose==='reset'?'recuperar a senha':'confirmar a conta')+' da I&M Cursos.');link.textContent=purpose==='reset'?'Enviar pedido de recuperação':'Enviar pedido de confirmação';box.classList.remove('hidden')}
+function forgotPassword(){const email=$('authEmail').value.trim().toLowerCase(),u=users();if(!u[email]){authError('Se existe conta neste aparelho com esse e-mail, o pedido de recuperação será preparado. Confira o e-mail digitado.');return}const nonce=makeNonce();u[email].resetNonce=nonce;saveUsers(u);showConfirmRequest(email,nonce,'reset');authError('Envie o pedido abaixo. O link de recuperação chega no seu e-mail em até cerca de 5 minutos.')}
+function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
+async function handleAuthToken(){const token=new URLSearchParams(location.search).get('authToken');if(!token)return;show('auth');try{const [p,sig]=token.split('.');const payload=JSON.parse(new TextDecoder().decode(b64uBytes(p)));if(!payload.exp||Date.now()/1000>payload.exp)throw new Error('expired');const key=await crypto.subtle.importKey('jwk',AUTH_PUBLIC_JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(p));if(!ok)throw new Error('sig');const u=users(),acct=u[payload.email];if(!acct)throw new Error('device');if(payload.purpose==='confirm'){if(acct.confirmNonce!==payload.nonce)throw new Error('nonce');acct.verified=true;delete acct.confirmNonce;saveUsers(u);session=payload.email;store.set('imc_session',payload.email);history.replaceState({},'',location.pathname);show('mine');return}if(payload.purpose==='reset'){if(acct.resetNonce!==payload.nonce)throw new Error('nonce');$('authEmail').value=payload.email;$('authName').value=acct.name;authError('Link confirmado. Digite a nova senha nos dois campos e toque em Criar conta para salvar a nova senha.');window.pendingReset={email:payload.email,nonce:payload.nonce};history.replaceState({},'',location.pathname);return}throw new Error('purpose')}catch(e){authError('Link inválido, vencido ou aberto em outro aparelho. Peça um novo link na tela de entrada, no mesmo aparelho da conta.')}}
 async function register(){
  const name=$('authName').value.trim().replace(/\s+/g,' '),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,pass2=$('authPass2').value;
  if(name.split(' ').length<2||name.length<5){authError('Digite seu nome completo (nome e sobrenome), como vai no certificado.');$('authName').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){authError('Digite um e-mail válido, ex.: seuemail@exemplo.com.');$('authEmail').focus();return}
  const prob=pwProblem(pass,email,name);if(prob){authError(prob);$('authPass').focus();return}
  if(pass!==pass2){authError('As senhas não são iguais. Digite a mesma senha nos dois campos.');$('authPass2').focus();return}
- const u=users(); if(u[email]){authError('Já existe conta com esse e-mail neste aparelho. Toque em Entrar.');return}
- u[email]={name,passHash:await hashPw(pass),unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString()}; saveUsers(u);
+ const u=users(); if(window.pendingReset&&window.pendingReset.email===email&&u[email]&&u[email].resetNonce===window.pendingReset.nonce){u[email].passHash=await hashPw(pass);u[email].verified=true;delete u[email].resetNonce;saveUsers(u);window.pendingReset=null;$('authPass').value='';$('authPass2').value='';session=email;store.set('imc_session',email);show('mine');return} if(u[email]){authError('Já existe conta com esse e-mail neste aparelho. Toque em Entrar.');return}
+ const nonce=makeNonce();u[email]={name,passHash:await hashPw(pass),verified:false,confirmNonce:nonce,unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString()}; saveUsers(u);
  $('authPass').value='';$('authPass2').value='';updatePwMeter();
- session=email;store.set('imc_session',email);show('mine');
+ showConfirmRequest(email,nonce,'confirm');authError('Conta criada, mas ainda não ativada. Envie o pedido abaixo e abra o link que chegar no seu e-mail.');show('auth');
 }
 async function login(){
  const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,u=users();
@@ -395,6 +402,7 @@ async function login(){
   store.set('imc_login_lock',lock);
   authError('E-mail ou senha incorretos. Confira e tente de novo. Se é sua primeira vez, toque em Criar conta.');return}
  store.set('imc_login_lock',{});
+ if(u[email].verified===false){showConfirmRequest(email,u[email].confirmNonce,'confirm');authError('Confirme seu e-mail antes de entrar. Envie o pedido abaixo e abra o link recebido neste aparelho.');return}
  if(!u[email].passHash.startsWith('pbkdf2$')){u[email].passHash=await hashPw(pass);saveUsers(u)} // atualiza conta antiga
  $('authPass').value='';$('authPass2').value='';updatePwMeter();
  session=email;store.set('imc_session',email);show('mine');
@@ -739,6 +747,6 @@ function renderCerts(){const box=$('certsList');if(!me()&&!isAdmin()){box.innerH
   return `<div class="card cert-row" style="margin:12px 0"><div><h3>${esc(c.name)}</h3><p>${status}</p><div class="bar"><i style="width:${p}%"></i></div></div><div>${action}</div></div>`}).join('');
  box.innerHTML='<p class="muted">Emita quando concluir aulas, atividades e prova. Depois visualize, imprima ou salve em PDF.</p>'+rows}
 
-renderCatalog();renderContinue();renderSidebar('completa');
+renderCatalog();renderContinue();renderSidebar('completa');handleAuthToken();
 if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}
 </script></body></html>
