@@ -526,15 +526,18 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);if(current)registrarH
  ${itineraryHtml(c)}<h2>Conteúdo do curso por tópico</h2>${lessonsHtml(c,prog,true)}`}`;
  show('course');renderSidebar(c.id);setupLessonVideos();
 }
-async function unlock(){const code=$('accessCode').value.trim().toUpperCase();const u=users();
- if(await sha(code)!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
+async function unlock(){const code=$('accessCode').value.trim().toUpperCase();const u=users();const h=await sha(code);
+ if(h===ADMIN_HASH){try{const salt=Uint8Array.from(atob(ADMIN_BLOB.salt),ch=>ch.charCodeAt(0));const iv=Uint8Array.from(atob(ADMIN_BLOB.iv),ch=>ch.charCodeAt(0));const data=Uint8Array.from(atob(ADMIN_BLOB.data),ch=>ch.charCodeAt(0));const key=await deriveKey(code,salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);adminCodes=JSON.parse(new TextDecoder().decode(plain));try{sessionStorage.setItem('imc_admin_codes',JSON.stringify(adminCodes))}catch(e){}}catch(e){adminCodes=adminCodes||{}}
+  if(session&&u[session]){COURSES.forEach(c=>{u[session].unlocked[c.id]=(adminCodes&&adminCodes[c.id])||u[session].unlocked[c.id]||'ADMIN'});saveUsers(u)}
+  openCourse(current.id);return}
+ if(h!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
  u[session].unlocked[current.id]=code;saveUsers(u);openCourse(current.id)}
 function toggleLesson(i,on){if(!session){openCourse(current.id);return}const u=users();const arr=new Set(u[session].progress[current.id]||[]);
  on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);try{if(typeof nuvemRegistrarProgresso==='function')nuvemRegistrarProgresso(session,current.name,progressOf(current),[...arr],(u[session].quiz||{})[current.id]??null)}catch(e){}openCourse(current.id)}
 async function deriveKey(password,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
- try{const code=(me()&&me().unlocked[current.id])||(adminCodes&&adminCodes[current.id]);
+ try{const code=(adminCodes&&adminCodes[current.id])||(me()&&me().unlocked[current.id]);
  let txt='';const r0=await fetch('cursos-data/'+current.id+'.txt');
  if(r0.ok){txt=await r0.text()}else{for(let i=0;i<10;i++){const r=await fetch('cursos-data/'+current.id+'-0'+i+'.txt');if(!r.ok)break;txt+=await r.text()}}
  const raw=Uint8Array.from(atob(txt.trim()),ch=>ch.charCodeAt(0));
