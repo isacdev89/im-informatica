@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261218-informatica-completa-40h sem WhatsApp na compra -->
-<title>I&M Cursos — Cursos livres com certificado</title>
-<meta name="description" content="Cursos livres de informática com certificado I&M Informática: Informática Completa (Básica, Excel e Word), informática avançada, montagem e manutenção, prompts de IA e segurança digital.">
-<meta property="og:title" content="I&M Cursos — Cursos livres com certificado">
-<meta property="og:description" content="Aprenda informática, faça a prova e receba certificado com código de validação.">
+<title>I&M Cursos — Cursos livres online com certificado</title>
+<meta name="description" content="Cursos livres 100% online com certificado I&M Informática: Informática Completa (Básica, Excel e Word), informática avançada, montagem e manutenção, prompts de IA e segurança digital.">
+<meta property="og:title" content="I&M Cursos — Cursos livres online com certificado">
+<meta property="og:description" content="Curso 100% online — estude pelo celular ou computador, no seu ritmo. Faça a prova e receba certificado com código de validação.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#071426;color:#f4f8ff;line-height:1.5}
 header{background:#0b2a52;padding:16px;position:sticky;top:0;z-index:5;border-bottom:3px solid #f5b301}
@@ -251,9 +251,9 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 <button id="authBtn" onclick="show('auth')">Entrar</button></nav><div id="sideBox" aria-label="Cursos, tópicos e aulas"></div></header><div id="menuBackdrop" onclick="closeMenuMobile()" aria-hidden="true"></div>
 <main id="conteudo">
 <section id="view-catalog">
-<div class="hero"><h1>Cursos livres com certificado</h1>
+<div class="hero"><h1>Cursos livres online com certificado</h1><p style="font-size:20px;font-weight:800;color:#2ee66b;margin:6px 0 14px">💻 Curso 100% online — estude pelo celular ou computador, no seu ritmo</p>
 <div class="rules"><strong>Como funciona:</strong><ul>
-<li>✅ Estude pelo celular, no seu ritmo</li>
+<li>✅ <b>Curso 100% online</b> — estude pelo celular ou computador, no seu ritmo, sem sair de casa</li>
 <li>✅ Conclua <b>pelo menos 70% das aulas</b> para liberar a prova final</li>
 <li>✅ Faça os <b>exercícios guiados</b> e o <b>mini-projeto com modelo pronto</b> de cada curso</li>
 <li>✅ Concluindo 100% das aulas, exercícios e mini-projeto e aprovando na prova com <b>70% ou mais</b>, receba o certificado I&M com código e QR Code de conferência</li>
@@ -265,7 +265,7 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 </section>
 <section id="view-buy" class="hidden"><div class="card pixbox"><button class="sec" onclick="show('catalog')">← Voltar aos cursos</button>
 <p class="muted"><b>Pagamento Pix — QR Code e copia e cola aqui mesmo, sem sair desta página</b></p>
-<h1 id="buyTitle">Comprar no Pix aqui mesmo</h1><div class="mec-alert" role="note" aria-label="Aviso importante sobre o certificado">⚠️ Curso livre: não é diploma nem credenciado pelo MEC<small>Certificado próprio da I&amp;M Informática. Confira as regras do edital ou da instituição antes de comprar.</small></div>
+<h1 id="buyTitle">Comprar no Pix aqui mesmo</h1><p style="font-weight:800;color:#2ee66b">💻 Curso 100% online — estude pelo celular ou computador, no seu ritmo</p><div class="mec-alert" role="note" aria-label="Aviso importante sobre o certificado">⚠️ Curso livre: não é diploma nem credenciado pelo MEC<small>Certificado próprio da I&amp;M Informática. Confira as regras do edital ou da instituição antes de comprar.</small></div>
 <div class="mec-alert" role="note" aria-label="Aviso sobre reembolso e certificado" style="border:3px solid #f5b301;background:#fff8e1;color:#111827;padding:14px;border-radius:12px;margin:12px 0;font-weight:700">↩️ Reembolso em até 7 dias: você pode desistir da compra online e receber o valor integral de volta. Mas atenção: se concluir o curso, emitir o certificado e depois pedir o reembolso, o acesso e o código são cancelados e o certificado perde a validade — na consulta pública ele passa a aparecer como <b>cancelado</b>.</div><ol class="steps"><li>Escolha o curso ou trilha no painel de pagamento logo abaixo.</li><li>Informe o seu <b>e-mail</b> e toque em <b>“Registrar e-mail para receber o código de acesso”</b>. Esse e-mail é usado só para entregar o acesso da sua compra. Toque em enviar no seu e-mail e depois pague o Pix abaixo.</li><li>Com o e-mail válido preenchido, o <b>QR Code</b> e o <b>código copia e cola</b> são liberados no painel: pague no aplicativo do seu banco.</li><li>O <b>código de acesso chega automático no seu e-mail em até cerca de 5 minutos após a aprovação</b> do pagamento.</li></ol>
 <label>1. Escolha o curso ou trilha:</label><select id="buyProduct" onchange="updateBuy()"></select>
 <p class="price" id="buyPrice"></p>
@@ -349,11 +349,11 @@ function show(v){['catalog','buy','auth','mine','map','certs','course','quiz','c
  if(v==='mine'){renderMine();const ml=$('mineList');if(ml&&!$('mineContinue'))ml.insertAdjacentHTML('afterbegin','<div id="mineContinue">'+continueHtml()+'</div>')} if(v==='map')renderMap(); if(v==='certs')renderCerts(); if(v==='catalog')renderContinue(); if(typeof renderSidebar==='function')renderSidebar(current&&current.id); window.scrollTo(0,0)}
 $('authBtn').onclick=()=>{if(me()){session=null;store.set('imc_session',null);show('catalog')}else show('auth')};
 function renderCatalog(){
- $('courseGrid').innerHTML=VISIBLE_COURSES.map(c=>`<article class="card"><h3>${c.name}</h3><ul class="meta"><li>🕒 ${c.hours}h estimadas</li>${c.groups?`<li>🧩 ${c.groups.length} tópicos • ${c.modules.length} aulas</li>`:''}<li>📄 Apostila PDF</li><li>🧭 Roteiro de estudos</li><li>✍️ Exercícios guiados + mini-projeto</li><li>📝 Prova final</li><li>🎓 Certificado</li></ul>
+ $('courseGrid').innerHTML=VISIBLE_COURSES.map(c=>`<article class="card"><h3>${c.name}</h3><ul class="meta"><li>💻 100% online</li><li>🕒 ${c.hours}h estimadas</li>${c.groups?`<li>🧩 ${c.groups.length} tópicos • ${c.modules.length} aulas</li>`:''}<li>📄 Apostila PDF</li><li>🧭 Roteiro de estudos</li><li>✍️ Exercícios guiados + mini-projeto</li><li>📝 Prova final</li><li>🎓 Certificado</li></ul>
  <div class="mec-alert" role="note">⚠️ Curso livre: não é diploma nem credenciado pelo MEC</div><p class="pricelabel">Investimento</p><p class="price">${money(c.price)}</p><p>${c.modules.slice(0,3).join(' • ')}…</p>
  <div class="actions"><button onclick="openBuy('${c.id}')">Pagar com Pix aqui — ${money(c.price)}</button>
  <button class="sec" onclick="openCourse('${c.id}')">Ver curso</button></div></article>`).join('');
- $('trackGrid').innerHTML=TRACKS.map(t=>`<article class="card"><h3>${t.name}</h3><ul class="meta"><li>🕒 ${t.hours}h estimadas</li><li>🎓 Certificado de cada curso</li></ul><p class="muted">${t.ids.map(id=>COURSES.find(c=>c.id===id).name).join(' + ')}</p>
+ $('trackGrid').innerHTML=TRACKS.map(t=>`<article class="card"><h3>${t.name}</h3><ul class="meta"><li>💻 100% online</li><li>🕒 ${t.hours}h estimadas</li><li>🎓 Certificado de cada curso</li></ul><p class="muted">${t.ids.map(id=>COURSES.find(c=>c.id===id).name).join(' + ')}</p>
  <div class="mec-alert" role="note">⚠️ Curso livre: não é diploma nem credenciado pelo MEC</div><p class="pricelabel">Investimento</p><p class="price">${money(t.price)}</p><p class="muted">Certificado de cada curso da trilha.</p>
  <div class="actions"><button onclick="openBuy('${t.id}')">Pagar com Pix aqui — ${money(t.price)}</button></div></article>`).join('');
 }
@@ -502,7 +502,7 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(
  const prog=u?(u.progress[c.id]||[]):[],quizScore=u?u.quiz[c.id]:null,cert=u?u.certs[c.id]:null;
  const p=progressOf(c);
  $('courseDetail').innerHTML=`<button class="sec" onclick="show('catalog')">← Voltar</button><h1>${c.name}</h1>
- <p class="muted">${c.hours}h estimadas • ${money(c.price)} • prova libera com 70% das aulas; certificado após 100% das aulas e das atividades do roteiro (leitura dirigida, exercícios, mini-projetos e simulados) e nota mínima 70%</p><div class="mec-alert" role="note" aria-label="Aviso importante sobre o certificado">⚠️ Curso livre: não é diploma nem credenciado pelo MEC<small>Certificado próprio da I&amp;M Informática. Confira as regras do edital ou da instituição antes de comprar.</small></div>
+ <p class="muted">💻 Curso 100% online — estude pelo celular ou computador, no seu ritmo<br>${c.hours}h estimadas • ${money(c.price)} • prova libera com 70% das aulas; certificado após 100% das aulas e das atividades do roteiro (leitura dirigida, exercícios, mini-projetos e simulados) e nota mínima 70%</p><div class="mec-alert" role="note" aria-label="Aviso importante sobre o certificado">⚠️ Curso livre: não é diploma nem credenciado pelo MEC<small>Certificado próprio da I&amp;M Informática. Confira as regras do edital ou da instituição antes de comprar.</small></div>
  ${unlocked?`${isAdmin()?'<p class="ok">✅ Modo administrador: curso liberado sem código de aluno.</p>':''}<div class="bar"><i style="width:${p}%"></i></div><p>${p}% das aulas concluídas — ${p>=70?'✅ prova final liberada':'faltam '+(Math.ceil(c.modules.length*0.7)-prog.length)+' aula(s) para liberar a prova (mínimo 70%)'}</p>
  <button onclick="downloadPdf()">Baixar apostila PDF do curso</button> <span id="pdfMsg"></span><p><strong>Material protegido por direitos autorais. Uso pessoal: proibido copiar, compartilhar ou revender.</strong> Vale para apostila, videoaulas e demais materiais do curso.</p>
  <h2>Aulas por tópico</h2>${lessonsHtml(c,prog,false)}
