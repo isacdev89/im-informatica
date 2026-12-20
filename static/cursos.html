@@ -291,7 +291,9 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 <label for="authPass2">Confirmar senha (só para criar conta)</label><div class="pw-wrap"><input id="authPass2" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw('authPass2',this)" aria-label="Mostrar confirmação de senha">👁 Mostrar</button></div>
 <p id="authMsg" aria-live="polite"></p><div id="confirmBox" class="hidden"><p><b>📧 Falta confirmar seu e-mail.</b> Toque no botão abaixo, envie o e-mail pronto e aguarde o link de confirmação (chega em até cerca de 5 minutos). Abra o link <b>neste mesmo aparelho</b> para ativar a conta.</p><p><a class="btn" id="confirmMail" href="#">Enviar pedido de confirmação</a></p></div><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button> <button class="sec" onclick="forgotPassword()">Esqueci minha senha</button>
 <p class="muted">Ao criar a conta, você concorda com o <a href="#" onclick="abrirTermo(false);return false">Termo de inscrição</a> (regras da plataforma e validade do certificado).</p><p class="muted">🔒 Sua senha nunca fica salva em texto puro: guardamos só um código de conferência (hash com sal) neste aparelho. Conta nova só entra depois de confirmar o e-mail pelo link enviado. Conta e progresso ficam neste celular/computador; use o mesmo aparelho para continuar. Não use a mesma senha do seu e-mail ou banco.</p></div></section>
-<section id="view-mine" class="hidden"><h1>Meus cursos</h1><div id="mineList"></div></section>
+<section id="view-mine" class="hidden"><h1>Meus cursos</h1><div id="mineList"></div>
+<div class="card"><h3>🧾 Histórico de aceite e acessos</h3><p class="muted">Registramos data, horário, local aproximado (cidade/UF quando disponível) e versão do termo para comprovação. O registro fica neste aparelho e pode ser enviado para o e-mail institucional da I&amp;M Informática.</p>
+<p><button class="sec" onclick="exportarHistorico()">⬇ Exportar histórico (CSV)</button> <button class="sec" onclick="enviarRegistroHistorico()">✉ Enviar registro para a I&amp;M</button></p></div></section>
 <section id="view-map" class="hidden"><h1>Mapa de estudos</h1><p class="muted">Veja o caminho das aulas, onde você está e toque em uma etapa para abrir.</p><label for="mapCourse"><b>Escolha o curso</b></label><select id="mapCourse" onchange="renderMap(this.value)"></select><div id="mapDetail"></div></section>
 <section id="view-certs" class="hidden"><h1>Meus certificados</h1><div id="certsList"></div></section>
 <section id="view-course" class="hidden"><div id="courseDetail"></div></section>
@@ -389,7 +391,7 @@ async function verifyPw(pass,stored){if(!stored)return false;
 
 const AUTH_PUBLIC_JWK={"kty":"EC","x":"rdBWq0Ja9sf0iD_xKOn1fq6lDIptg0C1IQPKAaz_jiA","y":"df6_5yFdGNoJ5SllcnEvLa4_V7WlA1uI60Dge81ni_c","crv":"P-256"};
 function makeNonce(){const a=new Uint8Array(18);crypto.getRandomValues(a);return btoa(String.fromCharCode(...a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
-function showConfirmRequest(email,nonce,purpose){const box=$('confirmBox'),link=$('confirmMail');if(!box||!link)return;const tag=purpose==='reset'?'RECUPERAR':'CONFIRMAR';const subject=tag+'-CONTA-IM email='+email+' nonce='+nonce;link.href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(subject+'\n\nNão altere esta mensagem. Ela pede o link seguro para '+(purpose==='reset'?'recuperar a senha':'confirmar a conta')+' da I&M Cursos.');link.textContent=purpose==='reset'?'Enviar pedido de recuperação':'Enviar pedido de confirmação';box.classList.remove('hidden')}
+function showConfirmRequest(email,nonce,purpose){const box=$('confirmBox'),link=$('confirmMail');if(!box||!link)return;const tag=purpose==='reset'?'RECUPERAR':'CONFIRMAR';const subject=tag+'-CONTA-IM email='+email+' nonce='+nonce;link.href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(subject+'\n\nNão altere esta mensagem. Ela pede o link seguro para '+(purpose==='reset'?'recuperar a senha':'confirmar a conta')+' da I&M Cursos.'+(purpose==='confirm'?'\n\nREGISTRO-TERMO-IM email='+email+' versao='+TERMO_VERSAO+' dataHora='+new Date().toISOString()+' local='+(localidadeAproximada()||'não disponível')+' fuso='+(Intl.DateTimeFormat().resolvedOptions().timeZone||''):''));link.textContent=purpose==='reset'?'Enviar pedido de recuperação':'Enviar pedido de confirmação';box.classList.remove('hidden')}
 function forgotPassword(){const email=$('authEmail').value.trim().toLowerCase(),u=users();if(!u[email]){authError('Se existe conta neste aparelho com esse e-mail, o pedido de recuperação será preparado. Confira o e-mail digitado.');return}const nonce=makeNonce();u[email].resetNonce=nonce;saveUsers(u);showConfirmRequest(email,nonce,'reset');authError('Envie o pedido abaixo. O link de recuperação chega no seu e-mail em até cerca de 5 minutos.')}
 function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
 async function handleAuthToken(){const token=new URLSearchParams(location.search).get('authToken');if(!token)return;show('auth');try{const [p,sig]=token.split('.');const payload=JSON.parse(new TextDecoder().decode(b64uBytes(p)));if(!payload.exp||Date.now()/1000>payload.exp)throw new Error('expired');const key=await crypto.subtle.importKey('jwk',AUTH_PUBLIC_JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(p));if(!ok)throw new Error('sig');const u=users(),acct=u[payload.email];if(!acct)throw new Error('device');if(payload.purpose==='confirm'){if(acct.confirmNonce!==payload.nonce)throw new Error('nonce');acct.verified=true;delete acct.confirmNonce;saveUsers(u);session=payload.email;store.set('imc_session',payload.email);history.replaceState({},'',location.pathname);show('mine');return}if(payload.purpose==='reset'){if(acct.resetNonce!==payload.nonce)throw new Error('nonce');$('authEmail').value=payload.email;$('authName').value=acct.name;authError('Link confirmado. Digite a nova senha nos dois campos e toque em Criar conta para salvar a nova senha.');window.pendingReset={email:payload.email,nonce:payload.nonce};history.replaceState({},'',location.pathname);return}throw new Error('purpose')}catch(e){authError('Link inválido, vencido ou aberto em outro aparelho. Peça um novo link na tela de entrada, no mesmo aparelho da conta.')}}
@@ -400,10 +402,10 @@ async function register(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){authError('Digite um e-mail válido, ex.: seuemail@exemplo.com.');$('authEmail').focus();return}
  const prob=pwProblem(pass,email,name);if(prob){authError(prob);$('authPass').focus();return}
  if(pass!==pass2){authError('As senhas não são iguais. Digite a mesma senha nos dois campos.');$('authPass2').focus();return}
- const u=users(); if(window.pendingReset&&window.pendingReset.email===email&&u[email]&&u[email].resetNonce===window.pendingReset.nonce){u[email].passHash=await hashPw(pass);u[email].verified=true;delete u[email].resetNonce;saveUsers(u);window.pendingReset=null;$('authPass').value='';$('authPass2').value='';session=email;store.set('imc_session',email);show('mine');return} if(u[email]){authError('Já existe conta com esse e-mail neste aparelho. Toque em Entrar.');return}
+ const u=users(); if(window.pendingReset&&window.pendingReset.email===email&&u[email]&&u[email].resetNonce===window.pendingReset.nonce){u[email].passHash=await hashPw(pass);u[email].verified=true;delete u[email].resetNonce;saveUsers(u);window.pendingReset=null;$('authPass').value='';$('authPass2').value='';session=email;store.set('imc_session',email);registrarHistorico('acesso_plataforma','');show('mine');return} if(u[email]){authError('Já existe conta com esse e-mail neste aparelho. Toque em Entrar.');return}
  const nonce=makeNonce();u[email]={name,passHash:await hashPw(pass),verified:false,confirmNonce:nonce,unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString(),termoAceite:{versao:TERMO_VERSAO,data:new Date().toISOString()}}; saveUsers(u);
  $('authPass').value='';$('authPass2').value='';updatePwMeter();
- showConfirmRequest(email,nonce,'confirm');authError('Conta criada, mas ainda não ativada. Envie o pedido abaixo e abra o link que chegar no seu e-mail.');show('auth');
+ registrarHistorico('criacao_conta','');showConfirmRequest(email,nonce,'confirm');authError('Conta criada, mas ainda não ativada. Envie o pedido abaixo e abra o link que chegar no seu e-mail.');show('auth');
 }
 async function login(){
  const email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,u=users();
@@ -417,7 +419,7 @@ async function login(){
  if(u[email].verified===false){showConfirmRequest(email,u[email].confirmNonce,'confirm');authError('Confirme seu e-mail antes de entrar. Envie o pedido abaixo e abra o link recebido neste aparelho.');return}
  if(!u[email].passHash.startsWith('pbkdf2$')){u[email].passHash=await hashPw(pass);saveUsers(u)} // atualiza conta antiga
  $('authPass').value='';$('authPass2').value='';updatePwMeter();
- session=email;store.set('imc_session',email);show('mine');
+ session=email;store.set('imc_session',email);registrarHistorico('acesso_plataforma','');show('mine');
 }
 function progressOf(c){const u=me();if(!u)return 0;const done=(u.progress[c.id]||[]).length;return Math.round(done/c.modules.length*100)}
 function renderMine(){
@@ -499,7 +501,7 @@ function lessonsHtml(c,prog,locked){
  return moduleGroups(c).map(g=>{const t=topicPct(c,g,prog);
   return `<section class="topic" aria-label="${esc(g.title)}"><div class="topic-head"><h3>${esc(g.title)}</h3><span class="topic-pct">${t.pct}%</span></div><div class="bar" role="progressbar" aria-valuenow="${t.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de ${esc(g.title)}"><i style="width:${t.pct}%"></i></div><p class="muted">${t.done} de ${t.total} aulas concluídas neste tópico${topicTime(c,g)?' • ⏱ '+topicTime(c,g)+' de videoaulas':''}</p>${c.modules.slice(g.start,g.end).map((m,j)=>lessonHtml(c,m,g.start+j,prog,locked)).join('')}</section>`}).join('')}
 
-function openCourse(id){current=COURSES.find(c=>c.id===id);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
+function openCourse(id){current=COURSES.find(c=>c.id===id);if(current)registrarHistorico('abertura_curso',current.name);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
  const prog=u?(u.progress[c.id]||[]):[],quizScore=u?u.quiz[c.id]:null,cert=u?u.certs[c.id]:null;
  const p=progressOf(c);
  $('courseDetail').innerHTML=`<button class="sec" onclick="show('catalog')">← Voltar</button><h1>${c.name}</h1>
@@ -797,6 +799,8 @@ if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchPa
 <p>Nada de fraude em prova, tentativa de burlar o certificado, uso de dados de outra pessoa ou qualquer ato ilícito. Em caso de abuso ou fraude, o acesso e o certificado podem ser cancelados, sem prejuízo das medidas cabíveis.</p>
 <h3>8. Pagamento</h3>
 <p>Antes de pagar o Pix, confira valor e recebedor no aplicativo do banco: <b>MIGUEL MONTEFUSCO</b> (conta Mercado Pago dos recebimentos da I&amp;M Informática). Se estiver diferente, não pague e fale com a gente.</p>
+<h3>9. Registro de aceite e de acessos</h3>
+<p>Para comprovação futura, registramos o <b>aceite deste termo e os acessos à plataforma</b> (criação de conta, entrada e abertura de curso), com <b>data, horário, nome, e-mail, curso, versão do termo e local aproximado</b> (cidade/UF estimada pela conexão, quando disponível, sem rastrear sua localização exata). Esse registro fica salvo neste aparelho e é enviado para o e-mail institucional da I&amp;M Informática (montefuscoinformatica@gmail.com), onde serve como banco de registros. Usamos esses dados só para comprovação, suporte e obrigações legais, conforme a LGPD.</p>
 <p>Dúvidas: WhatsApp (92) 99423-5355 • montefuscoinformatica@gmail.com</p>
 </div>
 <footer>
@@ -811,9 +815,32 @@ var termoPendenteCadastro=false;
 function termoAceito(){try{var a=JSON.parse(localStorage.getItem('imc_termo_aceite')||'null');return a&&a.versao===TERMO_VERSAO}catch(e){return false}}
 function abrirTermo(paraCadastro){termoPendenteCadastro=!!paraCadastro;document.getElementById('termoOverlay').classList.remove('hidden');document.getElementById('termoTexto').scrollTop=0;document.getElementById('termoAceitar').focus()}
 function fecharTermo(){document.getElementById('termoOverlay').classList.add('hidden');termoPendenteCadastro=false}
+
+function localidadeAproximada(){try{return localStorage.getItem('imc_localidade')||''}catch(e){return ''}}
+function buscarLocalidade(){if(localidadeAproximada())return;try{fetch('https://ipapi.co/json/').then(function(r){return r.json()}).then(function(d){if(d&&(d.city||d.region_code)){try{localStorage.setItem('imc_localidade',(d.city||'')+(d.region_code?'/'+d.region_code:''))}catch(e){}}}).catch(function(){})}catch(e){}}
+function registrarHistorico(tipo,curso){try{var u=(typeof me==='function')?me():null;var email=(typeof session!=='undefined'&&session)?session:((document.getElementById('authEmail')||{}).value||'').trim().toLowerCase();
+ var agora=new Date();var entrada={dataHora:agora.toISOString(),dataHoraLocal:agora.toLocaleString('pt-BR'),tipo:tipo,nome:u?u.name:'',email:email,curso:curso||'',termoVersao:TERMO_VERSAO,local:localidadeAproximada(),fuso:(Intl.DateTimeFormat().resolvedOptions().timeZone||''),idioma:navigator.language||''};
+ var lista=[];try{lista=JSON.parse(localStorage.getItem('imc_historico')||'[]')}catch(e){}
+ lista.push(entrada);if(lista.length>500)lista=lista.slice(-500);
+ localStorage.setItem('imc_historico',JSON.stringify(lista));
+ var pend=[];try{pend=JSON.parse(localStorage.getItem('imc_historico_pendentes')||'[]')}catch(e){}
+ pend.push(entrada);localStorage.setItem('imc_historico_pendentes',JSON.stringify(pend));
+ buscarLocalidade();return entrada}catch(e){return null}}
+function textoHistorico(lista){return lista.map(function(e){return [e.dataHoraLocal,e.tipo,e.nome,e.email,e.curso,'termo '+e.termoVersao,e.local||'local não disponível',e.fuso].join(' | ')}).join('\n')}
+function exportarHistorico(){var lista=[];try{lista=JSON.parse(localStorage.getItem('imc_historico')||'[]')}catch(e){}
+ if(!lista.length){alert('Ainda não há registros de aceite/acesso neste aparelho.');return}
+ var csv='data_hora;tipo;nome;email;curso;versao_termo;local_aproximado;fuso\n'+lista.map(function(e){return [e.dataHoraLocal,e.tipo,e.nome,e.email,e.curso,e.termoVersao,e.local,e.fuso].map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(';')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='historico-acessos-im-cursos.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function enviarRegistroHistorico(){var pend=[];try{pend=JSON.parse(localStorage.getItem('imc_historico_pendentes')||'[]')}catch(e){}
+ if(!pend.length){alert('Não há registros novos para enviar.');return}
+ var assunto='REGISTRO-IM-CURSOS '+(pend[0].email||'')+' '+pend.length+' registro(s)';
+ var corpo='Registro de aceite/acessos da I&M Cursos (não altere):\n\n'+textoHistorico(pend);
+ window.location.href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
+ try{localStorage.setItem('imc_historico_pendentes','[]')}catch(e){}}
+buscarLocalidade();
 function aceitarTermo(){var email='';try{email=(document.getElementById('authEmail').value||'').trim().toLowerCase()}catch(e){}
  try{localStorage.setItem('imc_termo_aceite',JSON.stringify({versao:TERMO_VERSAO,data:new Date().toISOString(),email:email}))}catch(e){}
- var seguir=termoPendenteCadastro;fecharTermo();
+ registrarHistorico('aceite_termo','');var seguir=termoPendenteCadastro;fecharTermo();
  if(seguir&&typeof register==='function'){register()}}
 </script>
 </body></html>
