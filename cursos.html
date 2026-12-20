@@ -163,7 +163,7 @@ button,.btn{white-space:normal;overflow-wrap:break-word}
 <section id="termos" aria-labelledby="termos-titulo" style="background:#ffffff;color:#111827;padding:28px 18px;margin:28px auto;max-width:980px;border-radius:16px;line-height:1.6;font-size:16px">
 <h2 id="termos-titulo" style="color:#111827">Termos, reembolso, privacidade e acessibilidade</h2>
 <h3>Quem vende</h3>
-<p><strong>I&amp;M Informática</strong>, responsável <strong>Isac da Silva Santos</strong>, Presidente Figueiredo/AM. Atendimento online e a domicílio (sem loja física aberta ao público). WhatsApp <a href="https://wa.me/5592994235355">(92) 99423-5355</a> e e-mail <a href="mailto:isacdev.santos@gmail.com">isacdev.santos@gmail.com</a>. Respondemos solicitações de atendimento em até 5 dias.</p>
+<p><strong>I&amp;M Informática</strong>, responsável <strong>Isac da Silva Santos</strong>, Presidente Figueiredo/AM. Atendimento online e a domicílio (sem loja física aberta ao público). WhatsApp <a href="https://wa.me/5592994235355">(92) 99423-5355</a> e e-mail <a href="mailto:montefuscoinformatica@gmail.com">montefuscoinformatica@gmail.com</a>. Respondemos solicitações de atendimento em até 5 dias.</p>
 <h3>Curso livre e certificado</h3>
 <p>Os cursos são <strong>cursos livres online</strong>, com carga horária somando os minutos do roteiro de estudos de cada curso (videoaulas quando houver, leitura da apostila, exercícios guiados, mini-projeto e avaliação), arredondada para baixo. A prova final libera ao concluir pelo menos 70% das aulas; o certificado é emitido após concluir 100% das aulas, os exercícios guiados e o mini-projeto do roteiro de estudos e alcançar pelo menos 70% na prova final, e o aluno recebe <strong>certificado próprio da I&amp;M Informática</strong>, com conteúdo programático no verso, carga horária e código/QR de conferência. <strong>Não é diploma</strong> de curso técnico, graduação ou pós-graduação, <strong>não é credenciado nem autorizado pelo MEC</strong>, não confere habilitação profissional e não garantimos aceitação ou pontuação em concurso, processo seletivo ou vaga: isso depende do edital, do órgão ou da instituição. Confira as regras antes da compra. A conferência pelo código verifica o formato e os dados informados no certificado; guarde também seu comprovante de compra.</p>
 <h3>Apostilas</h3>
@@ -483,7 +483,7 @@ function updateBuy(){const p=PRODUCTS.find(x=>x.id===$('buyProduct').value)||PRO
  $('buyPrice').textContent=money(p.price);$('buyTitle').textContent=p.name;
  const subject='PEDIDO-CURSO '+p.txid;
  const body='Produto: '+p.id+'\nIdentificador: '+p.txid+'\nE-mail para receber o código de acesso: '+email;
- $('buyRegister').href='mailto:isacdev.santos@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ $('buyRegister').href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
  $('buyRegister').style.opacity=ok?'1':'.5';$('buyRegister').style.pointerEvents=ok?'auto':'none';
  $('buyEmailMsg').innerHTML=ok?'<span class="ok">E-mail válido. Registre o pedido e depois pague o Pix abaixo.</span>':'Preencha um e-mail válido para liberar o QR Code e o copia e cola.';
  $('buyPix').classList.toggle('hidden',!ok);$('buyBlocked').classList.toggle('hidden',ok);
@@ -496,4 +496,5 @@ async function copyPix(){const code=$('buyCode').value;
  catch(e){$('buyCode').select();document.execCommand('copy');$('copyMsg').innerHTML='<span class="ok">✓ Código copiado</span>'}}
 renderCatalog();
 if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}
-</script></body></html>
+</script><script data-goatcounter="https://montefuscoinformatica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
