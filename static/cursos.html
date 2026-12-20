@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261218-informatica-completa-40h sem WhatsApp na compra -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261220-admin-unlock sem WhatsApp na compra -->
 <title>I&M Cursos — Cursos livres online com certificado</title>
 <meta name="description" content="Cursos livres 100% online com certificado I&M Informática: Informática Completa (Básica, Excel e Word), informática avançada, montagem e manutenção, prompts de IA e segurança digital.">
 <meta property="og:title" content="I&M Cursos — Cursos livres online com certificado">
@@ -526,9 +526,9 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);if(current)registrarH
  ${itineraryHtml(c)}<h2>Conteúdo do curso por tópico</h2>${lessonsHtml(c,prog,true)}`}`;
  show('course');renderSidebar(c.id);setupLessonVideos();
 }
-async function unlock(){const code=$('accessCode').value.trim().toUpperCase();const u=users();const h=await sha(code);
+async function unlock(){const code=$('accessCode').value.trim().toUpperCase().replace(/\s+/g,'');if($('unlockMsg'))$('unlockMsg').innerHTML='';const u=users();const h=await sha(code);
  if(h===ADMIN_HASH){try{const salt=Uint8Array.from(atob(ADMIN_BLOB.salt),ch=>ch.charCodeAt(0));const iv=Uint8Array.from(atob(ADMIN_BLOB.iv),ch=>ch.charCodeAt(0));const data=Uint8Array.from(atob(ADMIN_BLOB.data),ch=>ch.charCodeAt(0));const key=await deriveKey(code,salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);adminCodes=JSON.parse(new TextDecoder().decode(plain));try{sessionStorage.setItem('imc_admin_codes',JSON.stringify(adminCodes))}catch(e){}}catch(e){adminCodes=adminCodes||{}}
-  if(session&&u[session]){COURSES.forEach(c=>{u[session].unlocked[c.id]=(adminCodes&&adminCodes[c.id])||u[session].unlocked[c.id]||'ADMIN'});saveUsers(u)}
+  if(session&&u[session]){u[session].unlocked=u[session].unlocked||{};COURSES.forEach(c=>{u[session].unlocked[c.id]=(adminCodes&&adminCodes[c.id])||u[session].unlocked[c.id]||'ADMIN'});saveUsers(u)}
   openCourse(current.id);return}
  if(h!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
  u[session].unlocked[current.id]=code;saveUsers(u);openCourse(current.id)}
