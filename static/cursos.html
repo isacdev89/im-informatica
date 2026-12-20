@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261220-admin-unlock sem WhatsApp na compra -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261220-scroll-concluido sem WhatsApp na compra -->
 <title>I&M Cursos — Cursos livres online com certificado</title>
 <meta name="description" content="Cursos livres 100% online com certificado I&M Informática: Informática Completa (Básica, Excel e Word), informática avançada, montagem e manutenção, prompts de IA e segurança digital.">
 <meta property="og:title" content="I&M Cursos — Cursos livres online com certificado">
@@ -352,9 +352,9 @@ function adminLogout(){adminCodes=null;try{sessionStorage.removeItem('imc_admin_
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function users(){return store.get('imc_users',{})} function saveUsers(u){store.set('imc_users',u)}
 function me(){return session?users()[session]:null}
-function show(v){if(innerWidth<=860&&typeof closeMenuMobile==='function')closeMenuMobile();['catalog','buy','auth','mine','map','certs','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+function show(v,keepScroll){const _sy=window.scrollY;if(innerWidth<=860&&typeof closeMenuMobile==='function')closeMenuMobile();['catalog','buy','auth','mine','map','certs','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
  $('authBtn').textContent=me()?('Sair ('+me().name.split(' ')[0]+')'):'Entrar';
- if(v==='mine'){renderMine();const ml=$('mineList');if(ml&&!$('mineContinue'))ml.insertAdjacentHTML('afterbegin','<div id="mineContinue">'+continueHtml()+'</div>')} if(v==='map')renderMap(); if(v==='certs')renderCerts(); if(v==='catalog')renderContinue(); if(typeof renderSidebar==='function')renderSidebar(current&&current.id); window.scrollTo(0,0)}
+ if(v==='mine'){renderMine();const ml=$('mineList');if(ml&&!$('mineContinue'))ml.insertAdjacentHTML('afterbegin','<div id="mineContinue">'+continueHtml()+'</div>')} if(v==='map')renderMap(); if(v==='certs')renderCerts(); if(v==='catalog')renderContinue(); if(typeof renderSidebar==='function')renderSidebar(current&&current.id); window.scrollTo(0,keepScroll?_sy:0)}
 $('authBtn').onclick=()=>{if(me()){session=null;store.set('imc_session',null);show('catalog')}else show('auth')};
 function renderCatalog(){
  $('courseGrid').innerHTML=VISIBLE_COURSES.map(c=>`<article class="card"><h3>${c.name}</h3><ul class="meta"><li>💻 100% online</li><li>🕒 ${c.hours}h estimadas</li>${c.groups?`<li>🧩 ${c.groups.length} tópicos • ${c.modules.length} aulas</li>`:''}<li>📄 Apostila PDF</li><li>🧭 Roteiro de estudos</li><li>✍️ Exercícios guiados + mini-projeto</li><li>📝 Prova final</li><li>🎓 Certificado</li></ul>
@@ -471,11 +471,11 @@ function guidedDone(c){const u=me();return u&&u.guided?(u.guided[c.id]||[]):[]}
 function projectDone(c){const u=me();return u&&u.project?(u.project[c.id]||[]):[]}
 function extraDone(c){const u=me();return u&&u.extra?(u.extra[c.id]||[]):[]}
 function extraRequired(g){const r=[];(g.reading||[]).forEach((_,i)=>r.push('r'+i));(g.tasks2||[]).forEach((_,i)=>r.push('t'+i));(g.projects||[]).forEach((p,pi)=>p.checks.forEach((_,i)=>r.push('p'+pi+'-'+i)));(g.simulados||[]).forEach((_,i)=>r.push('s'+i));return r}
-function toggleExtra(key,on){if(!session){openCourse(current.id);return}const u=users();u[session].extra=u[session].extra||{};const arr=new Set(u[session].extra[current.id]||[]);on?arr.add(key):arr.delete(key);u[session].extra[current.id]=[...arr];saveUsers(u);openCourse(current.id)}
+function toggleExtra(key,on){if(!session){openCourse(current.id,true);return}const u=users();u[session].extra=u[session].extra||{};const arr=new Set(u[session].extra[current.id]||[]);on?arr.add(key):arr.delete(key);u[session].extra[current.id]=[...arr];saveUsers(u);openCourse(current.id,true)}
 function downloadProjectTemplate(pi){const g=guidedOf(current);if(!g||!g.projects[pi])return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([g.projects[pi].template],{type:'text/plain;charset=utf-8'}));a.download='modelo-'+current.id+'-projeto'+(pi+2)+'.txt';a.click()}
 function certReady(c){const g=guidedOf(c);if(!g)return progressOf(c)>=100;const ex=new Set(extraDone(c));return progressOf(c)>=100&&guidedDone(c).length>=g.tasks.length&&projectDone(c).length>=g.checks.length&&extraRequired(g).every(k=>ex.has(k))}
-function toggleGuided(i,on){if(!session){openCourse(current.id);return}const u=users();u[session].guided=u[session].guided||{};const arr=new Set(u[session].guided[current.id]||[]);on?arr.add(i):arr.delete(i);u[session].guided[current.id]=[...arr];saveUsers(u);openCourse(current.id)}
-function toggleProject(i,on){if(!session){openCourse(current.id);return}const u=users();u[session].project=u[session].project||{};const arr=new Set(u[session].project[current.id]||[]);on?arr.add(i):arr.delete(i);u[session].project[current.id]=[...arr];saveUsers(u);openCourse(current.id)}
+function toggleGuided(i,on){if(!session){openCourse(current.id,true);return}const u=users();u[session].guided=u[session].guided||{};const arr=new Set(u[session].guided[current.id]||[]);on?arr.add(i):arr.delete(i);u[session].guided[current.id]=[...arr];saveUsers(u);openCourse(current.id,true)}
+function toggleProject(i,on){if(!session){openCourse(current.id,true);return}const u=users();u[session].project=u[session].project||{};const arr=new Set(u[session].project[current.id]||[]);on?arr.add(i):arr.delete(i);u[session].project[current.id]=[...arr];saveUsers(u);openCourse(current.id,true)}
 function downloadTemplate(){const g=guidedOf(current);if(!g)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([g.template],{type:'text/plain;charset=utf-8'}));a.download='modelo-'+current.id+'.txt';a.click()}
 async function issueCert(){const c=current,u=users(),score=u[session].quiz[c.id]||0;if(score<70||!certReady(c)||u[session].certs[c.id]){openCourse(c.id);return}
  const date=new Date().toISOString().slice(0,10);const payload=[u[session].name,c.id,date].join('|');
@@ -507,7 +507,7 @@ function lessonsHtml(c,prog,locked){
  return moduleGroups(c).map(g=>{const t=topicPct(c,g,prog);
   return `<section class="topic" aria-label="${esc(g.title)}"><div class="topic-head"><h3>${esc(g.title)}</h3><span class="topic-pct">${t.pct}%</span></div><div class="bar" role="progressbar" aria-valuenow="${t.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso de ${esc(g.title)}"><i style="width:${t.pct}%"></i></div><p class="muted">${t.done} de ${t.total} aulas concluídas neste tópico${topicTime(c,g)?' • ⏱ '+topicTime(c,g)+' de videoaulas':''}</p>${c.modules.slice(g.start,g.end).map((m,j)=>lessonHtml(c,m,g.start+j,prog,locked)).join('')}</section>`}).join('')}
 
-function openCourse(id){current=COURSES.find(c=>c.id===id);if(current)registrarHistorico('abertura_curso',current.name);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
+function openCourse(id,keepScroll){if(keepScroll)window.__imcScrollY=window.scrollY;current=COURSES.find(c=>c.id===id);if(current)registrarHistorico('abertura_curso',current.name);const c=current,u=me(),unlocked=(u&&u.unlocked[c.id])||isAdmin();
  const prog=u?(u.progress[c.id]||[]):[],quizScore=u?u.quiz[c.id]:null,cert=u?u.certs[c.id]:null;
  const p=progressOf(c);
  $('courseDetail').innerHTML=`<button class="sec" onclick="show('catalog')">← Voltar</button><h1>${c.name}</h1>
@@ -524,7 +524,7 @@ function openCourse(id){current=COURSES.find(c=>c.id===id);if(current)registrarH
  <button onclick="unlock()">Liberar meu curso</button><p id="unlockMsg"></p>
  <p>Ainda não comprou?</p><button onclick="openBuy('${c.id}')">Pagar com Pix aqui — ${money(c.price)}</button></div>
  ${itineraryHtml(c)}<h2>Conteúdo do curso por tópico</h2>${lessonsHtml(c,prog,true)}`}`;
- show('course');renderSidebar(c.id);setupLessonVideos();
+ show('course',keepScroll);renderSidebar(c.id);setupLessonVideos();if(keepScroll)requestAnimationFrame(()=>window.scrollTo(0,window.__imcScrollY||0));
 }
 async function unlock(){const code=$('accessCode').value.trim().toUpperCase().replace(/\s+/g,'');if($('unlockMsg'))$('unlockMsg').innerHTML='';const u=users();const h=await sha(code);
  if(h===ADMIN_HASH){try{const salt=Uint8Array.from(atob(ADMIN_BLOB.salt),ch=>ch.charCodeAt(0));const iv=Uint8Array.from(atob(ADMIN_BLOB.iv),ch=>ch.charCodeAt(0));const data=Uint8Array.from(atob(ADMIN_BLOB.data),ch=>ch.charCodeAt(0));const key=await deriveKey(code,salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);adminCodes=JSON.parse(new TextDecoder().decode(plain));try{sessionStorage.setItem('imc_admin_codes',JSON.stringify(adminCodes))}catch(e){}}catch(e){adminCodes=adminCodes||{}}
@@ -532,8 +532,8 @@ async function unlock(){const code=$('accessCode').value.trim().toUpperCase().re
   openCourse(current.id);return}
  if(h!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
  u[session].unlocked[current.id]=code;saveUsers(u);openCourse(current.id)}
-function toggleLesson(i,on){if(!session){openCourse(current.id);return}const u=users();const arr=new Set(u[session].progress[current.id]||[]);
- on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);try{if(typeof nuvemRegistrarProgresso==='function')nuvemRegistrarProgresso(session,current.name,progressOf(current),[...arr],(u[session].quiz||{})[current.id]??null)}catch(e){}openCourse(current.id)}
+function toggleLesson(i,on){if(!session){openCourse(current.id,true);return}const u=users();const arr=new Set(u[session].progress[current.id]||[]);
+ on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);try{if(typeof nuvemRegistrarProgresso==='function')nuvemRegistrarProgresso(session,current.name,progressOf(current),[...arr],(u[session].quiz||{})[current.id]??null)}catch(e){}openCourse(current.id,true)}
 async function deriveKey(password,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
