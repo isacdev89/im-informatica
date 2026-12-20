@@ -154,7 +154,7 @@ button,.btn{white-space:normal;overflow-wrap:break-word}
 <section id="view-cert" class="hidden"><div id="certDetail"></div></section>
 <section id="view-verify" class="hidden"><h1>Validar certificado</h1><div class="card">
 <label>Código do certificado</label><input id="verifyCode" placeholder="IMC-...">
-<button onclick="verifyCert()">Validar</button><p id="verifyMsg"></p></div></section>
+<button onclick="verifyCert()">Validar</button><p id="verifyMsg"></p><p><small>Certificado de compra reembolsada é cancelado: a validação passa a mostrar “cancelado” e ele deixa de comprovar a conclusão do curso.</small></p></div></section>
 <section id="view-admin" class="hidden"><h1>Administrador</h1><div class="card" id="adminBox">
 <label>Senha do administrador</label><input id="adminPass" type="password">
 <button onclick="adminLogin()">Entrar no painel</button><p id="adminMsg"></p></div>
@@ -171,7 +171,7 @@ button,.btn{white-space:normal;overflow-wrap:break-word}
 <h3>Pagamento Pix</h3>
 <p>Antes de confirmar, confira no aplicativo do seu banco o valor e o recebedor: <strong>MIGUEL MONTEFUSCO</strong>, conta Mercado Pago utilizada para os recebimentos da I&amp;M Informática. Se o nome ou o valor estiver diferente, não pague e fale com a gente. Registre seu e-mail antes de pagar e confira se ele está correto, pois a entrega é feita nele.</p>
 <h3>Arrependimento e reembolso em 7 dias</h3>
-<p>Compra online: você pode desistir em até <strong>7 dias</strong>, conforme o art. 49 do Código de Defesa do Consumidor, pelo WhatsApp (92) 99423-5355 ou pelo e-mail acima. Confirmado o pedido dentro do prazo, devolvemos o valor integral pelo meio de pagamento utilizado e encerramos o acesso/código vinculado à compra. Se o arquivo, código ou vídeo apresentar falha, fale com o suporte para correção, reenvio ou devolução quando cabível.</p>
+<p>Compra online: você pode desistir em até <strong>7 dias</strong>, conforme o art. 49 do Código de Defesa do Consumidor, pelo WhatsApp (92) 99423-5355 ou pelo e-mail acima. Confirmado o pedido dentro do prazo, devolvemos o valor integral pelo meio de pagamento utilizado. Com o reembolso, o acesso ao curso e o código de acesso vinculados à compra são cancelados e, se já tiver sido emitido, o certificado perde a validade — a consulta pública de validação passa a mostrá-lo como <strong>cancelado</strong>. Isso não prejudica as medidas cabíveis em caso de abuso ou fraude, como uso do material/certificado após o reembolso. Se o arquivo, código ou vídeo apresentar falha, fale com o suporte para correção, reenvio ou devolução quando cabível.</p>
 <h3 id="privacidade">Privacidade (LGPD)</h3>
 <p>Usamos seu nome e e-mail apenas para entregar a compra, liberar acesso, emitir e conferir certificado, dar suporte e cumprir obrigações legais e fiscais. Não vendemos seus dados e não usamos o e-mail da compra para propaganda sem seu consentimento separado. Para corrigir dados, pedir informações ou solicitar exclusão quando cabível, fale pelo WhatsApp ou e-mail acima. A conferência pública de certificado não deve expor e-mail, CPF ou telefone.</p>
 <h3 id="acessibilidade">Acessibilidade</h3>
