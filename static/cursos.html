@@ -474,7 +474,7 @@ function downloadTemplate(){const g=guidedOf(current);if(!g)return;const a=docum
 async function issueCert(){const c=current,u=users(),score=u[session].quiz[c.id]||0;if(score<70||!certReady(c)||u[session].certs[c.id]){openCourse(c.id);return}
  const date=new Date().toISOString().slice(0,10);const payload=[u[session].name,c.id,date].join('|');
  const sig=(await sha(payload+'|IMCURSOS2026')).slice(0,10).toUpperCase();
- u[session].certs[c.id]={code:'IMC-'+btoa(unescape(encodeURIComponent(payload))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')+'-'+sig,date,score};saveUsers(u);showCert(c.id)}
+ u[session].certs[c.id]={code:'IMC-'+btoa(unescape(encodeURIComponent(payload))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')+'-'+sig,date,score};saveUsers(u);try{if(typeof nuvemRegistrarCertificado==='function')nuvemRegistrarCertificado({codigo:u[session].certs[c.id].code,nome:u[session].name,email:session,curso:c.name,cargaHoras:c.hours,nota:score,periodoInicio:null,periodoFim:date})}catch(e){}showCert(c.id)}
 function itineraryHtml(c){const g=guidedOf(c);if(!g)return'';
  const rows=[g.video?['Videoaulas ('+c.modules.length+' aulas)',g.video]:null,['Leitura da apostila ('+g.pages+' páginas, 2 min/página)',g.pages*2],['Leitura dirigida com perguntas ('+(g.reading||[]).length+' blocos × 30 min)',(g.reading||[]).length*30],['Exercícios guiados ('+g.tasks.length+' × 20 min)',g.tasks.length*20],['Exercícios guiados nível 2 ('+(g.tasks2||[]).length+' × 20 min)',(g.tasks2||[]).length*20],[g.projTitle,g.proj],...((g.projects||[]).map(p=>[p.title,90])),['Simulados de revisão ('+(g.simulados||[]).length+' × 40 min)',(g.simulados||[]).length*40],['Revisão dirigida e prova final',60]].filter(Boolean);
  return `<div class="card"><h2>Roteiro de estudos e carga horária</h2><p class="muted">Tempo planejado e somável, sem inflar: a carga do certificado é o total abaixo arredondado <b>para baixo</b>.</p><ul>${rows.map(r=>`<li>${r[0]} — <b>${r[1]} min</b></li>`).join('')}</ul><p>Total planejado: <b>${g.totalMin} min</b> = <b>${c.hours} horas</b> no certificado.</p><p class="muted">A prova libera com 70% das aulas. O certificado sai após concluir 100% das aulas, todos os exercícios guiados, o mini-projeto e aprovar na prova com 70% ou mais — assim a carga horária corresponde ao que foi feito.</p></div>`}
@@ -524,7 +524,7 @@ async function unlock(){const code=$('accessCode').value.trim().toUpperCase();co
  if(await sha(code)!==current.codeHash){$('unlockMsg').innerHTML='<span class="err">Código incorreto para este curso. Confira o código enviado pela I&M.</span>';return}
  u[session].unlocked[current.id]=code;saveUsers(u);openCourse(current.id)}
 function toggleLesson(i,on){if(!session){openCourse(current.id);return}const u=users();const arr=new Set(u[session].progress[current.id]||[]);
- on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);openCourse(current.id)}
+ on?arr.add(i):arr.delete(i);u[session].progress[current.id]=[...arr];saveUsers(u);try{if(typeof nuvemRegistrarProgresso==='function')nuvemRegistrarProgresso(session,current.name,progressOf(current),[...arr],(u[session].quiz||{})[current.id]??null)}catch(e){}openCourse(current.id)}
 async function deriveKey(password,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt'])}
 async function downloadPdf(){$('pdfMsg').textContent='Preparando PDF…';
@@ -583,6 +583,7 @@ async function verifyCert(){const code=$('verifyCode').value.trim();
  if(sig!==m[2])throw 0;
  const [name,cid,date]=payload.split('|');const c=COURSES.find(x=>x.id===cid);if(!c)throw 0;
  $('verifyMsg').innerHTML='<span class="ok">Código reconhecido: confira se nome, curso e data abaixo são os do certificado apresentado.</span>'+certHtml(name,c,date,code);makeQr(code);
+ try{if(typeof nuvemValidarCertificado==='function'){const nuvem=await nuvemValidarCertificado(code);if(nuvem&&nuvem.status==='cancelado'){$('verifyMsg').innerHTML='<span class="err">Certificado CANCELADO no registro da I&M Cursos (ex.: reembolso). Não é válido.</span>'}else if(nuvem){$('verifyMsg').insertAdjacentHTML('afterbegin','<p class="ok">✅ Confirmado no registro em nuvem da I&M Cursos.</p>')}}}catch(e){}
  }catch(e){$('verifyMsg').innerHTML='<span class="err">Código inválido. Confira se copiou o código completo.</span>'}}
 
 function adminEnrollments(){return store.get('imc_admin_enrollments',[])}
@@ -825,7 +826,7 @@ function registrarHistorico(tipo,curso){try{var u=(typeof me==='function')?me():
  localStorage.setItem('imc_historico',JSON.stringify(lista));
  var pend=[];try{pend=JSON.parse(localStorage.getItem('imc_historico_pendentes')||'[]')}catch(e){}
  pend.push(entrada);localStorage.setItem('imc_historico_pendentes',JSON.stringify(pend));
- buscarLocalidade();return entrada}catch(e){return null}}
+ buscarLocalidade();try{if(typeof nuvemRegistrarHistorico==='function')nuvemRegistrarHistorico(entrada)}catch(e2){}return entrada}catch(e){return null}}
 function textoHistorico(lista){return lista.map(function(e){return [e.dataHoraLocal,e.tipo,e.nome,e.email,e.curso,'termo '+e.termoVersao,e.local||'local não disponível',e.fuso].join(' | ')}).join('\n')}
 function exportarHistorico(){var lista=[];try{lista=JSON.parse(localStorage.getItem('imc_historico')||'[]')}catch(e){}
  if(!lista.length){alert('Ainda não há registros de aceite/acesso neste aparelho.');return}
@@ -842,5 +843,88 @@ function aceitarTermo(){var email='';try{email=(document.getElementById('authEma
  try{localStorage.setItem('imc_termo_aceite',JSON.stringify({versao:TERMO_VERSAO,data:new Date().toISOString(),email:email}))}catch(e){}
  registrarHistorico('aceite_termo','');var seguir=termoPendenteCadastro;fecharTermo();
  if(seguir&&typeof register==='function'){register()}}
+</script>
+<script>
+/* I&M Cursos — gravação na nuvem (Supabase), com reserva local.
+   Preencher após criar o projeto: URL do projeto + chave anon/publishable.
+   A chave anon é pública por desenho; a proteção é o RLS (só inserção).
+   NUNCA colocar aqui a chave service_role/secret. */
+var SUPABASE_URL = 'https://znrmautnscoqtvxrhalo.supabase.co';        // ex.: https://xxxx.supabase.co
+var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpucm1hdXRuc2NvcXR2eHJoYWxvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjA5MzAsImV4cCI6MjExMzMzNjkzMH0.1gGym1QmRMWQsz7I4rpfxUxHsmqYYI17SFIXZxOzirE';   // chave anon/publishable do projeto
+
+function nuvemAtiva(){ return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
+
+function nuvemFila(){ try{return JSON.parse(localStorage.getItem('imc_nuvem_fila')||'[]')}catch(e){return[]} }
+function nuvemSalvarFila(f){ try{localStorage.setItem('imc_nuvem_fila',JSON.stringify(f.slice(-300)))}catch(e){} }
+
+/* Envia um registro; se falhar/sem internet, guarda na fila e tenta depois.
+   Nunca bloqueia o aluno: a plataforma local continua funcionando. */
+function gravarNuvem(tabela, dados){
+  if(!nuvemAtiva()) return Promise.resolve(false);
+  return fetch(SUPABASE_URL + '/rest/v1/' + tabela, {
+    method:'POST',
+    headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,
+             'Content-Type':'application/json','Prefer':'return=minimal'},
+    body:JSON.stringify(dados)
+  }).then(function(r){
+    if(!r.ok) throw new Error('nuvem '+r.status);
+    return true;
+  }).catch(function(){
+    var f=nuvemFila(); f.push({tabela:tabela,dados:dados}); nuvemSalvarFila(f);
+    return false;
+  });
+}
+
+function nuvemReenviarFila(){
+  if(!nuvemAtiva()) return;
+  var f=nuvemFila(); if(!f.length) return;
+  nuvemSalvarFila([]);
+  f.forEach(function(item){ gravarNuvem(item.tabela,item.dados); });
+}
+
+/* Chamado junto do registrarHistorico() que já existe na plataforma. */
+function nuvemRegistrarHistorico(entrada){
+  if(!entrada) return;
+  var base={nome:entrada.nome||null,email:entrada.email||null,
+            local_aproximado:entrada.local||null,fuso:entrada.fuso||null,
+            idioma:entrada.idioma||null};
+  if(entrada.tipo==='aceite_termo'){
+    gravarNuvem('aceites_termo',Object.assign({},base,{versao_termo:entrada.termoVersao}));
+  }
+  gravarNuvem('acessos',Object.assign({},base,{
+    tipo:entrada.tipo,curso:entrada.curso||null,versao_termo:entrada.termoVersao}));
+  if(entrada.tipo==='criacao_conta' && entrada.email){
+    gravarNuvem('alunos',{nome:entrada.nome||entrada.email,email:entrada.email});
+  }
+}
+
+function nuvemRegistrarProgresso(email,curso,percentual,aulas,nota){
+  if(!email||!curso) return;
+  gravarNuvem('progresso',{email:email,curso:curso,percentual:percentual,
+    aulas_concluidas:aulas||[],nota_prova:(nota==null?null:nota)});
+}
+
+function nuvemRegistrarCertificado(cert){
+  if(!cert||!cert.codigo) return;
+  gravarNuvem('certificados',{codigo:cert.codigo,nome:cert.nome,email:cert.email,
+    curso:cert.curso,carga_horas:cert.cargaHoras,nota:(cert.nota==null?null:cert.nota),
+    periodo_inicio:cert.periodoInicio||null,periodo_fim:cert.periodoFim||null});
+}
+
+/* Validação pública pelo código (retorna null se não achar/sem nuvem). */
+function nuvemValidarCertificado(codigo){
+  if(!nuvemAtiva()||!codigo) return Promise.resolve(null);
+  return fetch(SUPABASE_URL + '/rest/v1/rpc/validar_certificado', {
+    method:'POST',
+    headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,
+             'Content-Type':'application/json'},
+    body:JSON.stringify({p_codigo:codigo})
+  }).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rows){ return (rows&&rows[0])||null; })
+    .catch(function(){ return null; });
+}
+
+try{ window.addEventListener('online',nuvemReenviarFila); nuvemReenviarFila(); }catch(e){}
+
 </script>
 </body></html>
