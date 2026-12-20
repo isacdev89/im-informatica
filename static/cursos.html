@@ -939,7 +939,7 @@ try{ window.addEventListener('online',nuvemReenviarFila); nuvemReenviarFila(); }
 <script>
 /* I&M Cursos — login/cadastro com conta Google (Supabase Auth).
    Mantém termo, histórico local + nuvem (alunos/aceites_termo/acessos)
-   e pedido de e-mail de boas-vindas (automação envia quando a cota permitir). */
+   e e-mail de boas-vindas automático via função no Supabase (Brevo). */
 function loginGoogle(termoJaAceito){
   if(!termoJaAceito && !termoAceito()){ termoPendenteGoogle=true; abrirTermo(false); return; }
   try{var pend=JSON.parse(sessionStorage.getItem('imc_google_pendente')||'null');
@@ -977,15 +977,19 @@ function concluirLoginGoogle(email,nome){
   try{localStorage.setItem('imc_termo_aceite',JSON.stringify({versao:TERMO_VERSAO,data:new Date().toISOString(),email:email}))}catch(e){}
   if(novo) registrarHistorico('criacao_conta','');
   registrarHistorico('acesso_plataforma','');
-  if(novo && !localStorage.getItem('imc_boas_vindas_'+email)){
-    try{localStorage.setItem('imc_boas_vindas_'+email,'pendente')}catch(e){}
-    var assunto='BOAS-VINDAS-IM email='+email;
-    var corpo=assunto+'\n\nNão altere esta mensagem. Ela pede o e-mail de boas-vindas da I&M Cursos.';
-    setTimeout(function(){
-      if(confirm('Conta criada com Google! Quer receber o e-mail de boas-vindas da I&M Cursos em '+email+'?')){
-        location.href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
-      }
-    },600);
+  /* Boas-vindas automático: função no Supabase envia na hora (Brevo),
+     sem mailto e sem depender do Gmail. Tenta de novo no próximo login
+     se ainda não tiver sido enviado. */
+  if(!localStorage.getItem('imc_boas_vindas_'+email) && window.__imcGoogleToken){
+    fetch(SUPABASE_URL+'/functions/v1/boas-vindas',{method:'POST',
+      headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+window.__imcGoogleToken,'Content-Type':'application/json'},
+      body:'{}'})
+     .then(function(r){return r.json()})
+     .then(function(res){
+       if(res && (res.status==='enviado' || res.status==='ja_enviado')){
+         try{localStorage.setItem('imc_boas_vindas_'+email,'enviado')}catch(e){}
+       }
+     }).catch(function(){});
   }
   show('mine');
   return true;
@@ -994,6 +998,7 @@ function tratarRetornoGoogle(){
   if(!location.hash || location.hash.indexOf('access_token=')<0) return;
   var params=new URLSearchParams(location.hash.slice(1));
   var token=params.get('access_token'); if(!token) return;
+  window.__imcGoogleToken=token;
   history.replaceState({},'',location.pathname+location.search);
   show('auth'); authError('Confirmando sua conta Google…');
   fetch(SUPABASE_URL+'/auth/v1/user',{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+token}})
