@@ -290,7 +290,7 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 <ul class="pw-rules" id="pwRules"><li id="rule-len">○ Pelo menos 8 caracteres</li><li id="rule-upper">○ Uma letra maiúscula (A-Z)</li><li id="rule-lower">○ Uma letra minúscula (a-z)</li><li id="rule-num">○ Um número (0-9)</li><li id="rule-symbol">○ Um símbolo (ex.: ! @ #) — recomendado</li></ul>
 <label for="authPass2">Confirmar senha (só para criar conta)</label><div class="pw-wrap"><input id="authPass2" type="password" autocomplete="new-password"><button type="button" class="pw-toggle" onclick="togglePw('authPass2',this)" aria-label="Mostrar confirmação de senha">👁 Mostrar</button></div>
 <p id="authMsg" aria-live="polite"></p><div id="confirmBox" class="hidden"><p><b>📧 Falta confirmar seu e-mail.</b> Toque no botão abaixo, envie o e-mail pronto e aguarde o link de confirmação (chega em até cerca de 5 minutos). Abra o link <b>neste mesmo aparelho</b> para ativar a conta.</p><p><a class="btn" id="confirmMail" href="#">Enviar pedido de confirmação</a></p></div><button onclick="login()">Entrar</button> <button class="sec" onclick="register()">Criar conta</button> <button class="sec" onclick="forgotPassword()">Esqueci minha senha</button>
-<p class="muted">🔒 Sua senha nunca fica salva em texto puro: guardamos só um código de conferência (hash com sal) neste aparelho. Conta nova só entra depois de confirmar o e-mail pelo link enviado. Conta e progresso ficam neste celular/computador; use o mesmo aparelho para continuar. Não use a mesma senha do seu e-mail ou banco.</p></div></section>
+<p class="muted">Ao criar a conta, você concorda com o <a href="#" onclick="abrirTermo(false);return false">Termo de inscrição</a> (regras da plataforma e validade do certificado).</p><p class="muted">🔒 Sua senha nunca fica salva em texto puro: guardamos só um código de conferência (hash com sal) neste aparelho. Conta nova só entra depois de confirmar o e-mail pelo link enviado. Conta e progresso ficam neste celular/computador; use o mesmo aparelho para continuar. Não use a mesma senha do seu e-mail ou banco.</p></div></section>
 <section id="view-mine" class="hidden"><h1>Meus cursos</h1><div id="mineList"></div></section>
 <section id="view-map" class="hidden"><h1>Mapa de estudos</h1><p class="muted">Veja o caminho das aulas, onde você está e toque em uma etapa para abrir.</p><label for="mapCourse"><b>Escolha o curso</b></label><select id="mapCourse" onchange="renderMap(this.value)"></select><div id="mapDetail"></div></section>
 <section id="view-certs" class="hidden"><h1>Meus certificados</h1><div id="certsList"></div></section>
@@ -394,13 +394,14 @@ function forgotPassword(){const email=$('authEmail').value.trim().toLowerCase(),
 function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
 async function handleAuthToken(){const token=new URLSearchParams(location.search).get('authToken');if(!token)return;show('auth');try{const [p,sig]=token.split('.');const payload=JSON.parse(new TextDecoder().decode(b64uBytes(p)));if(!payload.exp||Date.now()/1000>payload.exp)throw new Error('expired');const key=await crypto.subtle.importKey('jwk',AUTH_PUBLIC_JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(p));if(!ok)throw new Error('sig');const u=users(),acct=u[payload.email];if(!acct)throw new Error('device');if(payload.purpose==='confirm'){if(acct.confirmNonce!==payload.nonce)throw new Error('nonce');acct.verified=true;delete acct.confirmNonce;saveUsers(u);session=payload.email;store.set('imc_session',payload.email);history.replaceState({},'',location.pathname);show('mine');return}if(payload.purpose==='reset'){if(acct.resetNonce!==payload.nonce)throw new Error('nonce');$('authEmail').value=payload.email;$('authName').value=acct.name;authError('Link confirmado. Digite a nova senha nos dois campos e toque em Criar conta para salvar a nova senha.');window.pendingReset={email:payload.email,nonce:payload.nonce};history.replaceState({},'',location.pathname);return}throw new Error('purpose')}catch(e){authError('Link inválido, vencido ou aberto em outro aparelho. Peça um novo link na tela de entrada, no mesmo aparelho da conta.')}}
 async function register(){
+ if(!termoAceito()){abrirTermo(true);return}
  const name=$('authName').value.trim().replace(/\s+/g,' '),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,pass2=$('authPass2').value;
  if(name.split(' ').length<2||name.length<5){authError('Digite seu nome completo (nome e sobrenome), como vai no certificado.');$('authName').focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){authError('Digite um e-mail válido, ex.: seuemail@exemplo.com.');$('authEmail').focus();return}
  const prob=pwProblem(pass,email,name);if(prob){authError(prob);$('authPass').focus();return}
  if(pass!==pass2){authError('As senhas não são iguais. Digite a mesma senha nos dois campos.');$('authPass2').focus();return}
  const u=users(); if(window.pendingReset&&window.pendingReset.email===email&&u[email]&&u[email].resetNonce===window.pendingReset.nonce){u[email].passHash=await hashPw(pass);u[email].verified=true;delete u[email].resetNonce;saveUsers(u);window.pendingReset=null;$('authPass').value='';$('authPass2').value='';session=email;store.set('imc_session',email);show('mine');return} if(u[email]){authError('Já existe conta com esse e-mail neste aparelho. Toque em Entrar.');return}
- const nonce=makeNonce();u[email]={name,passHash:await hashPw(pass),verified:false,confirmNonce:nonce,unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString()}; saveUsers(u);
+ const nonce=makeNonce();u[email]={name,passHash:await hashPw(pass),verified:false,confirmNonce:nonce,unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString(),termoAceite:{versao:TERMO_VERSAO,data:new Date().toISOString()}}; saveUsers(u);
  $('authPass').value='';$('authPass2').value='';updatePwMeter();
  showConfirmRequest(email,nonce,'confirm');authError('Conta criada, mas ainda não ativada. Envie o pedido abaixo e abra o link que chegar no seu e-mail.');show('auth');
 }
@@ -761,4 +762,58 @@ function renderCerts(){const box=$('certsList');if(!me()&&!isAdmin()){box.innerH
 renderCatalog();renderContinue();renderSidebar('completa');handleAuthToken();
 if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}
 </script><script data-goatcounter="https://montefuscoinformatica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<style>
+#termoOverlay{position:fixed;inset:0;background:rgba(2,6,23,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px}
+#termoOverlay.hidden{display:none}
+#termoBox{background:#fff;color:#111827;max-width:680px;width:100%;max-height:88vh;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#termoBox header{background:#0b3d91;color:#fff;padding:16px 20px}
+#termoBox header h2{margin:0;font-size:20px}
+#termoTexto{overflow-y:auto;padding:16px 20px;line-height:1.6;font-size:15.5px}
+#termoTexto h3{margin:14px 0 4px;font-size:16px}
+#termoTexto p{margin:4px 0}
+#termoBox footer{padding:14px 20px;border-top:1px solid #e5e7eb;display:flex;gap:10px;flex-wrap:wrap;background:#f8fafc}
+#termoAceitar{background:#16a34a;color:#fff;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:700;cursor:pointer;flex:1}
+#termoFechar{background:#e5e7eb;color:#111827;border:0;border-radius:10px;padding:13px 18px;font-size:15px;cursor:pointer}
+</style>
+<div id="termoOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="termoTitulo">
+<div id="termoBox">
+<header><h2 id="termoTitulo">📜 Termo de inscrição — I&amp;M Cursos</h2></header>
+<div id="termoTexto" tabindex="0">
+<p><b>Antes de criar sua conta, leia com atenção.</b> Ao tocar em “Li e concordo”, você declara que leu e aceita as regras abaixo.</p>
+<h3>1. Curso livre, 100% online</h3>
+<p>Os cursos da I&amp;M Cursos são <b>cursos livres</b>, feitos pela internet, no celular ou computador, no seu ritmo. <b>Não são diploma</b> de curso técnico, graduação ou pós-graduação, <b>não são credenciados nem autorizados pelo MEC</b> e não conferem habilitação profissional.</p>
+<h3>2. Certificado</h3>
+<p>O certificado é próprio da I&amp;M Informática e só é emitido quando você concluir <b>100% das aulas, todas as atividades/exercícios e o mini-projeto</b>, e tirar pelo menos <b>70% na prova final</b>. A carga horária e o período declarados correspondem ao roteiro real do curso, sem inflar horas nem datas.</p>
+<h3>3. Validade do certificado</h3>
+<p>O certificado comprova a conclusão do curso livre. <b>Não garantimos aceitação nem pontuação</b> em concurso, PSS, processo seletivo ou vaga — isso depende das regras do edital, do órgão ou da instituição. Confira o edital antes de comprar.</p>
+<h3>4. Reembolso em 7 dias</h3>
+<p>Em compra online, você pode desistir em até <b>7 dias</b> (art. 49 do Código de Defesa do Consumidor), pelo WhatsApp (92) 99423-5355 ou pelo e-mail montefuscoinformatica@gmail.com. Com o reembolso, seu acesso e código são cancelados e, se já tiver sido emitido, o certificado <b>perde a validade</b> e passa a constar como cancelado na validação.</p>
+<h3>5. Uso pessoal</h3>
+<p>Sua conta, seu código de acesso e o material do curso são <b>pessoais e intransferíveis</b>. É proibido compartilhar, copiar ou revender aulas, apostilas e códigos.</p>
+<h3>6. Seus dados (LGPD)</h3>
+<p>Usamos seu nome e e-mail apenas para entregar a compra, liberar acesso, emitir e conferir o certificado, dar suporte e cumprir obrigações legais e fiscais. Não vendemos seus dados. Conta e progresso ficam salvos neste aparelho; use o mesmo celular/computador para continuar.</p>
+<h3>7. Conduta</h3>
+<p>Nada de fraude em prova, tentativa de burlar o certificado, uso de dados de outra pessoa ou qualquer ato ilícito. Em caso de abuso ou fraude, o acesso e o certificado podem ser cancelados, sem prejuízo das medidas cabíveis.</p>
+<h3>8. Pagamento</h3>
+<p>Antes de pagar o Pix, confira valor e recebedor no aplicativo do banco: <b>MIGUEL MONTEFUSCO</b> (conta Mercado Pago dos recebimentos da I&amp;M Informática). Se estiver diferente, não pague e fale com a gente.</p>
+<p>Dúvidas: WhatsApp (92) 99423-5355 • montefuscoinformatica@gmail.com</p>
+</div>
+<footer>
+<button id="termoFechar" type="button" onclick="fecharTermo()">Fechar</button>
+<button id="termoAceitar" type="button" onclick="aceitarTermo()">✅ Li e concordo</button>
+</footer>
+</div>
+</div>
+<script>
+var TERMO_VERSAO='2026-12-20';
+var termoPendenteCadastro=false;
+function termoAceito(){try{var a=JSON.parse(localStorage.getItem('imc_termo_aceite')||'null');return a&&a.versao===TERMO_VERSAO}catch(e){return false}}
+function abrirTermo(paraCadastro){termoPendenteCadastro=!!paraCadastro;document.getElementById('termoOverlay').classList.remove('hidden');document.getElementById('termoTexto').scrollTop=0;document.getElementById('termoAceitar').focus()}
+function fecharTermo(){document.getElementById('termoOverlay').classList.add('hidden');termoPendenteCadastro=false}
+function aceitarTermo(){var email='';try{email=(document.getElementById('authEmail').value||'').trim().toLowerCase()}catch(e){}
+ try{localStorage.setItem('imc_termo_aceite',JSON.stringify({versao:TERMO_VERSAO,data:new Date().toISOString(),email:email}))}catch(e){}
+ var seguir=termoPendenteCadastro;fecharTermo();
+ if(seguir&&typeof register==='function'){register()}}
+</script>
 </body></html>
