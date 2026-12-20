@@ -286,6 +286,9 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
 </div>
 </div></section>
 <section id="view-auth" class="hidden"><h1 id="authTitle">Entrar</h1>
+<div class="card"><button type="button" id="googleBtn" onclick="loginGoogle()" style="background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:600">🔵 Entrar / criar conta com Google</button>
+<p class="muted">Com a conta Google você entra sem criar senha nova e sem esperar link de confirmação. Ao continuar, você aceita o termo de inscrição e registramos o aceite e o acesso no histórico da plataforma.</p>
+<p class="muted" style="text-align:center">— ou com e-mail e senha —</p></div>
 <div class="card"><label for="authName">Nome completo (para o certificado)</label><input id="authName" autocomplete="name" placeholder="Ex.: Maria da Silva">
 <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
 <label for="authPass">Senha</label><div class="pw-wrap"><input id="authPass" type="password" autocomplete="current-password" oninput="updatePwMeter()" aria-describedby="pwRules"><button type="button" class="pw-toggle" onclick="togglePw('authPass',this)" aria-label="Mostrar senha">👁 Mostrar</button></div>
@@ -397,7 +400,7 @@ function makeNonce(){const a=new Uint8Array(18);crypto.getRandomValues(a);return
 function showConfirmRequest(email,nonce,purpose){const box=$('confirmBox'),link=$('confirmMail');if(!box||!link)return;const tag=purpose==='reset'?'RECUPERAR':'CONFIRMAR';const subject=tag+'-CONTA-IM email='+email+' nonce='+nonce;link.href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(subject+'\n\nNão altere esta mensagem. Ela pede o link seguro para '+(purpose==='reset'?'recuperar a senha':'confirmar a conta')+' da I&M Cursos.'+(purpose==='confirm'?'\n\nREGISTRO-TERMO-IM email='+email+' versao='+TERMO_VERSAO+' dataHora='+new Date().toISOString()+' local='+(localidadeAproximada()||'não disponível')+' fuso='+(Intl.DateTimeFormat().resolvedOptions().timeZone||''):''));link.textContent=purpose==='reset'?'Enviar pedido de recuperação':'Enviar pedido de confirmação';box.classList.remove('hidden')}
 function forgotPassword(){const email=$('authEmail').value.trim().toLowerCase(),u=users();if(!u[email]){authError('Se existe conta neste aparelho com esse e-mail, o pedido de recuperação será preparado. Confira o e-mail digitado.');return}const nonce=makeNonce();u[email].resetNonce=nonce;saveUsers(u);showConfirmRequest(email,nonce,'reset');authError('Envie o pedido abaixo. O link de recuperação chega no seu e-mail em até cerca de 5 minutos.')}
 function b64uBytes(x){x=x.replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';return Uint8Array.from(atob(x),c=>c.charCodeAt(0))}
-async function handleAuthToken(){const token=new URLSearchParams(location.search).get('authToken');if(!token)return;show('auth');try{const [p,sig]=token.split('.');const payload=JSON.parse(new TextDecoder().decode(b64uBytes(p)));if(!payload.exp||Date.now()/1000>payload.exp)throw new Error('expired');const key=await crypto.subtle.importKey('jwk',AUTH_PUBLIC_JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(p));if(!ok)throw new Error('sig');const u=users(),acct=u[payload.email];if(!acct)throw new Error('device');if(payload.purpose==='confirm'){if(acct.confirmNonce!==payload.nonce)throw new Error('nonce');acct.verified=true;delete acct.confirmNonce;saveUsers(u);session=payload.email;store.set('imc_session',payload.email);history.replaceState({},'',location.pathname);show('mine');return}if(payload.purpose==='reset'){if(acct.resetNonce!==payload.nonce)throw new Error('nonce');$('authEmail').value=payload.email;$('authName').value=acct.name;authError('Link confirmado. Digite a nova senha nos dois campos e toque em Criar conta para salvar a nova senha.');window.pendingReset={email:payload.email,nonce:payload.nonce};history.replaceState({},'',location.pathname);return}throw new Error('purpose')}catch(e){authError('Link inválido, vencido ou aberto em outro aparelho. Peça um novo link na tela de entrada, no mesmo aparelho da conta.')}}
+async function handleAuthToken(){const token=new URLSearchParams(location.search).get('authToken');if(!token)return;show('auth');try{const [p,sig]=token.split('.');const payload=JSON.parse(new TextDecoder().decode(b64uBytes(p)));if(!payload.exp||Date.now()/1000>payload.exp)throw new Error('expired');const key=await crypto.subtle.importKey('jwk',AUTH_PUBLIC_JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64uBytes(sig),new TextEncoder().encode(p));if(!ok)throw new Error('sig');const u=users();let acct=u[payload.email];if(!acct&&payload.purpose==='confirm'&&payload.nonce==='ADMIN-UNLOCK'){acct=u[payload.email]={name:payload.name||payload.email,passHash:'',verified:false,unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString(),termoAceite:{versao:TERMO_VERSAO,data:new Date().toISOString()}}}if(!acct)throw new Error('device');if(payload.purpose==='confirm'){if(payload.nonce!=='ADMIN-UNLOCK'&&acct.confirmNonce!==payload.nonce)throw new Error('nonce');acct.verified=true;delete acct.confirmNonce;saveUsers(u);session=payload.email;store.set('imc_session',payload.email);registrarHistorico('acesso_plataforma','');history.replaceState({},'',location.pathname);show('mine');return}if(payload.purpose==='reset'){if(acct.resetNonce!==payload.nonce)throw new Error('nonce');$('authEmail').value=payload.email;$('authName').value=acct.name;authError('Link confirmado. Digite a nova senha nos dois campos e toque em Criar conta para salvar a nova senha.');window.pendingReset={email:payload.email,nonce:payload.nonce};history.replaceState({},'',location.pathname);return}throw new Error('purpose')}catch(e){authError('Link inválido, vencido ou aberto em outro aparelho. Peça um novo link na tela de entrada, no mesmo aparelho da conta.')}}
 async function register(){
  if(!termoAceito()){abrirTermo(true);return}
  const name=$('authName').value.trim().replace(/\s+/g,' '),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value,pass2=$('authPass2').value;
@@ -815,7 +818,7 @@ if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchPa
 </div>
 <script>
 var TERMO_VERSAO='2026-12-20';
-var termoPendenteCadastro=false;
+var termoPendenteCadastro=false;var termoPendenteGoogle=false;
 function termoAceito(){try{var a=JSON.parse(localStorage.getItem('imc_termo_aceite')||'null');return a&&a.versao===TERMO_VERSAO}catch(e){return false}}
 function abrirTermo(paraCadastro){termoPendenteCadastro=!!paraCadastro;document.getElementById('termoOverlay').classList.remove('hidden');document.getElementById('termoTexto').scrollTop=0;document.getElementById('termoAceitar').focus()}
 function fecharTermo(){document.getElementById('termoOverlay').classList.add('hidden');termoPendenteCadastro=false}
@@ -844,7 +847,8 @@ function enviarRegistroHistorico(){var pend=[];try{pend=JSON.parse(localStorage.
 buscarLocalidade();
 function aceitarTermo(){var email='';try{email=(document.getElementById('authEmail').value||'').trim().toLowerCase()}catch(e){}
  try{localStorage.setItem('imc_termo_aceite',JSON.stringify({versao:TERMO_VERSAO,data:new Date().toISOString(),email:email}))}catch(e){}
- registrarHistorico('aceite_termo','');var seguir=termoPendenteCadastro;fecharTermo();
+ registrarHistorico('aceite_termo','');var seguir=termoPendenteCadastro;var seguirGoogle=termoPendenteGoogle;fecharTermo();termoPendenteGoogle=false;
+ if(seguirGoogle&&typeof loginGoogle==='function'){loginGoogle(true);return}
  if(seguir&&typeof register==='function'){register()}}
 </script>
 <script>
@@ -894,8 +898,9 @@ function nuvemRegistrarHistorico(entrada){
   if(entrada.tipo==='aceite_termo'){
     gravarNuvem('aceites_termo',Object.assign({},base,{versao_termo:entrada.termoVersao}));
   }
+  var tipoNuvem={'acesso_plataforma':'entrada','abertura_curso':'abertura_curso','criacao_conta':'criacao_conta','aceite_termo':'aceite_termo'}[entrada.tipo]||'entrada';
   gravarNuvem('acessos',Object.assign({},base,{
-    tipo:entrada.tipo,curso:entrada.curso||null,versao_termo:entrada.termoVersao}));
+    tipo:tipoNuvem,curso:entrada.curso||null,versao_termo:entrada.termoVersao}));
   if(entrada.tipo==='criacao_conta' && entrada.email){
     gravarNuvem('alunos',{nome:entrada.nome||entrada.email,email:entrada.email});
   }
@@ -929,5 +934,89 @@ function nuvemValidarCertificado(codigo){
 
 try{ window.addEventListener('online',nuvemReenviarFila); nuvemReenviarFila(); }catch(e){}
 
+</script>
+
+<script>
+/* I&M Cursos — login/cadastro com conta Google (Supabase Auth).
+   Mantém termo, histórico local + nuvem (alunos/aceites_termo/acessos)
+   e pedido de e-mail de boas-vindas (automação envia quando a cota permitir). */
+function loginGoogle(termoJaAceito){
+  if(!termoJaAceito && !termoAceito()){ termoPendenteGoogle=true; abrirTermo(false); return; }
+  try{var pend=JSON.parse(sessionStorage.getItem('imc_google_pendente')||'null');
+      if(pend&&pend.email){sessionStorage.removeItem('imc_google_pendente');concluirLoginGoogle(pend.email,pend.nome);return;}}catch(e){}
+  show('auth');
+  var btn=document.getElementById('googleBtn'); if(btn){btn.disabled=true;btn.textContent='Abrindo o Google…';}
+  fetch(SUPABASE_URL+'/auth/v1/settings',{headers:{'apikey':SUPABASE_ANON_KEY}})
+   .then(function(r){return r.json()})
+   .then(function(cfg){
+     if(!cfg||!cfg.external||!cfg.external.google){
+       if(btn){btn.disabled=false;btn.textContent='🔵 Entrar / criar conta com Google';}
+       authError('O login com Google está sendo ativado. Por enquanto, entre ou crie sua conta com e-mail e senha abaixo.');
+       return;
+     }
+     var redirect=location.origin+location.pathname;
+     location.href=SUPABASE_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redirect);
+   })
+   .catch(function(){
+     if(btn){btn.disabled=false;btn.textContent='🔵 Entrar / criar conta com Google';}
+     authError('Não consegui falar com o servidor de login agora. Confira a internet e tente de novo, ou entre com e-mail e senha.');
+   });
+}
+function concluirLoginGoogle(email,nome){
+  email=(email||'').trim().toLowerCase(); if(!email) return false;
+  var u=users(); var novo=!u[email];
+  if(novo){
+    u[email]={name:nome||email,passHash:'',verified:true,provider:'google',unlocked:{},progress:{},quiz:{},certs:{},guided:{},project:{},createdAt:new Date().toISOString(),termoAceite:{versao:TERMO_VERSAO,data:new Date().toISOString()}};
+  }else{
+    u[email].verified=true; delete u[email].confirmNonce; u[email].provider='google';
+    if(nome && (!u[email].name || u[email].name===email)) u[email].name=nome;
+    if(!u[email].termoAceite) u[email].termoAceite={versao:TERMO_VERSAO,data:new Date().toISOString()};
+  }
+  saveUsers(u);
+  session=email; store.set('imc_session',email);
+  try{localStorage.setItem('imc_termo_aceite',JSON.stringify({versao:TERMO_VERSAO,data:new Date().toISOString(),email:email}))}catch(e){}
+  if(novo) registrarHistorico('criacao_conta','');
+  registrarHistorico('acesso_plataforma','');
+  if(novo && !localStorage.getItem('imc_boas_vindas_'+email)){
+    try{localStorage.setItem('imc_boas_vindas_'+email,'pendente')}catch(e){}
+    var assunto='BOAS-VINDAS-IM email='+email;
+    var corpo=assunto+'\n\nNão altere esta mensagem. Ela pede o e-mail de boas-vindas da I&M Cursos.';
+    setTimeout(function(){
+      if(confirm('Conta criada com Google! Quer receber o e-mail de boas-vindas da I&M Cursos em '+email+'?')){
+        location.href='mailto:montefuscoinformatica@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo);
+      }
+    },600);
+  }
+  show('mine');
+  return true;
+}
+function tratarRetornoGoogle(){
+  if(!location.hash || location.hash.indexOf('access_token=')<0) return;
+  var params=new URLSearchParams(location.hash.slice(1));
+  var token=params.get('access_token'); if(!token) return;
+  history.replaceState({},'',location.pathname+location.search);
+  show('auth'); authError('Confirmando sua conta Google…');
+  fetch(SUPABASE_URL+'/auth/v1/user',{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+token}})
+   .then(function(r){ if(!r.ok) throw new Error('user '+r.status); return r.json(); })
+   .then(function(user){
+     var meta=user.user_metadata||{};
+     var nome=meta.full_name||meta.name||'';
+     if(!termoAceito()){
+       try{sessionStorage.setItem('imc_google_pendente',JSON.stringify({email:user.email,nome:nome}))}catch(e){}
+       termoPendenteGoogle=true; abrirTermo(false);
+       var iv=setInterval(function(){
+         if(termoAceito()){ clearInterval(iv);
+           try{var p=JSON.parse(sessionStorage.getItem('imc_google_pendente')||'null');sessionStorage.removeItem('imc_google_pendente');
+               if(p) concluirLoginGoogle(p.email,p.nome);}catch(e){}
+         }
+       },800);
+       setTimeout(function(){clearInterval(iv)},300000);
+       return;
+     }
+     concluirLoginGoogle(user.email,nome);
+   })
+   .catch(function(){ authError('Não consegui confirmar o login com Google. Tente de novo ou entre com e-mail e senha.'); });
+}
+try{ tratarRetornoGoogle(); }catch(e){}
 </script>
 </body></html>
