@@ -1760,7 +1760,7 @@ try{ tratarRetornoGoogle(); }catch(e){}
 </script>
 <script>
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})
+  navigator.serviceWorker.register('/sw.js?v=20261221-miguel-sem-frase',{scope:'/',updateViaCache:'none'})
     .then(function(reg){ return reg.update(); })
     .catch(function(){});
 }
