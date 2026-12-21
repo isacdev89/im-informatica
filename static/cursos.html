@@ -288,6 +288,17 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
  .cert .qr #certQr{width:88px;height:88px}
  .cert .legal{margin-top:8px}
 }
+
+/*v20261220-cert-print2*/
+#printCertArea{display:none}
+@page{size:297mm 210mm;margin:10mm}
+@media print{
+ body.printing-cert>*{display:none!important}
+ body.printing-cert>#printCertArea{display:block!important;margin:0;padding:0}
+ #printCertArea .cert{width:277mm;height:186mm;max-width:none;margin:0;padding:9mm 13mm;box-sizing:border-box;overflow:hidden;box-shadow:none;page-break-inside:avoid;break-inside:avoid;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printCertArea .cert.cert-back{page-break-after:auto;break-after:auto}
+ #printCertArea .cert .content ul{columns:3;font-size:11.5px;line-height:1.3}
+}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
@@ -623,9 +634,11 @@ return `<div class="cert"><img class="cert-logo" src="data:image/jpeg;base64,/9j
 <p class="back-note">Confira o código em isacdev89.github.io/im-informatica/cursos.html</p>
 <p class="legal">Curso livre: não é diploma nem credenciado pelo MEC.</p></div>`}
 function makeQr(code){const el=$('certQr');if(el&&window.QRCode){el.innerHTML='';new QRCode(el,{text:'https://isacdev89.github.io/im-informatica/cursos.html#validar='+encodeURIComponent(code),width:128,height:128,correctLevel:QRCode.CorrectLevel.M})}}
+
+function printCert(){const certs=document.querySelectorAll('#certDetail .cert');if(!certs.length)return;let area=document.getElementById('printCertArea');if(area)area.remove();area=document.createElement('div');area.id='printCertArea';certs.forEach(c=>area.appendChild(c.cloneNode(true)));document.body.appendChild(area);document.body.classList.add('printing-cert');const done=()=>{document.body.classList.remove('printing-cert');area.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(()=>{if(document.body.classList.contains('printing-cert'))done()},60000)}
 function showCert(id){const c=COURSES.find(x=>x.id===id),u=me(),cert=u.certs[id];
  $('certDetail').innerHTML=certHtml(u.name,c,cert.date,cert.code,cert.score)+
- `<p class="noprint"><button onclick="window.print()">Imprimir / salvar em PDF</button>
+ `<p class="noprint"><button onclick="printCert()">Imprimir / salvar em PDF</button>
  <button class="sec" onclick="openCourse('${id}')">Voltar ao curso</button></p>`;show('cert');makeQr(cert.code)}
 async function verifyCert(){const code=$('verifyCode').value.trim();
  try{const m=code.match(/^IMC-(.+)-([0-9A-F]{10})$/);if(!m)throw 0;
