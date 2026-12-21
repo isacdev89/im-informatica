@@ -796,7 +796,7 @@ function adminLogout(){adminCodes=null;try{sessionStorage.removeItem('imc_admin_
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function users(){return store.get('imc_users',{})} function saveUsers(u){store.set('imc_users',u)}
 function me(){return session?users()[session]:null}
-function show(v,keepScroll){const _sy=window.scrollY;if(innerWidth<=860&&typeof closeMenuMobile==='function')closeMenuMobile();['catalog','buy','auth','mine','map','certs','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+function show(v,keepScroll){const _sy=window.scrollY;if(innerWidth<=860&&typeof closeMenuMobile==='function')closeMenuMobile();['catalog','buy','auth','mine','map','certs','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));const _termos=$('termos');if(_termos)_termos.style.display=v==='verify'?'none':'';
  $('authBtn').textContent=me()?('Sair ('+me().name.split(' ')[0]+')'):'Entrar';
  if(v==='mine'){renderMine();const ml=$('mineList');if(ml&&!$('mineContinue'))ml.insertAdjacentHTML('afterbegin','<div id="mineContinue">'+continueHtml()+'</div>')} if(v==='map')renderMap(); if(v==='certs')renderCerts(); if(v==='catalog')renderContinue(); if(typeof renderSidebar==='function')renderSidebar(current&&current.id); window.scrollTo(0,keepScroll?_sy:0)}
 $('authBtn').onclick=()=>{if(me()){session=null;store.set('imc_session',null);show('catalog')}else show('auth')};
