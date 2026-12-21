@@ -3,16 +3,16 @@
   "short_name": "I&M",
   "description": "Serviços de informática, apostilas e cursos livres da I&M Informática — Presidente Figueiredo/AM.",
   "lang": "pt-BR",
-  "id": "/im-informatica/app/",
-  "start_url": "/im-informatica/app/",
-  "scope": "/im-informatica/",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#05142d",
   "theme_color": "#05142d",
   "icons": [
     {
-      "src": "/im-informatica/icons/icon-v3.svg",
+      "src": "/icons/icon-v3.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -22,10 +22,10 @@
     {
       "name": "I&M Cursos",
       "short_name": "Cursos",
-      "url": "/im-informatica/cursos.html",
+      "url": "/cursos.html",
       "icons": [
         {
-          "src": "/im-informatica/icons/icon-v3.svg",
+          "src": "/icons/icon-v3.svg",
           "sizes": "any"
         }
       ]
@@ -33,10 +33,10 @@
     {
       "name": "Site e serviços",
       "short_name": "Serviços",
-      "url": "/im-informatica/",
+      "url": "/",
       "icons": [
         {
-          "src": "/im-informatica/icons/icon-v3.svg",
+          "src": "/icons/icon-v3.svg",
           "sizes": "any"
         }
       ]
@@ -47,7 +47,7 @@
       "url": "https://wa.me/5592994235355",
       "icons": [
         {
-          "src": "/im-informatica/icons/icon-v3.svg",
+          "src": "/icons/icon-v3.svg",
           "sizes": "any"
         }
       ]
