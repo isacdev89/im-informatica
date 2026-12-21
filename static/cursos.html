@@ -653,6 +653,43 @@ body .cert:not(.cert-back) .cert-code{font-size:1.25cqw}
 body .cert:not(.cert-back) .legal{font-size:1.4cqw}
 }
 </style>
+<style>/*v20261220-validacao-limpa: tela do QR organizada*/
+#view-verify .card{max-width:860px;margin:auto}
+#view-verify h1{text-align:center}
+#verifyMsg{margin-top:16px}
+.verify-result{background:#ffffff;color:#10233f;border-radius:16px;padding:26px 24px 20px;text-align:center;box-shadow:0 .6cqw 2.4cqw #0006}
+.vr-badge{display:inline-block;background:#e5f7ec;color:#0d7a3e;border:2px solid #2ee66b;border-radius:99px;padding:7px 18px;font-weight:900;font-size:16px;letter-spacing:.02em}
+.vr-badge-red{background:#fdecec;color:#b3261e;border-color:#e57373}
+.vr-cloud{margin-top:10px;color:#0d7a3e;font-weight:800;font-size:14.5px}
+.vr-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,5vw,38px);font-weight:700;color:#0b2a52;line-height:1.15;margin:16px 0 6px}
+.vr-course{font-size:clamp(17px,3.4vw,22px);font-weight:900;color:#8a5d00;line-height:1.3;max-width:640px;margin:0 auto}
+.vr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px auto 4px;max-width:720px}
+.vr-grid div{border:1.5px solid #cfddf0;background:#f2f6fc;border-radius:12px;padding:10px 8px}
+.vr-grid small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#52657d;margin-bottom:3px}
+.vr-grid b{font-size:16.5px;color:#0b2a52;line-height:1.25}
+.vr-note{color:#52657d;font-size:14.5px;margin:14px auto 0;max-width:620px}
+.vr-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#52657d;word-break:break-all;margin-top:12px}
+.vr-cancelled p{font-size:16px;margin:14px 0 4px}
+.detailed-content{background:#ffffff;color:#10233f;border:0;border-radius:16px;padding:24px;margin-top:18px;text-align:left;box-shadow:0 .6cqw 2.4cqw #0006}
+.detailed-content h2{color:#0b2a52;margin:0;font-size:24px;text-align:center}
+.dc-sub{text-align:center;color:#52657d;font-weight:700;margin:6px 0 4px}
+.dc-group{margin-top:20px}
+.detailed-content h3{color:#0b2a52;background:#f2f6fc;border:0;border-left:6px solid #d99a00;border-radius:10px;padding:10px 14px;margin:0 0 10px;font-size:17.5px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.detailed-content h3 small{color:#8a5d00;font-size:12.5px;font-weight:800;white-space:nowrap;text-transform:uppercase;letter-spacing:.08em}
+.detailed-content ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detailed-content li{background:#fbfcfe;border:1.5px solid #e1eaf5;border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.35;color:#24344d;display:flex;gap:10px;align-items:flex-start}
+.dc-num{flex:none;width:24px;height:24px;border-radius:50%;background:#0b2a52;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.verify-cert{margin-top:18px;background:#0d2c52;border:1px solid #2b5a94;border-radius:16px;padding:16px}
+.verify-cert summary{cursor:pointer;font-weight:900;font-size:16.5px;color:#ffd34d;text-align:center;padding:6px}
+.verify-cert .cert{margin-top:16px}
+@media(max-width:640px){
+ .vr-grid{grid-template-columns:1fr 1fr}
+ .detailed-content{padding:18px 14px}
+ .detailed-content ul{grid-template-columns:1fr}
+ .verify-result{padding:22px 16px 16px}
+ .verify-cert{padding:12px 8px}
+}
+</style>
 </head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
@@ -714,7 +751,7 @@ body .cert:not(.cert-back) .legal{font-size:1.4cqw}
 <section id="view-cert" class="hidden"><div id="certDetail"></div></section>
 <section id="view-verify" class="hidden"><h1>Validar certificado</h1><div class="card">
 <label>Código do certificado</label><input id="verifyCode" placeholder="IMC-...">
-<button onclick="verifyCert()">Validar</button><p id="verifyMsg"></p><p><small>Certificado de compra reembolsada é cancelado: a validação passa a mostrar “cancelado” e ele deixa de comprovar a conclusão do curso.</small></p></div></section>
+<button onclick="verifyCert()">Validar</button><div id="verifyMsg"></div><p><small>Certificado de compra reembolsada é cancelado: a validação passa a mostrar “cancelado” e ele deixa de comprovar a conclusão do curso.</small></p></div></section>
 <section id="view-admin" class="hidden"><h1>Administrador</h1><div class="card" id="adminBox">
 <label>Senha do administrador</label><input id="adminPass" type="password">
 <button onclick="adminLogin()">Entrar no painel</button><p id="adminMsg"></p></div>
@@ -975,10 +1012,11 @@ function certRows(c){
 }
 function detailedHtml(c){
  const stripT=t=>t.replace(/^(Tópico|Módulo)\s+\d*\s*[—-]\s*/,'').replace(/^Módulo\s+/,'');
+ const items=(list,base)=>'<ul>'+list.map((m,i)=>'<li><span class="dc-num">'+(base+i+1)+'</span><span>'+esc(m)+'</span></li>').join('')+'</ul>';
  const body=(c.groups&&c.groups.length)
-  ?c.groups.map(g=>'<h3>'+esc(stripT(g.title))+'</h3><ul>'+c.modules.slice(g.start,g.end).map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>').join('')
-  :'<ul>'+c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>';
- return '<div class="card detailed-content"><h2>Conteúdo detalhado do curso</h2>'+body+'</div>';
+  ?c.groups.map(g=>'<div class="dc-group"><h3>'+esc(stripT(g.title))+'<small>'+(g.end-g.start)+' aulas</small></h3>'+items(c.modules.slice(g.start,g.end),g.start)+'</div>').join('')
+  :'<div class="dc-group">'+items(c.modules,0)+'</div>';
+ return '<div class="detailed-content"><h2>Conteúdo detalhado do curso</h2><p class="dc-sub">'+c.modules.length+' aulas &nbsp;•&nbsp; '+c.hours+' horas &nbsp;•&nbsp; 100% online</p>'+body+'</div>';
 }
 function certHtml(name,c,date,code,score,detailed,start){
  const d=date.split('-').reverse().join('/');
@@ -1024,9 +1062,24 @@ async function verifyCert(){const code=$('verifyCode').value.trim();
  const sig=(await sha(payload+'|IMCURSOS2026')).slice(0,10).toUpperCase();
  if(sig!==m[2])throw 0;
  const [name,cid,date,start]=payload.split('|');const c=COURSES.find(x=>x.id===cid);if(!c)throw 0;
- $('verifyMsg').innerHTML='<span class="ok">Código reconhecido: confira se nome, curso e data abaixo são os do certificado apresentado.</span>'+certHtml(name,c,date,code,0,true,start)+detailedHtml(c);makeQr(code);
- try{if(typeof nuvemValidarCertificado==='function'){const nuvem=await nuvemValidarCertificado(code);if(nuvem&&nuvem.status==='cancelado'){$('verifyMsg').innerHTML='<span class="err">Certificado CANCELADO no registro da I&M Cursos (ex.: reembolso). Não é válido.</span>'}else if(nuvem){$('verifyMsg').insertAdjacentHTML('afterbegin','<p class="ok">✅ Confirmado no registro em nuvem da I&M Cursos.</p>')}}}catch(e){}
- }catch(e){$('verifyMsg').innerHTML='<span class="err">Código inválido. Confira se copiou o código completo.</span>'}}
+ const d=date.split('-').reverse().join('/');
+ const periodo=(start&&start!==date)?start.split('-').reverse().join('/')+' a '+d:d;
+ const periodoLabel=(start&&start!==date)?'Período':'Conclusão';
+ $('verifyMsg').innerHTML='<div class="verify-result">'
+ +'<div class="vr-badge">✓ Certificado válido</div><div id="verifyCloud"></div>'
+ +'<div class="vr-name">'+esc(name)+'</div>'
+ +'<div class="vr-course">'+esc(c.name)+'</div>'
+ +'<div class="vr-grid"><div><small>Carga horária</small><b>'+c.hours+' horas</b></div>'
+ +'<div><small>'+periodoLabel+'</small><b>'+periodo+'</b></div>'
+ +'<div><small>Modalidade</small><b>100% online</b></div>'
+ +'<div><small>Emissor</small><b>I&amp;M Informática</b></div></div>'
+ +'<p class="vr-note">Confira se nome, curso e data são os do certificado apresentado. Curso livre: não é diploma nem credenciado pelo MEC.</p>'
+ +'<div class="vr-code">Código: '+esc(code)+'</div></div>'
+ +detailedHtml(c)
+ +'<details class="verify-cert"><summary>Ver o certificado (frente e verso)</summary>'+certHtml(name,c,date,code,0,true,start)+'</details>';
+ makeQr(code);
+ try{if(typeof nuvemValidarCertificado==='function'){const nuvem=await nuvemValidarCertificado(code);if(nuvem&&nuvem.status==='cancelado'){$('verifyMsg').innerHTML='<div class="verify-result vr-cancelled"><div class="vr-badge vr-badge-red">✕ Certificado cancelado</div><p>Este certificado foi <b>cancelado</b> no registro da I&amp;M Cursos (ex.: reembolso) e <b>não é válido</b>.</p></div>'}else if(nuvem){const vc=$('verifyCloud');if(vc)vc.innerHTML='<div class="vr-cloud">✓ Confirmado no registro em nuvem da I&amp;M Cursos</div>'}}}catch(e){}
+ }catch(e){$('verifyMsg').innerHTML='<div class="verify-result vr-cancelled"><div class="vr-badge vr-badge-red">✕ Código inválido</div><p>Confira se copiou o código completo do certificado.</p></div>'}}
 
 function adminEnrollments(){return store.get('imc_admin_enrollments',[])}
 function saveAdminEnrollments(list){store.set('imc_admin_enrollments',list)}
