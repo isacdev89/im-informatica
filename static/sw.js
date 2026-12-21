@@ -1,7 +1,7 @@
 // I&M Informática — service worker seguro
 // Regra: NUNCA cachear Pix, pedidos, login, dados do aluno ou APIs.
 // Só cacheia a casca do app (página do app, offline, ícones, manifesto).
-const CACHE='im-app-v5-senha-20261221';
+const CACHE='im-app-v6-cursos-sem-cache-20261221';
 const SHELL=['/app/','/offline.html','/manifest.webmanifest','/icons/icon-v3.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
   const sensivel=/pix|pedido|login|conta|certificado|api/i.test(url.pathname+url.search);
   if(sensivel) return; // rede sempre, sem cache
   if(e.request.mode==='navigate'){
-    e.respondWith(fetch(e.request).catch(()=>caches.match('/offline.html')));
+    e.respondWith(fetch(e.request.url,{cache:'no-store',credentials:'same-origin'}).catch(()=>caches.match('/offline.html')));
     return;
   }
   if(SHELL.includes(url.pathname)){

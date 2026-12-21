@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head>
-<meta name="im-cursos-version" content="20261221-1235-senha"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261220-cert-mobile sem WhatsApp na compra -->
+<meta name="im-cursos-version" content="20261221-1245-senha-sem-cache"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><!-- I&M Cursos Pix na pagina v20261220-cert-mobile sem WhatsApp na compra -->
 <title>Cursos Online com Certificado 100% Online | I&M Cursos</title><link rel="canonical" href="https://im-informatica.com.br/cursos.html"><meta property="og:type" content="website"><meta property="og:url" content="https://im-informatica.com.br/cursos.html"><meta property="og:locale" content="pt_BR">
 <meta name="description" content="Cursos livres 100% online com certificado e validação por QR: informática, Excel, Word, assistente administrativo, monitor escolar, TEA e educação infantil. Estude pelo celular, pague no Pix.">
 <meta property="og:title" content="Cursos Online com Certificado 100% Online | I&M Cursos">
@@ -1515,5 +1515,12 @@ function tratarRetornoGoogle(){
    .catch(function(){ authError('Não consegui confirmar o login com Google. Tente de novo ou entre com e-mail e senha.'); });
 }
 try{ tratarRetornoGoogle(); }catch(e){}
+</script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'})
+    .then(function(reg){ return reg.update(); })
+    .catch(function(){});
+}
 </script>
 </body></html>
