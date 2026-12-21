@@ -785,7 +785,16 @@ header nav button,header nav .btn,#menuBtn{min-height:52px;border-radius:999px;p
 @media(max-width:640px){#miguel-launcher{min-height:62px}#miguel-launcher img{height:58px!important}#miguel-balao{bottom:72px}.mg-topo img{height:84px!important}}
 @media print{.hero-miguel{display:none!important}}
 </style>
-<style id="miguel-aponta-esquerda-20261221">.hero-miguel{transform:scaleX(-1)}@media(max-width:860px){.hero-miguel{float:right;width:92px;margin:2px 0 4px 8px}#view-catalog .hero h1{font-size:1.85rem;line-height:1.15}#view-catalog .hero>p:nth-of-type(2){clear:both}}</style></head><body>
+<style id="miguel-aponta-esquerda-20261221">.hero-miguel{transform:scaleX(-1)}@media(max-width:860px){.hero-miguel{float:right;width:92px;margin:2px 0 4px 8px}#view-catalog .hero h1{font-size:1.85rem;line-height:1.15}#view-catalog .hero>p:nth-of-type(2){clear:both}}</style><style id="miguel-ajuda-direita-20261221">
+/* Miguel te ajuda: canto inferior direito, fora do menu lateral, amarelo de destaque */
+#miguel-guia{z-index:65!important;left:auto!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important}
+#miguel-launcher{background:linear-gradient(160deg,#ffe066,#ffc61a)!important;color:#231a00!important;border:3px solid #fff3b0!important;box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 0 4px rgba(255,198,26,.35)!important}
+#miguel-launcher small{color:#5a4300!important}
+#miguel-launcher:hover{background:linear-gradient(160deg,#ffec8a,#ffd34d)!important}
+#miguel-launcher:focus-visible{outline:3px solid #38e1ff!important;outline-offset:3px}
+#miguel-balao{left:auto!important;right:0!important}
+@media(max-width:640px){#miguel-guia{right:max(10px,env(safe-area-inset-right))!important;bottom:max(10px,env(safe-area-inset-bottom))!important}}
+</style></head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
 <button id="menuBtn" class="sec" aria-expanded="false" aria-controls="sideBox" onclick="toggleMenu()">☰ Menu e tópicos</button><nav aria-label="Navegação principal"><a class="btn sec" href="index.html">← Site I&M</a><button class="sec" onclick="show('catalog')">Cursos</button><button class="sec" onclick="show('mine')">Meus cursos</button><button class="sec" onclick="show('map')">Mapa de estudos</button><button class="sec" onclick="show('certs')">Meus certificados</button>
