@@ -634,6 +634,25 @@ QRCode.CorrectLevel={L:1,M:0,Q:3,H:2};</script>
  .detailed-content li{font-size:14px}
 }
 </style>
+<style>/*v20261220-qr-so-verso: frente sem QR, conteudo redistribuido*/
+@media(min-width:641px){
+body .cert:not(.cert-back) .cert-inner{justify-content:space-evenly;gap:.65cqw;padding-top:2.2cqw;padding-bottom:1.8cqw}
+body .cert:not(.cert-back) .cert-logo{width:6cqw;height:6cqw}
+body .cert:not(.cert-back) h2{font-size:3.8cqw}
+body .cert:not(.cert-back) .cert-say{font-size:1.9cqw}
+body .cert:not(.cert-back) .student{font-size:4.4cqw}
+body .cert:not(.cert-back) p{font-size:1.85cqw}
+body .cert:not(.cert-back) .course{font-size:2.55cqw}
+body .cert:not(.cert-back) .cert-info div{padding:.85cqw 1cqw}
+body .cert:not(.cert-back) .cert-info b{font-size:2cqw}
+body .cert:not(.cert-back) .cert-note{display:block;font-size:1.55cqw;color:#52657d}
+body .cert:not(.cert-back) .cert-foot{margin-top:0;gap:.7cqw}
+body .cert:not(.cert-back) .cert-place{font-size:1.9cqw}
+body .cert:not(.cert-back) .cert-place small{display:block;font-size:1.4cqw;color:#52657d;margin-top:.5cqw}
+body .cert:not(.cert-back) .cert-code{font-size:1.25cqw}
+body .cert:not(.cert-back) .legal{font-size:1.4cqw}
+}
+</style>
 </head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="logo">I<span>&</span>M Cursos</div><div class="muted">I&M Informática — Presidente Figueiredo/AM</div>
@@ -978,8 +997,7 @@ function certHtml(name,c,date,code,score,detailed,start){
  +(score?'<div><small>Nota final</small><b>'+score+'%</b></div>':'<div><small>Modalidade</small><b>100% online</b></div>')
  +'</div><p class="cert-note">Aulas, atividades e avaliação concluídas conforme o roteiro de estudos do curso. Conteúdo programático no verso.</p>'
  +'<div class="cert-foot"><div class="cert-place"><b>Presidente Figueiredo/AM</b>, '+d+'.'
- +'<small>Registro e conteúdo programático no verso deste certificado.</small></div>'
- +'<div class="qr"><div id="certQr" class="cert-qr-el"></div><p>Validação e conteúdo</p></div>'
+ +'<small>Conteúdo programático e QR Code de validação no verso.</small></div>'
  +'<div class="cert-code">Código de validação: '+esc(code)+'</div></div>'
  +'<p class="legal">Curso livre: não é diploma nem credenciado pelo MEC.</p></div></div>'
  +'<div class="cert cert-back '+dens+'"><div class="cert-inner">'+head('VERSO')
