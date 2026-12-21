@@ -654,6 +654,7 @@ body .cert:not(.cert-back) .legal{font-size:1.4cqw}
 }
 </style>
 <style>/*v20261220-validacao-limpa: tela do QR organizada*/
+body.modo-validacao #termos,body.modo-validacao footer{display:none!important}
 #view-verify .card{max-width:860px;margin:auto}
 #view-verify h1{text-align:center}
 #verifyMsg{margin-top:16px}
@@ -775,6 +776,7 @@ body .cert:not(.cert-back) .legal{font-size:1.4cqw}
 <p>Buscamos manter contraste, fonte legível, foco visível e navegação por teclado. As videoaulas têm narração e texto na tela; legendas e transcrições estão sendo implantadas. Se você precisar da transcrição de uma aula ou tiver dificuldade de acesso, peça pelo WhatsApp ou e-mail que providenciaremos o material em formato acessível.</p>
 <p><small>Preços e condições exibidos nesta página são os vigentes no momento da compra. Nenhum curso promete emprego, renda, aprovação ou pontuação garantidos.</small></p>
 </section>
+<script>if(location.hash.startsWith('#validar')){document.body.classList.add('modo-validacao');var _t=document.getElementById('termos');if(_t)_t.style.display='none'}</script>
 <footer>I&M Informática — responsável Isac da Silva Santos, Presidente Figueiredo/AM, atendimento online e a domicílio • WhatsApp (92) 99423-5355 • @montefuscoinformatica<br><a href="#termos">Termos e reembolso</a> • <a href="#privacidade">Privacidade</a> • <a href="#acessibilidade">♿ Acessibilidade</a><br>
 <a class="btn sec" href="index.html">Site I&M Informática</a><br><small>Versão 18/12/2026 — layout de celular melhorado: menu gaveta, botões grandes, tempo de cada aula</small></footer>
 <script>
@@ -796,7 +798,7 @@ function adminLogout(){adminCodes=null;try{sessionStorage.removeItem('imc_admin_
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function users(){return store.get('imc_users',{})} function saveUsers(u){store.set('imc_users',u)}
 function me(){return session?users()[session]:null}
-function show(v,keepScroll){const _sy=window.scrollY;if(innerWidth<=860&&typeof closeMenuMobile==='function')closeMenuMobile();['catalog','buy','auth','mine','map','certs','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));const _termos=$('termos');if(_termos)_termos.style.display=v==='verify'?'none':'';
+function show(v,keepScroll){const _sy=window.scrollY;if(innerWidth<=860&&typeof closeMenuMobile==='function')closeMenuMobile();['catalog','buy','auth','mine','map','certs','course','quiz','cert','verify','admin'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));document.body.classList.toggle('modo-validacao',v==='verify');const _termos=$('termos');if(_termos)_termos.style.display=v==='verify'?'none':'';
  $('authBtn').textContent=me()?('Sair ('+me().name.split(' ')[0]+')'):'Entrar';
  if(v==='mine'){renderMine();const ml=$('mineList');if(ml&&!$('mineContinue'))ml.insertAdjacentHTML('afterbegin','<div id="mineContinue">'+continueHtml()+'</div>')} if(v==='map')renderMap(); if(v==='certs')renderCerts(); if(v==='catalog')renderContinue(); if(typeof renderSidebar==='function')renderSidebar(current&&current.id); window.scrollTo(0,keepScroll?_sy:0)}
 $('authBtn').onclick=()=>{if(me()){session=null;store.set('imc_session',null);show('catalog')}else show('auth')};
@@ -1048,7 +1050,7 @@ function certHtml(name,c,date,code,score,detailed,start){
  +'<div class="qr"><div class="cert-qr-el"></div><p>Validação e conteúdo</p></div></div>'
  +'<p class="legal">Curso livre: não é diploma nem credenciado pelo MEC.</p></div></div>';
 }
-function drawQr(el,code){if(!el||!window.QRCode)return;el.innerHTML='';new QRCode(el,{text:'https://im-informatica.com.br/cursos.html#validar='+encodeURIComponent(code),width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}
+function drawQr(el,code){if(!el||!window.QRCode)return;el.innerHTML='';new QRCode(el,{text:'https://im-informatica.com.br/cursos.html?v=20261221#validar='+encodeURIComponent(code),width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}
 function makeQr(code){window.__certCode=code;document.querySelectorAll('.cert-qr-el').forEach(el=>drawQr(el,code))}
 
 function printCert(){const certs=document.querySelectorAll('#certDetail .cert');if(!certs.length)return;let area=document.getElementById('printCertArea');if(area)area.remove();area=document.createElement('div');area.id='printCertArea';certs.forEach(c=>area.appendChild(c.cloneNode(true)));document.body.appendChild(area);area.querySelectorAll('.cert-qr-el').forEach(pq=>{pq.removeAttribute('id');drawQr(pq,window.__certCode||'')});document.body.classList.add('printing-cert');const done=()=>{document.body.classList.remove('printing-cert');area.remove();window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(()=>{if(document.body.classList.contains('printing-cert'))done()},60000)}
@@ -1258,7 +1260,7 @@ function renderCerts(){const box=$('certsList');if(!me()&&!isAdmin()){box.innerH
  box.innerHTML='<p class="muted">Emita quando concluir aulas, atividades e prova. Depois visualize, imprima ou salve em PDF.</p>'+rows}
 
 renderCatalog();renderContinue();renderSidebar('completa');handleAuthToken();
-if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}
+function abrirValidacaoHash(){if(location.hash.startsWith('#validar')){show('verify');const vc=new URLSearchParams(location.hash.slice(1)).get('validar');if(vc){$('verifyCode').value=vc;verifyCert()}}}abrirValidacaoHash();window.addEventListener('hashchange',abrirValidacaoHash);
 </script><script data-goatcounter="https://montefuscoinformatica.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <style>
