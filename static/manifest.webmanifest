@@ -12,6 +12,12 @@
   "theme_color": "#05142d",
   "icons": [
     {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
       "src": "/icons/icon-v3.svg",
       "sizes": "any",
       "type": "image/svg+xml",
@@ -25,7 +31,7 @@
       "url": "/cursos.html",
       "icons": [
         {
-          "src": "/icons/icon-v3.svg",
+          "src": "/favicon.svg",
           "sizes": "any"
         }
       ]
@@ -36,7 +42,7 @@
       "url": "/",
       "icons": [
         {
-          "src": "/icons/icon-v3.svg",
+          "src": "/favicon.svg",
           "sizes": "any"
         }
       ]
@@ -47,7 +53,7 @@
       "url": "https://wa.me/5592994235355",
       "icons": [
         {
-          "src": "/icons/icon-v3.svg",
+          "src": "/favicon.svg",
           "sizes": "any"
         }
       ]
