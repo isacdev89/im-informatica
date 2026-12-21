@@ -344,7 +344,7 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
  #printCertArea .cert .legal{font-size:12px;margin-top:6px}
  #printCertArea .cert-back{justify-content:flex-start;padding:7mm 11mm 6mm}
  #printCertArea .cert-back .brand{font-size:19px}
- #printCertArea .cert-back h2{font-size:25px;margin:1px 0 0}
+ #printCertArea .cert-back h2{font-size:24px;margin:1px 0 0}
  #printCertArea .cert-back .back-id{font-size:14px;margin:5px 0 1px}
  #printCertArea .cert-back p{font-size:13px;margin:2px 0}
  #printCertArea .cert-back .content{flex:1;min-height:0;width:100%;max-width:none;box-sizing:border-box;margin:7px 0 5px;padding:8px 15px;columns:3;column-gap:23px;column-fill:balance;overflow:hidden}
@@ -363,6 +363,29 @@ main{margin-left:var(--side);max-width:1180px}#termos{margin-left:calc(var(--sid
  #printCertArea .cert-back .code{font-size:11px}
  #printCertArea .cert-back .back-note{font-size:11px;margin:2px 0 0}
  #printCertArea .cert-back .legal{font-size:11px;margin-top:3px}
+}
+
+/*v20261220-cert-verso-organizado: blocos por topico em grade na impressao*/
+@media print{
+ #printCertArea .cert-back .content.content-grouped{display:grid;columns:auto;gap:7px;padding:7px;grid-auto-rows:minmax(0,1fr);background:#eef3fa}
+ #printCertArea .cert-back .content-group{background:#fff;border:1px solid #cfddf0;border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;min-height:0}
+ #printCertArea .cert-back .content-group h3{margin:0 0 5px;padding-bottom:4px;border-bottom:2px solid #f5b301}
+ #printCertArea .cert-back .content-group ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin:0}
+ #printCertArea .cert-back .groups-2{grid-template-columns:repeat(2,1fr)}
+ #printCertArea .cert-back .groups-3{grid-template-columns:repeat(3,1fr)}
+ #printCertArea .cert-back .groups-4{grid-template-columns:repeat(2,1fr)}
+ #printCertArea .cert-back .groups-5{grid-template-columns:repeat(3,1fr);grid-template-rows:1.12fr 1fr}
+ #printCertArea .cert-back .groups-5 .content-group:last-child{grid-column:span 2}
+ #printCertArea .cert-back .groups-5 .content-group:last-child ul{display:block;columns:2;column-gap:22px}
+ #printCertArea .cert-back .groups-6{grid-template-columns:repeat(3,1fr)}
+ #printCertArea .cert-back .groups-7{grid-template-columns:repeat(4,1fr)}
+ #printCertArea .cert-back .groups-7 .content-group:last-child{grid-column:span 2}
+ #printCertArea .cert-back .groups-8{grid-template-columns:repeat(4,1fr)}
+ #printCertArea .cert-back.cert-many .content-group ul{font-size:11.1px;line-height:1.24}
+ #printCertArea .cert-back.cert-many .content-group h3{font-size:12.8px;margin-bottom:3px}
+ #printCertArea .cert-back.cert-medium .content-group ul{font-size:13.5px;line-height:1.35}
+ #printCertArea .cert-back.cert-few .content-group ul{font-size:14.5px;line-height:1.38}
+ #printCertArea .cert-back.cert-few .content-group h3{font-size:16px}
 }
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head><body>
 <a class="skiplink" href="#conteudo">Pular para o conteúdo</a>
@@ -694,7 +717,7 @@ return `<div class="cert"><img class="cert-logo" src="data:image/jpeg;base64,/9j
 <h2>Conteúdo programático</h2><div class="rule"></div>
 <p class="back-id">${esc(name)} • ${esc(c.name)} • ${c.hours} horas</p>
 <p>Presidente Figueiredo/AM, ${d}.</p>
-<div class="content">${c.groups?c.groups.map(g=>'<h3>'+esc(g.title)+'</h3><ul>'+c.modules.slice(g.start,g.end).map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>').join(''):'<ul>'+c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>'}</div>
+<div class="content ${c.groups?'content-grouped groups-'+c.groups.length:''}">${c.groups?c.groups.map(g=>'<div class="content-group"><h3>'+esc(g.title)+'</h3><ul>'+c.modules.slice(g.start,g.end).map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul></div>').join(''):'<ul>'+c.modules.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>'}</div>
 <p><b>Código de conferência:</b><br><span class="code">${esc(code)}</span></p>
 <p class="back-note">Confira o código em isacdev89.github.io/im-informatica/cursos.html</p>
 <p class="legal">Curso livre: não é diploma nem credenciado pelo MEC.</p></div>`}
