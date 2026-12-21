@@ -720,6 +720,20 @@ img{max-width:100%}
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
+
+<style id="mobile-aviso-menu-fix-20261221">
+.aviso{display:block;max-width:100%;overflow-wrap:break-word}
+.aviso svg{display:inline-block;vertical-align:-4px;margin-right:8px}
+@media(max-width:640px){
+ .topbar{padding:8px 0;gap:10px}
+ .topbar img{width:44px;height:44px}
+ .topbar .nome{font-size:.95rem}
+ .topbar nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+ .topbar nav::-webkit-scrollbar{display:none}
+ .topbar nav a{flex:0 0 auto;min-height:44px;padding:8px 12px;font-size:.88rem}
+ .btn-whats-top{order:-1}
+}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
