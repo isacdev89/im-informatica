@@ -733,6 +733,39 @@ img{max-width:100%}
  .topbar nav a{flex:0 0 auto;min-height:44px;padding:8px 12px;font-size:.88rem}
  .btn-whats-top{order:-1}
 }
+
+/* Carrossel 3D aprovado 23/12/2026 */
+.car3d{padding:8px 0 28px;background:linear-gradient(180deg,var(--bg),var(--bg-2))}
+.car3d-wrap{max-width:1120px;margin:0 auto;padding:0 14px}
+.car3d-stage{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.35);perspective:1200px;background:#061a45;color:#fff}
+.car3d-track{display:flex;transition:transform .75s cubic-bezier(.22,1,.36,1);touch-action:pan-y}
+.car3d-slide{min-width:100%;position:relative;min-height:min(78svh,680px);display:flex;align-items:flex-end;overflow:hidden}
+.car3d-slide img.car3d-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s ease}
+.car3d-slide.active img.car3d-bg{transform:scale(1.16) translateX(-1.5%)}
+.car3d-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,11,36,.91) 0%,rgba(2,11,36,.6) 42%,transparent 72%),linear-gradient(0deg,rgba(2,11,36,.8),transparent 55%)}
+.car3d-content{position:relative;z-index:3;padding:34px 34px 34px 86px;max-width:662px}
+.car3d-tag{display:inline-block;background:#facc15;color:#111827;font-weight:900;padding:8px 13px;border-radius:999px;font-size:13px}
+.car3d-content h2{font-size:clamp(36px,8vw,72px);line-height:.95;margin:16px 0;text-shadow:0 4px 24px #000;color:#fff;text-align:left}
+.car3d-content p{font-size:clamp(17px,3.5vw,22px);line-height:1.45;color:#e0f2fe;max-width:520px;text-align:left}
+.car3d-perks{display:none}
+.car3d-price{font-size:clamp(22px,5vw,34px);font-weight:900;color:#fde047;margin:18px 0}
+.car3d-btns{display:flex;gap:12px;flex-wrap:wrap}
+.car3d-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;border-radius:16px;padding:15px 20px;min-height:52px}
+.car3d-primary{background:#22c55e;color:#052e16;box-shadow:0 12px 30px rgba(34,197,94,.4)}
+.car3d-ghost{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.car3d-miguel{position:absolute;z-index:4;right:66px;bottom:0;height:min(58%,430px);filter:drop-shadow(0 18px 22px rgba(0,0,0,.8));transform:scaleX(-1);pointer-events:none}
+.car3d-bubble{position:absolute;z-index:5;right:248px;bottom:37%;max-width:230px;background:#fff;color:#0f172a;font-weight:800;line-height:1.3;padding:14px 16px;border-radius:20px 20px 4px 20px;box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.car3d-nav{position:absolute;z-index:8;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.47);background:rgba(2,11,36,.67);color:#fff;font-size:30px;cursor:pointer}
+.car3d-prev{left:14px}.car3d-next{right:14px}
+.car3d-dots{display:flex;justify-content:center;gap:10px;padding:12px}
+.car3d-dot{width:38px;height:8px;border:0;border-radius:99px;background:#334155;cursor:pointer;padding:0}
+.car3d-dot.on{background:#22d3ee;box-shadow:0 0 18px #22d3ee}
+.car3d-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.car3d-tab{border:1px solid rgba(56,189,248,.35);background:#0b2452;color:#dbeafe;border-radius:18px;padding:15px 8px;font-weight:900;cursor:pointer;font-size:16px}
+.car3d-tab.on{background:#facc15;color:#111827}
+.car3d-note{text-align:center;color:#93c5fd;font-size:13px;line-height:1.5;padding:12px 8px 0}
+@media(max-width:700px){.car3d{padding:4px 0 20px}.car3d-wrap{padding:0 8px}.car3d-slide{height:562px;min-height:562px;align-items:flex-start}.car3d-slide img.car3d-bg{object-position:62% center}.car3d-perks{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:214px;margin-top:12px}.car3d-perks span{background:rgba(2,11,36,.72);border:1px solid rgba(56,189,248,.4);border-radius:999px;padding:7px 9px;font-size:12.5px;font-weight:800;color:#e0f2fe;white-space:nowrap}.car3d-shade{background:linear-gradient(180deg,rgba(2,11,36,.9) 0%,rgba(2,11,36,.7) 46%,rgba(2,11,36,.45) 72%,rgba(2,11,36,.85) 100%)}.car3d-content{padding:18px 18px 0;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column}.car3d-tag{font-size:12px;padding:7px 11px;align-self:flex-start}.car3d-content h2{font-size:36px;line-height:1.04;margin:11px 0 9px;max-width:330px}.car3d-content p{font-size:16px;line-height:1.45;max-width:325px}.car3d-price{font-size:20px;line-height:1.25;margin:13px 0 0;max-width:214px}.car3d-btns{flex-direction:column;align-items:stretch;width:214px;gap:9px;margin-top:auto;margin-bottom:24px}.car3d-btn{justify-content:center;padding:13px 14px;min-height:50px;font-size:16px}.car3d-miguel{height:234px;right:0;bottom:0}.car3d-bubble{display:none}.car3d-nav{display:none}.car3d-tabs{gap:8px}.car3d-tab{padding:13px 4px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.car3d-track,.car3d-slide img.car3d-bg{transition:none!important}}
 </style>
 </head>
 <body>
@@ -807,6 +840,31 @@ img{max-width:100%}
   <p class="hero-direto">Prefere falar direto, sem questionário? <a href="https://wa.me/5592994235355?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20I%26M%20Inform%C3%A1tica%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp →</a></p>
   <img class="banner" src="img-home/banner.svg?v=20261222" srcset="img-home/banner.svg?v=20261222 800w, img-home/banner-800.svg?v=20261222 1200w" sizes="(max-width: 1200px) 100vw, 1200px" width="1200" height="446" loading="lazy" decoding="async" alt="Banner da I&amp;M Informática: formatação e manutenção, remoção de vírus e segurança, suporte técnico, redes e configurações, sistemas e soluções em TI. Seu mundo digital sempre conectado!">
 </div>
+
+
+<section class="car3d" aria-label="Destaques da I&amp;M Informática: cursos, serviços e apostilas">
+<div class="car3d-wrap">
+<div class="car3d-stage" id="car3dStage">
+<div class="car3d-track" id="car3dTrack">
+<article class="car3d-slide active"><img class="car3d-bg" src="img-carrossel/cursos.svg?v=20261223" alt="Notebook 3D com cursos online e certificado" fetchpriority="high" decoding="async"><div class="car3d-shade"></div><div class="car3d-content"><span class="car3d-tag">🎓 CURSOS 100% ONLINE</span><h2>Aprenda e conquiste seu certificado</h2><p>Informática, IA, Excel e cursos para educação. Estude no computador ou celular, no seu ritmo.</p><div class="car3d-perks"><span>✓ Certificado</span><span>✓ 100% online</span><span>✓ No seu ritmo</span><span>✓ Celular ou PC</span></div><div class="car3d-price">Informática Completa • R$ 69,90</div><div class="car3d-btns"><a class="car3d-btn car3d-primary" href="cursos.html">Ver cursos →</a><a class="car3d-btn car3d-ghost" href="https://wa.me/5592994235355" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="car3d-bubble">Eu te mostro onde clicar para começar! 👉</div><img class="car3d-miguel" src="img-carrossel/miguel.svg?v=20261223" alt="Miguel, mascote da I&amp;M, apontando para o botão Ver cursos" decoding="async"></article>
+<article class="car3d-slide"><img class="car3d-bg" src="img-carrossel/servicos.svg?v=20261223" alt="Notebook 3D em manutenção com SSD e memória" loading="lazy" decoding="async"><div class="car3d-shade"></div><div class="car3d-content"><span class="car3d-tag">🛠️ SERVIÇOS</span><h2>PC lento? A gente resolve</h2><p>Formatação com backup, limpeza, pasta térmica, upgrade e manutenção a domicílio em Presidente Figueiredo-AM.</p><div class="car3d-perks"><span>✓ Backup seguro</span><span>✓ A domicílio</span><span>✓ Limpeza completa</span><span>✓ PC rápido</span></div><div class="car3d-price">Formatação • R$ 80 a R$ 120</div><div class="car3d-btns"><a class="car3d-btn car3d-primary" href="https://wa.me/5592994235355?text=Oi!%20Quero%20formatar%20meu%20computador." target="_blank" rel="noopener">Pedir orçamento →</a><a class="car3d-btn car3d-ghost" href="#servicos">Ver serviços</a></div></div><div class="car3d-bubble">Seu PC rápido de novo, sem perder arquivos! 👉</div><img class="car3d-miguel" src="img-carrossel/miguel.svg?v=20261223" alt="Miguel, mascote da I&amp;M, apontando para o botão Pedir orçamento" loading="lazy" decoding="async"></article>
+<article class="car3d-slide"><img class="car3d-bg" src="img-carrossel/apostilas.svg?v=20261223" alt="Apostilas digitais 3D flutuando com tablet" loading="lazy" decoding="async"><div class="car3d-shade"></div><div class="car3d-content"><span class="car3d-tag">📚 APOSTILAS DIGITAIS</span><h2>11 apostilas para aprender de verdade</h2><p>Informática, Excel, Word, IA, concursos e muito mais, com exercícios e gabarito. Receba em PDF após o Pix.</p><div class="car3d-perks"><span>✓ PDF na hora</span><span>✓ Com gabarito</span><span>✓ Exercícios</span><span>✓ Pix</span></div><div class="car3d-price">Combo completo • R$ 79,90</div><div class="car3d-btns"><a class="car3d-btn car3d-primary" href="#apostila">Ver apostilas →</a><a class="car3d-btn car3d-ghost" href="https://wa.me/5592994235355" target="_blank" rel="noopener">Tirar dúvida</a></div></div><div class="car3d-bubble">Baixe, estude e pratique com gabarito! 👉</div><img class="car3d-miguel" src="img-carrossel/miguel.svg?v=20261223" alt="Miguel, mascote da I&amp;M, apontando para o botão Ver apostilas" loading="lazy" decoding="async"></article>
+</div><button class="car3d-nav car3d-prev" type="button" aria-label="Anterior">‹</button><button class="car3d-nav car3d-next" type="button" aria-label="Próximo">›</button></div>
+<div class="car3d-dots" id="car3dDots"></div>
+<div class="car3d-tabs"><button class="car3d-tab on" type="button">🎓 Cursos</button><button class="car3d-tab" type="button">🛠️ Serviços</button><button class="car3d-tab" type="button">📚 Apostilas</button></div>
+<p class="car3d-note">Arraste ou toque nas abas. Cursos livres 100% online: não são diploma nem credenciados pelo MEC.</p>
+</div>
+</section>
+<script>
+(function(){var track=document.getElementById('car3dTrack');if(!track)return;var slides=[].slice.call(track.querySelectorAll('.car3d-slide')),dots=document.getElementById('car3dDots'),tabs=[].slice.call(document.querySelectorAll('.car3d-tab')),stage=document.getElementById('car3dStage'),i=0,timer=null;
+slides.forEach(function(_,n){var d=document.createElement('button');d.type='button';d.className='car3d-dot';d.setAttribute('aria-label','Ir para destaque '+(n+1));d.onclick=function(){go(n)};dots.appendChild(d)});
+function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';slides.forEach(function(s,k){s.classList.toggle('active',k===i)});[].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===i)});tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});restart()}
+function restart(){clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go(i+1)},6500)}}
+stage.querySelector('.car3d-next').onclick=function(){go(i+1)};stage.querySelector('.car3d-prev').onclick=function(){go(i-1)};tabs.forEach(function(t,n){t.onclick=function(){go(n)}});
+var x=null;stage.addEventListener('pointerdown',function(e){x=e.clientX});stage.addEventListener('pointerup',function(e){if(x===null)return;var d=e.clientX-x;if(Math.abs(d)>45)go(i+(d<0?1:-1));x=null});
+stage.addEventListener('pointermove',function(e){if(innerWidth<701)return;var r=stage.getBoundingClientRect(),rx=((e.clientY-r.top)/r.height-.5)*-2,ry=((e.clientX-r.left)/r.width-.5)*3;stage.style.transform='rotateX('+rx+'deg) rotateY('+ry+'deg)'});
+stage.addEventListener('pointerleave',function(){stage.style.transform=''});go(0);})();
+</script>
 
 <section id="cursos" aria-labelledby="titulo-cursos" style="background:linear-gradient(135deg,#062a5e,#1d7fe0 60%,#00b4d8);color:#fff;padding:48px 0">
   <div class="wrap">
